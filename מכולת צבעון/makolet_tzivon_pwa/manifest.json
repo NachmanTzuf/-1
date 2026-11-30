@@ -1,0 +1,82 @@
+{
+  "id": "./index.html",
+  "name": "מכולת צבעון · הסל הירוק",
+  "short_name": "מכולת צבעון",
+  "description": "אפליקציית ההזמנות הקהילתית של מכולת צבעון בקיבוץ צבעון",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#E6E9DF",
+  "theme_color": "#2E3B2E",
+  "categories": [
+    "shopping",
+    "food"
+  ],
+  "icons": [
+    {
+      "src": "./icons/favicon_64.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon_maskable_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "העגלה שלי",
+      "short_name": "עגלה",
+      "url": "./index.html#cart",
+      "icons": [
+        {
+          "src": "./icons/icon_192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "הרשימה השבועית",
+      "short_name": "רשימות",
+      "url": "./index.html#weekly",
+      "icons": [
+        {
+          "src": "./icons/icon_192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "משלוחים ושעות",
+      "short_name": "שעות",
+      "url": "./index.html#hours",
+      "icons": [
+        {
+          "src": "./icons/icon_192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

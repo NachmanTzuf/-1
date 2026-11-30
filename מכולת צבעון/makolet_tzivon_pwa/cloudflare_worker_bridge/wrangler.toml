@@ -1,0 +1,6 @@
+name = "makolet_tzivon_pos_bridge"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+STORE_CODE = "e33b"
