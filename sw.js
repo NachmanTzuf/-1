@@ -1,5 +1,5 @@
-const SHELL_CACHE = "makolet_tzivon_shell_v2";
-const MEDIA_CACHE = "makolet_tzivon_media_v2";
+const SHELL_CACHE = "makolet_tzivon_shell_v3";
+const MEDIA_CACHE = "makolet_tzivon_media_v3";
 
 const PRECACHE_URLS = [
   "./",
@@ -11,6 +11,8 @@ const PRECACHE_URLS = [
   "./icon_192.png",
   "./icon_512.png",
   "./icon_maskable_512.png",
+  "./screenshot_mobile.jpg",
+  "./screenshot_wide.jpg",
   "./catalog_e33b.json"
 ];
 

@@ -2,15 +2,20 @@
   "id": "./index.html",
   "name": "מכולת צבעון · הסל הירוק",
   "short_name": "מכולת צבעון",
-  "description": "אפליקציית ההזמנות הקהילתית של מכולת צבעון בקיבוץ צבעון",
+  "description": "אפליקציית ההזמנות של מכולת צבעון בקיבוץ צבעון עם משלוח חינם עד הבית",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
-  "background_color": "#EAECE2",
-  "theme_color": "#2E3B2E",
+  "prefer_related_applications": false,
+  "background_color": "#233022",
+  "theme_color": "#233022",
   "categories": [
     "shopping",
     "food"
@@ -39,6 +44,22 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshot_mobile.jpg",
+      "sizes": "750x1334",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "מכולת צבעון הסל הירוק"
+    },
+    {
+      "src": "./screenshot_wide.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "מכולת צבעון הסל הירוק"
     }
   ],
   "shortcuts": [
