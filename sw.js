@@ -1,21 +1,25 @@
-const SHELL_CACHE = "makolet_tzivon_shell_v1";
-const MEDIA_CACHE = "makolet_tzivon_media_v1";
+const SHELL_CACHE = "makolet_tzivon_shell_v2";
+const MEDIA_CACHE = "makolet_tzivon_media_v2";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./og_share.jpg",
   "./manifest.json",
-  "./icons/favicon_64.png",
-  "./icons/apple_touch_icon_180.png",
-  "./icons/icon_192.png",
-  "./icons/icon_512.png",
-  "./icons/icon_maskable_512.png",
-  "./data/catalog_e33b.json"
+  "./favicon_64.png",
+  "./apple_touch_icon_180.png",
+  "./icon_192.png",
+  "./icon_512.png",
+  "./icon_maskable_512.png",
+  "./catalog_e33b.json"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(PRECACHE_URLS)).then(() => self.skipWaiting())
+    caches.open(SHELL_CACHE).then(async (cache) => {
+      await Promise.allSettled(PRECACHE_URLS.map((u) => cache.add(u)));
+      await self.skipWaiting();
+    })
   );
 });
 
@@ -33,10 +37,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") {
-    return;
-  }
-
+  if (req.method !== "GET") return;
   const url = new URL(req.url);
 
   if (req.mode === "navigate") {
@@ -58,40 +59,13 @@ self.addEventListener("fetch", (event) => {
         const netFetch = fetch(req)
           .then((res) => {
             if (res && res.status === 200) {
-              const clone = res.clone();
-              caches.open(SHELL_CACHE).then((c) => c.put(req, clone));
+              caches.open(SHELL_CACHE).then((c) => c.put(req, res.clone()));
             }
             return res;
           })
           .catch(() => cached);
         return cached || netFetch;
       })
-    );
-    return;
-  }
-
-  const isExternalAsset =
-    url.hostname.includes("fonts.googleapis.com") ||
-    url.hostname.includes("fonts.gstatic.com") ||
-    url.hostname.includes("cdn.tailwindcss.com") ||
-    url.hostname.includes("cashontab4.co.il") ||
-    url.hostname.includes("pricez.co.il");
-
-  if (isExternalAsset) {
-    event.respondWith(
-      caches.open(MEDIA_CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          const refresh = fetch(req)
-            .then((res) => {
-              if (res && (res.status === 200 || res.type === "opaque")) {
-                cache.put(req, res.clone());
-              }
-              return res;
-            })
-            .catch(() => cached);
-          return cached || refresh;
-        })
-      )
     );
   }
 });
