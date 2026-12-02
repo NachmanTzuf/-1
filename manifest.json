@@ -1,11 +1,11 @@
 {
-  "id": "./index.html",
+  "id": "https://nachmantzuf.github.io/-1/",
   "name": "מכולת צבעון · הסל הירוק",
   "short_name": "מכולת צבעון",
   "description": "אפליקציית ההזמנות של מכולת צבעון בקיבוץ צבעון עם משלוח חינם עד הבית",
   "lang": "he",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": [
@@ -66,7 +66,7 @@
     {
       "name": "העגלה שלי",
       "short_name": "עגלה",
-      "url": "./index.html#cart",
+      "url": "./#cart",
       "icons": [
         {
           "src": "./icon_192.png",
@@ -78,7 +78,7 @@
     {
       "name": "הרשימה השבועית",
       "short_name": "רשימות",
-      "url": "./index.html#weekly",
+      "url": "./#weekly",
       "icons": [
         {
           "src": "./icon_192.png",
@@ -90,7 +90,7 @@
     {
       "name": "משלוחים ושעות",
       "short_name": "שעות",
-      "url": "./index.html#hours",
+      "url": "./#hours",
       "icons": [
         {
           "src": "./icon_192.png",
