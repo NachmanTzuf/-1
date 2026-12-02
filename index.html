@@ -361,7 +361,7 @@
       top: calc(env(safe-area-inset-top, 0px) + 64px);
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: 104px;
       z-index: 70;
       overflow: hidden;
       touch-action: none;
@@ -374,45 +374,62 @@
       background: linear-gradient(180deg, rgba(14, 20, 13, 0.80) 0%, rgba(20, 28, 19, 0.88) 100%);
     }
     .menu-boutique-sheet {
-      background: var(--glass-strip-bg);
-      backdrop-filter: blur(32px) saturate(185%);
-      -webkit-backdrop-filter: blur(32px) saturate(185%);
-      border: 1px solid var(--glass-border);
-      outline: 1px solid var(--glass-border-outer);
+      background: rgba(246, 248, 240, 0.56);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      outline: none;
       box-shadow: var(--glass-card-shadow);
-      border-radius: 26px;
-      overflow: hidden;
+      border-radius: 28px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      min-height: 0;
+    }
+    body.theme-dark .menu-boutique-sheet {
+      background: rgba(34, 43, 32, 0.62);
+      border: 1px solid rgba(245, 240, 230, 0.14);
     }
     .menu-boutique-row {
       width: 100%;
-      min-height: 52px;
-      padding: 8px 16px;
+      flex: 1;
+      min-height: 0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(253, 253, 249, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 2px 10px -5px rgba(24, 30, 18, 0.10);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       text-align: right;
       cursor: pointer;
       transition: background 0.16s ease, transform 0.14s ease;
     }
     @media (min-width: 640px) {
       .menu-boutique-row {
-        min-height: 56px;
-        padding: 9px 22px;
+        padding: 8px 20px;
       }
     }
     .menu-boutique-row:hover {
-      background: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.90);
+    }
+    body.theme-dark .menu-boutique-row {
+      background: rgba(48, 58, 45, 0.72);
+      border: 1px solid rgba(245, 240, 230, 0.10);
     }
     body.theme-dark .menu-boutique-row:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(58, 70, 54, 0.84);
     }
     .menu-boutique-row:active {
-      transform: scale(0.994);
+      transform: scale(0.992);
     }
     .menu-boutique-icon {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 9999px;
       background: var(--accent-tint);
       color: var(--icon-brown);
@@ -426,12 +443,15 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 4px 11px;
+      width: 112px;
+      min-width: 112px;
+      height: 34px;
+      padding: 0 10px;
       border-radius: 9999px;
       background: var(--glass-blob-bg);
       border: 1px solid var(--glass-border);
       color: var(--ink-secondary);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 500;
       white-space: nowrap;
       flex-shrink: 0;
@@ -646,8 +666,8 @@
       border: 1px solid rgba(245, 240, 230, 0.12);
     }
     .cat-dot {
-      width: 5px;
-      height: 5px;
+      width: 7px;
+      height: 7px;
       border-radius: 9999px;
       background: rgba(58, 49, 42, 0.30);
       transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -657,7 +677,8 @@
       background: rgba(245, 241, 232, 0.28);
     }
     .cat-dot.active {
-      width: 16px;
+      width: 24px;
+      height: 7px;
       background: var(--icon-brown);
     }
 
@@ -1312,9 +1333,9 @@
   <main class="relative z-10 flex-1 max-w-[1380px] w-full mx-auto px-3.5 sm:px-6 pb-3" style="padding-top: calc(env(safe-area-inset-top, 0px) + 64px);">
 
     <!-- ==================== LOCKED ZERO-SCROLL CASUAL-LUXURY BOUTIQUE MENU ==================== -->
-    <div id="viewMenu" class="hidden menu-fixed-overlay px-3.5 sm:px-6 py-2.5 flex flex-col justify-start glass-fade">
-      <div class="max-w-xl w-full mx-auto flex flex-col gap-2.5">
-        <div class="flex flex-col items-center text-center pt-1 pb-0.5">
+    <div id="viewMenu" class="hidden menu-fixed-overlay px-3.5 sm:px-6 flex flex-col glass-fade">
+      <div class="max-w-xl w-full mx-auto flex-1 min-h-0 flex flex-col">
+        <div class="flex flex-col items-center text-center pt-3 shrink-0">
           <h2
             class="text-[36px] sm:text-[42px] leading-none tracking-wide"
             style="font-family: 'Bellefair', 'Bona Nova', 'Frank Ruhl Libre', serif; color: #F6F2E7; text-shadow: 0 3px 16px rgba(12, 20, 10, 0.60);"
@@ -1327,129 +1348,120 @@
           >
             הסל הירוק · קיבוץ צבעון
           </p>
-          <div class="w-14 h-[1px] bg-[#EFEAD8]/45 mt-2"></div>
+          <div class="w-16 h-[1px] bg-[#EFEAD8]/50 mt-2"></div>
         </div>
 
-        <nav aria-label="תפריט ראשי" class="menu-boutique-sheet divide-y" style="border-color: var(--line);">
+        <nav aria-label="תפריט ראשי" class="menu-boutique-sheet my-[18px]">
 
-        <!-- Row 1: העגלה שלי -->
-        <button type="button" onclick="navigateFromMenu('cart')" class="menu-boutique-row">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="menu-boutique-icon">
-              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9V6.2a4 4 0 018 0V9M4.5 9.5h15l-1.4 9.2a2.2 2.2 0 01-2.2 1.8H8.1a2.2 2.2 0 01-2.2-1.8L4.5 9.5z"/>
-              </svg>
+          <!-- Row 1: העגלה שלי -->
+          <button type="button" onclick="navigateFromMenu('cart')" class="menu-boutique-row">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="menu-boutique-icon">
+                <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9V6.2a4 4 0 018 0V9M4.5 9.5h15l-1.4 9.2a2.2 2.2 0 01-2.2 1.8H8.1a2.2 2.2 0 01-2.2-1.8L4.5 9.5z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="art-title text-[24px] sm:text-[26px] leading-tight">העגלה שלי</div>
+                <div class="text-[13px] sm:text-[14px]" style="color: var(--ink-secondary)">סל הקניות והזמנה מהירה</div>
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="art-title text-[21px] sm:text-[23px] leading-tight">העגלה שלי</div>
-              <div class="text-[11.5px]" style="color: var(--ink-secondary)">סל הקניות והזמנה מהירה</div>
-            </div>
-          </div>
-          <span class="menu-boutique-pill">
-            <span id="menuCartCountPill">0 פריטים</span>
-          </span>
-          <span id="menuCartTotalText" class="hidden">0.00 ₪</span>
-          <div id="menuCartThumbsRow" class="hidden"></div>
-        </button>
+            <span class="menu-boutique-pill">
+              <span id="menuCartCountPill">0 פריטים</span>
+            </span>
+            <span id="menuCartTotalText" class="hidden">0.00 ₪</span>
+            <div id="menuCartThumbsRow" class="hidden"></div>
+          </button>
 
-        <!-- Row 2: קטלוג החנות -->
-        <button type="button" onclick="navigateFromMenu('shop')" class="menu-boutique-row">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="menu-boutique-icon">
-              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20V11m0 0C12 7.5 9 5 5.5 5c0 3.5 2.5 6 6.5 6zm0 0c0-3.5 3-6 6.5-6 0 3.5-2.5 6-6.5 6z"/>
-              </svg>
+          <!-- Row 2: קטלוג החנות -->
+          <button type="button" onclick="navigateFromMenu('shop')" class="menu-boutique-row">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="menu-boutique-icon">
+                <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20V11m0 0C12 7.5 9 5 5.5 5c0 3.5 2.5 6 6.5 6zm0 0c0-3.5 3-6 6.5-6 0 3.5-2.5 6-6.5 6z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="art-title text-[24px] sm:text-[26px] leading-tight">קטלוג החנות</div>
+                <div class="text-[13px] sm:text-[14px]" style="color: var(--ink-secondary)">מדפי המכולת וכל הקטגוריות</div>
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="art-title text-[21px] sm:text-[23px] leading-tight">קטלוג החנות</div>
-              <div class="text-[11.5px]" style="color: var(--ink-secondary)">מדפי המכולת וכל הקטגוריות</div>
-            </div>
-          </div>
-          <span class="menu-boutique-pill">494 מוצרים</span>
-        </button>
+            <span class="menu-boutique-pill">494 מוצרים</span>
+          </button>
 
-        <!-- Row 3: רשימה שבועית -->
-        <button type="button" onclick="navigateFromMenu('weekly')" class="menu-boutique-row">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="menu-boutique-icon">
-              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 4.5h10A2.5 2.5 0 0119.5 7v12.5l-7.5-3.6-7.5 3.6V7A2.5 2.5 0 017 4.5z"/>
-              </svg>
+          <!-- Row 3: רשימה שבועית -->
+          <button type="button" onclick="navigateFromMenu('weekly')" class="menu-boutique-row">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="menu-boutique-icon">
+                <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 4.5h10A2.5 2.5 0 0119.5 7v12.5l-7.5-3.6-7.5 3.6V7A2.5 2.5 0 017 4.5z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="art-title text-[24px] sm:text-[26px] leading-tight">רשימה שבועית</div>
+                <div class="text-[13px] sm:text-[14px]" style="color: var(--ink-secondary)">סלים קבועים והזמנות קודמות</div>
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="art-title text-[21px] sm:text-[23px] leading-tight">רשימה שבועית</div>
-              <div class="text-[11.5px]" style="color: var(--ink-secondary)">סלים קבועים והזמנות קודמות</div>
-            </div>
-          </div>
-          <span id="menuNavWeeklyMeta" class="menu-boutique-pill">3 רשימות</span>
-        </button>
+            <span id="menuNavWeeklyMeta" class="menu-boutique-pill">3 רשימות</span>
+          </button>
 
-        <!-- Row 4: מוצרים שאהבתי -->
-        <button type="button" onclick="navigateFromMenu('likes')" class="menu-boutique-row">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="menu-boutique-icon">
-              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.2s-7-4.4-7-9.7a4.1 4.1 0 017-2.8 4.1 4.1 0 017 2.8c0 5.3-7 9.7-7 9.7z"/>
-              </svg>
+          <!-- Row 4: מוצרים שאהבתי -->
+          <button type="button" onclick="navigateFromMenu('likes')" class="menu-boutique-row">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="menu-boutique-icon">
+                <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.2s-7-4.4-7-9.7a4.1 4.1 0 017-2.8 4.1 4.1 0 017 2.8c0 5.3-7 9.7-7 9.7z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="art-title text-[24px] sm:text-[26px] leading-tight">מוצרים שאהבתי</div>
+                <div class="text-[13px] sm:text-[14px]" style="color: var(--ink-secondary)">המדף האישי שלי</div>
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="art-title text-[21px] sm:text-[23px] leading-tight">מוצרים שאהבתי</div>
-              <div class="text-[11.5px]" style="color: var(--ink-secondary)">המדף האישי שלי</div>
-            </div>
-          </div>
-          <span id="menuNavLikesMeta" class="menu-boutique-pill">0 שמורים</span>
-        </button>
+            <span id="menuNavLikesMeta" class="menu-boutique-pill">0 שמורים</span>
+          </button>
 
-        <!-- Row 5: משלוחים ושעות -->
-        <button type="button" onclick="navigateFromMenu('hours')" class="menu-boutique-row">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="menu-boutique-icon">
-              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="8" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.8v4.4l2.8 1.8"/>
-              </svg>
+          <!-- Row 5: משלוחים ושעות -->
+          <button type="button" onclick="navigateFromMenu('hours')" class="menu-boutique-row">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="menu-boutique-icon">
+                <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="8" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.8v4.4l2.8 1.8"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="art-title text-[24px] sm:text-[26px] leading-tight">משלוחים ושעות</div>
+                <div class="text-[13px] sm:text-[14px]" style="color: var(--ink-secondary)">זמני פעילות וחלוקה בצבעון</div>
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="art-title text-[21px] sm:text-[23px] leading-tight">משלוחים ושעות</div>
-              <div class="text-[11.5px]" style="color: var(--ink-secondary)">זמני פעילות וחלוקה בצבעון</div>
-            </div>
-          </div>
-          <span class="menu-boutique-pill">
-            <span id="menuLiveDot" class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
-            <span id="menuShortStatus">פתוח היום</span>
-          </span>
-          <span id="menuCutoffTitle" class="hidden"></span>
-        </button>
+            <span class="menu-boutique-pill">
+              <span id="menuLiveDot" class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
+              <span id="menuShortStatus">פתוח היום</span>
+            </span>
+            <span id="menuCutoffTitle" class="hidden"></span>
+          </button>
 
-        <!-- Row 6: הגדרות -->
-        <button type="button" onclick="navigateFromMenu('settings')" class="menu-boutique-row">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="menu-boutique-icon">
-              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
-                <path stroke-linecap="round" d="M4.5 8.5h15M4.5 15.5h15"/>
-                <circle cx="9" cy="8.5" r="2.2" fill="currentColor"/>
-                <circle cx="15" cy="15.5" r="2.2" fill="currentColor"/>
-              </svg>
+          <!-- Row 6: הגדרות -->
+          <button type="button" onclick="navigateFromMenu('settings')" class="menu-boutique-row">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="menu-boutique-icon">
+                <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" d="M4.5 8.5h15M4.5 15.5h15"/>
+                  <circle cx="9" cy="8.5" r="2.2" fill="currentColor"/>
+                  <circle cx="15" cy="15.5" r="2.2" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="art-title text-[24px] sm:text-[26px] leading-tight">הגדרות</div>
+                <div class="text-[13px] sm:text-[14px]" style="color: var(--ink-secondary)">עיצוב, פרופיל ותשלום</div>
+              </div>
             </div>
-            <div class="min-w-0">
-              <div class="art-title text-[21px] sm:text-[23px] leading-tight">הגדרות</div>
-              <div class="text-[11.5px]" style="color: var(--ink-secondary)">עיצוב, פרופיל ותשלום</div>
-            </div>
-          </div>
-          <span id="menuResidentSummary" class="menu-boutique-pill truncate max-w-[130px]">תצוגה ותשלום</span>
-        </button>
+            <span id="menuResidentSummary" class="menu-boutique-pill truncate">תצוגה ותשלום</span>
+          </button>
 
-      </nav>
-      <div class="flex justify-center pt-0.5">
-        <button
-          type="button"
-          id="menuInstallRow"
-          onclick="triggerPwaInstall()"
-          class="hidden px-4 py-1.5 rounded-full lux-btn-primary text-xs font-medium"
-        >
-          הורדת האפליקציה
-        </button>
-      </div>
+        </nav>
+        <button type="button" id="menuInstallRow" onclick="triggerPwaInstall()" class="hidden">הורדת האפליקציה</button>
       </div>
     </div>
 
@@ -1477,27 +1489,27 @@
 
         <!-- Full-Width Category Pagination Bar (Matches 2-Card Width + Outward Pointing Arrows) -->
         <div class="w-full px-[2px] mt-[10px]">
-          <div id="catPaginationWrap" dir="ltr" class="w-full flex items-center justify-between px-2.5 h-[30px] rounded-full cat-pag-capsule">
+          <div id="catPaginationWrap" dir="ltr" class="w-full flex items-center justify-between px-2.5 h-[34px] rounded-full cat-pag-capsule">
             <button
               type="button"
               onclick="pauseCategoryAutoStep(); stepCatCarousel(1);"
               aria-label="4 הקטגוריות הבאות"
               style="color: var(--icon-brown);"
-              class="w-7 h-6 rounded-full flex items-center justify-center hover:bg-black/5 shrink-0"
+              class="w-8 h-7 rounded-full flex items-center justify-center hover:bg-black/5 shrink-0"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/>
               </svg>
             </button>
-            <div id="catDotsContainer" dir="ltr" class="flex items-center justify-center gap-1.5 flex-1"></div>
+            <div id="catDotsContainer" dir="ltr" class="flex items-center justify-between flex-1 px-4 sm:px-6"></div>
             <button
               type="button"
               onclick="pauseCategoryAutoStep(); stepCatCarousel(-1);"
               aria-label="4 הקטגוריות הקודמות"
               style="color: var(--icon-brown);"
-              class="w-7 h-6 rounded-full flex items-center justify-center hover:bg-black/5 shrink-0"
+              class="w-8 h-7 rounded-full flex items-center justify-center hover:bg-black/5 shrink-0"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-[21px] h-[21px]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/>
               </svg>
             </button>
@@ -4335,14 +4347,25 @@
       else openFullMenu();
     }
 
+    function syncMenuOverlayBounds() {
+      const f = document.querySelector("footer");
+      const m = document.getElementById("viewMenu");
+      if (f && m) {
+        m.style.bottom = Math.round(f.getBoundingClientRect().height) + "px";
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      if (state.view === "menu") syncMenuOverlayBounds();
+    });
+
     function openFullMenu() {
       if (state.view !== "menu") state.beforeMenuView = state.view;
       updateGlobalCounters();
       refreshStatusLabels();
-      const menuInstall = document.getElementById("menuInstallRow");
-      if (menuInstall) menuInstall.classList.toggle("hidden", isRunningStandalonePwa());
+      syncMenuOverlayBounds();
       pushAppHistoryGuard();
-      switchView("menu");
+      switchView("menu", true);
     }
 
     function closeFullMenu() {
@@ -4380,7 +4403,9 @@
       const waBtn = document.getElementById("floatingWhatsappBtn");
       if (waBtn) waBtn.classList.toggle("hidden", viewName === "menu");
 
-      if (viewName === "shop" && state.catAutoStepActive && !state.expandCategories) {
+      if (viewName === "menu") {
+        syncMenuOverlayBounds();
+      } else if (viewName === "shop" && state.catAutoStepActive && !state.expandCategories) {
         startCategoryAutoStep();
       } else if (viewName === "cart") {
         document.getElementById("chkStepDetails").classList.remove("hidden");
@@ -4582,8 +4607,6 @@
       deferredPwaPrompt = evt;
       const settingsBtn = document.getElementById("pwaInstallAppBtn");
       if (settingsBtn) settingsBtn.classList.remove("hidden");
-      const menuInstall = document.getElementById("menuInstallRow");
-      if (menuInstall && !isRunningStandalonePwa()) menuInstall.classList.remove("hidden");
     });
 
     window.addEventListener("appinstalled", () => {
