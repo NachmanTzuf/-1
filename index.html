@@ -397,14 +397,15 @@
       width: 100%;
       flex: 1;
       min-height: 0;
-      padding: 0 12px;
+      padding: 0 16px;
       border-radius: 0;
       background: transparent;
       border: none;
       border-bottom: 1px solid rgba(58, 49, 42, 0.08);
       box-shadow: none;
       display: grid;
-      grid-template-columns: 78px 1fr 78px;
+      grid-template-columns: 42px 1fr 78px;
+      column-gap: 14px;
       align-items: center;
       cursor: pointer;
       transition: background 0.16s ease;
@@ -414,7 +415,8 @@
     }
     @media (min-width: 640px) {
       .menu-boutique-row {
-        padding: 0 18px;
+        padding: 0 22px;
+        column-gap: 16px;
       }
     }
     .menu-boutique-row:hover {
@@ -431,8 +433,8 @@
       background: rgba(255, 255, 255, 0.05);
     }
     .menu-boutique-icon {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 9999px;
       background: var(--accent-tint);
       color: var(--icon-brown);
@@ -1365,12 +1367,12 @@
           <button type="button" onclick="navigateFromMenu('cart')" class="menu-boutique-row">
             <div class="flex items-center justify-start">
               <div class="menu-boutique-icon">
-                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 9V6.2a4 4 0 018 0V9M4.5 9.5h15l-1.4 9.2a2.2 2.2 0 01-2.2 1.8H8.1a2.2 2.2 0 01-2.2-1.8L4.5 9.5z"/>
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[22px] sm:text-[25px] leading-none text-center whitespace-nowrap">העגלה שלי</div>
+            <div class="art-title text-[27px] sm:text-[30px] leading-none text-right whitespace-nowrap">העגלה שלי</div>
             <div class="flex items-center justify-end">
               <span class="menu-boutique-pill">
                 <span id="menuCartCountPill" class="truncate">0 פריטים</span>
@@ -1382,12 +1384,12 @@
           <button type="button" onclick="navigateFromMenu('shop')" class="menu-boutique-row">
             <div class="flex items-center justify-start">
               <div class="menu-boutique-icon">
-                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 20V11m0 0C12 7.5 9 5 5.5 5c0 3.5 2.5 6 6.5 6zm0 0c0-3.5 3-6 6.5-6 0 3.5-2.5 6-6.5 6z"/>
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[22px] sm:text-[25px] leading-none text-center whitespace-nowrap">קטלוג החנות</div>
+            <div class="art-title text-[27px] sm:text-[30px] leading-none text-right whitespace-nowrap">קטלוג החנות</div>
             <div class="flex items-center justify-end">
               <span class="menu-boutique-pill">494 מוצרים</span>
             </div>
@@ -1397,12 +1399,12 @@
           <button type="button" onclick="navigateFromMenu('weekly')" class="menu-boutique-row">
             <div class="flex items-center justify-start">
               <div class="menu-boutique-icon">
-                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 4.5h10A2.5 2.5 0 0119.5 7v12.5l-7.5-3.6-7.5 3.6V7A2.5 2.5 0 017 4.5z"/>
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[22px] sm:text-[25px] leading-none text-center whitespace-nowrap">רשימה שבועית</div>
+            <div class="art-title text-[27px] sm:text-[30px] leading-none text-right whitespace-nowrap">רשימה שבועית</div>
             <div class="flex items-center justify-end">
               <span id="menuNavWeeklyMeta" class="menu-boutique-pill">3 רשימות</span>
             </div>
@@ -1412,12 +1414,12 @@
           <button type="button" onclick="navigateFromMenu('likes')" class="menu-boutique-row">
             <div class="flex items-center justify-start">
               <div class="menu-boutique-icon">
-                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.2s-7-4.4-7-9.7a4.1 4.1 0 017-2.8 4.1 4.1 0 017 2.8c0 5.3-7 9.7-7 9.7z"/>
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[22px] sm:text-[25px] leading-none text-center whitespace-nowrap">מוצרים שאהבתי</div>
+            <div class="art-title text-[27px] sm:text-[30px] leading-none text-right whitespace-nowrap">מוצרים שאהבתי</div>
             <div class="flex items-center justify-end">
               <span id="menuNavLikesMeta" class="menu-boutique-pill">0 שמורים</span>
             </div>
@@ -1427,13 +1429,13 @@
           <button type="button" onclick="navigateFromMenu('hours')" class="menu-boutique-row">
             <div class="flex items-center justify-start">
               <div class="menu-boutique-icon">
-                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="8" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.8v4.4l2.8 1.8"/>
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[22px] sm:text-[25px] leading-none text-center whitespace-nowrap">משלוחים ושעות</div>
+            <div class="art-title text-[27px] sm:text-[30px] leading-none text-right whitespace-nowrap">משלוחים ושעות</div>
             <div class="flex items-center justify-end">
               <span class="menu-boutique-pill">
                 <span id="menuLiveDot" class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
@@ -1446,14 +1448,14 @@
           <button type="button" onclick="navigateFromMenu('settings')" class="menu-boutique-row">
             <div class="flex items-center justify-start">
               <div class="menu-boutique-icon">
-                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                   <path stroke-linecap="round" d="M4.5 8.5h15M4.5 15.5h15"/>
                   <circle cx="9" cy="8.5" r="2.2" fill="currentColor"/>
                   <circle cx="15" cy="15.5" r="2.2" fill="currentColor"/>
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[22px] sm:text-[25px] leading-none text-center whitespace-nowrap">הגדרות</div>
+            <div class="art-title text-[27px] sm:text-[30px] leading-none text-right whitespace-nowrap">הגדרות</div>
             <div class="flex items-center justify-end">
               <span id="menuResidentSummary" class="menu-boutique-pill">תצוגה ותשלום</span>
             </div>
