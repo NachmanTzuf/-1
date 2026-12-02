@@ -1,9 +1,10 @@
-const SHELL_CACHE = "makolet_tzivon_shell_v3";
-const MEDIA_CACHE = "makolet_tzivon_media_v3";
+const SHELL_CACHE = "makolet_tzivon_shell_v4";
+const MEDIA_CACHE = "makolet_tzivon_media_v4";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./og_thumb.jpg",
   "./og_share.jpg",
   "./manifest.json",
   "./favicon_64.png",
