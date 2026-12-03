@@ -1,5 +1,5 @@
-const SHELL_CACHE = "makolet_tzivon_shell_v12";
-const MEDIA_CACHE = "makolet_tzivon_media_v12";
+const SHELL_CACHE = "makolet_tzivon_shell_v13";
+const MEDIA_CACHE = "makolet_tzivon_media_v13";
 
 const PRECACHE_URLS = [
   "./",
@@ -11,6 +11,9 @@ const PRECACHE_URLS = [
   "./og_thumb.jpg",
   "./og_share.jpg",
   "./manifest.json",
+  "./admin-manifest.json",
+  "./admin_icon_192.png",
+  "./admin_icon_512.png",
   "./favicon_64.png",
   "./apple_touch_icon_180.png",
   "./icon_192.png",

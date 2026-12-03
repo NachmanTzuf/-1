@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F6F3EC" />
-  <title>מכולת צבעון · ניהול</title>
-  <link rel="icon" type="image/png" href="./logo_circle.png" />
+  <meta name="theme-color" content="#1E1A16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="אפליקציית ניהול של החנות" />
+  <title>אפליקציית ניהול של החנות · מכולת צבעון</title>
+  <link rel="manifest" href="./admin-manifest.json" />
+  <link rel="icon" type="image/png" href="./admin_icon_192.png" />
+  <link rel="apple-touch-icon" href="./admin_icon_192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Bona+Nova:wght@400;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -176,6 +181,47 @@
   </style>
 </head>
 <body class="pb-24">
+
+  <!-- Owner App Automatic Browser Install Banner -->
+  <div id="adminInstallBanner" dir="rtl" class="hidden fixed top-3 inset-x-3 z-[80] flex justify-center pointer-events-none">
+    <div class="pointer-events-auto w-full max-w-[430px] rounded-[24px] p-3 flex items-center justify-between gap-3 border border-black/10 shadow-2xl backdrop-blur-2xl" style="background: rgba(255, 255, 255, 0.96);">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="./admin_icon_192.png" alt="אפליקציית ניהול של החנות" class="w-12 h-12 rounded-2xl object-cover border border-black/10 shrink-0" />
+        <div class="min-w-0 text-right">
+          <div class="text-[13.5px] font-bold text-[#1E1A16] truncate">אפליקציית ניהול של החנות</div>
+          <div class="text-[11px] text-[#6E655B] truncate">התקנה למסך הבית בגישה מהירה</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="triggerAdminInstall()" class="px-4 py-2 rounded-full bg-[#1E1A16] text-white text-xs font-semibold shadow-sm active:scale-95 transition-all whitespace-nowrap">
+          התקנה
+        </button>
+        <button type="button" onclick="dismissAdminInstallBanner()" aria-label="סגירה" class="w-7 h-7 rounded-full flex items-center justify-center text-[#6E655B] hover:bg-black/5 text-xs">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner App Manual Install Sheet (iOS Safari / Fallback) -->
+  <div id="adminManualInstallSheet" onclick="if(event.target===this)closeAdminManualInstallSheet()" class="hidden fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div dir="rtl" class="w-full max-w-sm rounded-[28px] bg-[#FAF8F3] border border-white p-5 space-y-4 shadow-2xl text-right">
+      <div class="flex items-center gap-3">
+        <img src="./admin_icon_192.png" alt="אפליקציית ניהול של החנות" class="w-14 h-14 rounded-2xl object-cover border border-black/10" />
+        <div>
+          <h4 class="brand-serif text-2xl leading-none text-[#1E1A16]">אפליקציית ניהול של החנות</h4>
+          <p class="text-xs text-[#6E655B] mt-1">גישה ישירה ממסך הבית של הטלפון</p>
+        </div>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-white border border-black/5 space-y-2 text-xs text-[#1E1A16]">
+        <p><strong>ב-Chrome:</strong> פתחו את תפריט שלוש הנקודות ובחרו <strong>התקנת אפליקציה</strong> (Install app).</p>
+        <p><strong>באייפון (Safari):</strong> לחצו על כפתור <strong>השיתוף</strong> ובחרו <strong>הוספה למסך הבית</strong>.</p>
+      </div>
+      <button type="button" onclick="closeAdminManualInstallSheet()" class="w-full py-2.5 rounded-full bg-[#1E1A16] text-white text-xs font-semibold">
+        הבנתי
+      </button>
+    </div>
+  </div>
 
   <!-- Minimalist Clean Header (Zero Clutter) -->
   <header class="sticky top-0 z-30 border-b backdrop-blur-xl" style="background: rgba(246, 243, 236, 0.90); border-color: var(--line);">
@@ -489,6 +535,8 @@
       </div>
       <input id="cloudUrlInput" dir="ltr" type="url" placeholder="Worker URL" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs" />
       <input id="cloudPinInput" dir="ltr" type="password" placeholder="PIN (optional)" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs" />
+      <input id="devPosBridgeInput" dir="ltr" type="url" placeholder="POS / CashOnTab4 Bridge URL (HTTPS)" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs font-mono" />
+      <input id="devHostedIframeInput" dir="ltr" type="url" placeholder="Hosted Payment Terminal URL (HTTPS)" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs font-mono" />
       <div class="flex flex-wrap gap-2">
         <button type="button" onclick="saveCloudSettings()" class="px-4 py-2 rounded-full bg-[#1E1A16] text-white text-xs font-semibold">שמירה</button>
         <button type="button" onclick="createDemoOrder(); closeDevModal();" class="px-4 py-2 rounded-full bg-[#FAF8F3] border border-black/10 text-xs font-semibold">+ הזמנת בדיקה</button>
@@ -1199,11 +1247,20 @@
       showAdminToast("המוצר הוסר");
     }
 
+    const ADMIN_DEV_POS_KEY = "makolet_tzivon_dev_pos_v1";
+
     // ==================== DEVELOPER TOOLS (?dev=1 ONLY) ====================
     function openDevModal() {
       const cfg = window.MakoletSync.getCloudConfig();
       document.getElementById("cloudUrlInput").value = cfg.apiUrl || "";
       document.getElementById("cloudPinInput").value = cfg.adminPin || "";
+      try {
+        const posCfg = JSON.parse(localStorage.getItem(ADMIN_DEV_POS_KEY) || "{}");
+        const bEl = document.getElementById("devPosBridgeInput");
+        const hEl = document.getElementById("devHostedIframeInput");
+        if (bEl) bEl.value = posCfg.bridgeEndpointUrl || "";
+        if (hEl) hEl.value = posCfg.hostedIframeUrl || "";
+      } catch (e) {}
       document.getElementById("devModal").classList.remove("hidden");
     }
     function closeDevModal() { document.getElementById("devModal").classList.add("hidden"); }
@@ -1211,7 +1268,12 @@
     async function saveCloudSettings() {
       const apiUrl = document.getElementById("cloudUrlInput").value.trim();
       const adminPin = document.getElementById("cloudPinInput").value.trim();
+      const bridgeEndpointUrl = (document.getElementById("devPosBridgeInput")?.value || "").trim();
+      const hostedIframeUrl = (document.getElementById("devHostedIframeInput")?.value || "").trim();
       window.MakoletSync.setCloudConfig({ apiUrl, adminPin });
+      try {
+        localStorage.setItem(ADMIN_DEV_POS_KEY, JSON.stringify({ bridgeEndpointUrl, hostedIframeUrl }));
+      } catch (e) {}
       const msg = document.getElementById("cloudTestResult");
       msg.classList.remove("hidden");
       msg.textContent = "נשמר ✓";
@@ -1302,7 +1364,73 @@
       }
     }
 
+    // ==================== ADMIN PWA INSTALL & SERVICE WORKER ====================
+    let deferredAdminInstallPrompt = null;
+    let adminInstallBannerDismissed = false;
+
+    function isAdminStandalone() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function showAdminInstallBanner() {
+      if (adminInstallBannerDismissed || isAdminStandalone()) return;
+      const b = document.getElementById("adminInstallBanner");
+      if (b) b.classList.remove("hidden");
+    }
+
+    function dismissAdminInstallBanner() {
+      adminInstallBannerDismissed = true;
+      const b = document.getElementById("adminInstallBanner");
+      if (b) b.classList.add("hidden");
+    }
+
+    function closeAdminManualInstallSheet() {
+      const s = document.getElementById("adminManualInstallSheet");
+      if (s) s.classList.add("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (evt) => {
+      evt.preventDefault();
+      deferredAdminInstallPrompt = evt;
+      showAdminInstallBanner();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredAdminInstallPrompt = null;
+      dismissAdminInstallBanner();
+      showAdminToast("אפליקציית הניהול הותקנה בהצלחה ✓");
+    });
+
+    async function triggerAdminInstall() {
+      if (deferredAdminInstallPrompt) {
+        try {
+          await deferredAdminInstallPrompt.prompt();
+          const choice = await deferredAdminInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            deferredAdminInstallPrompt = null;
+            dismissAdminInstallBanner();
+          }
+          return;
+        } catch (e) {}
+      }
+      dismissAdminInstallBanner();
+      const s = document.getElementById("adminManualInstallSheet");
+      if (s) s.classList.remove("hidden");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
     bootAdmin();
+    setTimeout(() => {
+      if (!isAdminStandalone()) showAdminInstallBanner();
+    }, 600);
   </script>
 </body>
 </html>
