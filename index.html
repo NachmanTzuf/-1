@@ -26,6 +26,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="מכולת צבעון" />
   <link rel="manifest" href="./manifest.json" />
+  <script>
+    window.__makoletDeferredInstall = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.__makoletDeferredInstall = e;
+      window.dispatchEvent(new CustomEvent("makolet-install-ready"));
+    });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+  </script>
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon_64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon_192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple_touch_icon_180.png" />
@@ -988,38 +999,6 @@
       </div>
     </div>
   </div>
-
-  <!-- 3. INSTANT INSTALL FALLBACK SHEET (FOR IPHONE SAFARI OR PREVIEW) -->
-  <div
-    id="pwaManualInstallSheet"
-    onclick="if(event.target===this)closeManualInstallSheet()"
-    class="hidden fixed inset-0 z-[105] bg-black/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
-  >
-    <div dir="rtl" class="w-full max-w-sm rounded-[28px] bg-[#F8F9F3] border border-white p-5 space-y-4 shadow-2xl text-right">
-      <div class="flex items-center gap-3">
-        <img
-          src="./logo_circle.png"
-          alt="מכולת צבעון"
-          class="w-14 h-14 rounded-2xl object-contain bg-[#F2F3E5] p-1 border border-[#DEDCD0]"
-        />
-        <div>
-          <h4 class="art-title text-2xl leading-none text-[#221D18]">התקנת מכולת צבעון</h4>
-          <p class="text-xs text-[#5B6055] mt-1">גישה מהירה מהמסך הראשי בלי לפתוח דפדפן</p>
-        </div>
-      </div>
-      <div class="p-3.5 rounded-2xl bg-white/85 border border-[#E4E6DC] space-y-2 text-xs text-[#2C3329]">
-        <p><strong>ב Google Chrome:</strong> לחצו על תפריט שלוש הנקודות למעלה ובחרו <strong>התקנת אפליקציה</strong> (Install app).</p>
-        <p><strong>באייפון (Safari):</strong> לחצו על כפתור <strong>השיתוף</strong> למטה ובחרו <strong>הוספה למסך הבית</strong>.</p>
-      </div>
-      <button
-        type="button"
-        onclick="closeManualInstallSheet()"
-        class="w-full py-2.5 rounded-full lux-btn-primary text-xs font-medium"
-      >
-        הבנתי, תודה
-      </button>
-    </div>
-  </div>
   <!-- === END SPLASH AND CHROME INSTALL === -->
 
 
@@ -1367,7 +1346,6 @@
           <div id="menuCartThumbsRow"></div>
           <span id="menuCutoffTitle"></span>
         </div>
-        <button type="button" id="menuInstallRow" onclick="triggerPwaInstall()" class="hidden">הורדת האפליקציה</button>
       </div>
     </div>
 
@@ -1477,14 +1455,9 @@
 
     <!-- ==================== PAGE 3: ULTRA-CLEAN CART & MINIMALIST CHECKOUT ==================== -->
     <div id="viewCart" class="hidden max-w-3xl mx-auto pt-4 space-y-6">
-      <header class="text-center space-y-2.5">
+      <header class="text-center space-y-2">
         <h1 class="art-title text-4xl sm:text-5xl leading-none">העגלה שלי</h1>
         <p class="art-subtitle text-sm" style="color: var(--ink-secondary)">משלוח חינם בקיבוץ צבעון או איסוף מהמחסן</p>
-        <div id="clearCartPageWrap" class="hidden pt-1">
-          <button type="button" id="clearCartPageBtn" onclick="openClearCartModal()" class="px-4 py-1.5 rounded-full liquid-glass-pill text-xs font-medium text-rose-700 hover:opacity-85">
-            ריקון העגלה
-          </button>
-        </div>
       </header>
 
       <div id="cartEmptyState" class="liquid-glass-card rounded-[32px] py-16 px-6 text-center space-y-4 max-w-md mx-auto">
@@ -1575,6 +1548,20 @@
                   </button>
                 </div>
 
+                <!-- Clean Prominent Cash Payment Option -->
+                <button
+                  type="button"
+                  id="payChoiceCashBtn"
+                  onclick="setSelectedPaymentChoice('cash')"
+                  class="w-full h-12 px-4 rounded-2xl liquid-glass-pill text-sm font-semibold flex items-center justify-center gap-2 transition-all"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2.5" y="6" width="19" height="12" rx="2.5"/>
+                    <circle cx="12" cy="12" r="2.5"/>
+                  </svg>
+                  <span>תשלום במזומן</span>
+                </button>
+
                 <!-- Saved Card Banner (Auto-shown if resident previously saved card) -->
                 <div id="savedCardFastBanner" class="hidden p-3 rounded-2xl liquid-glass-pill flex items-center justify-between gap-2 text-xs">
                   <div class="font-medium" id="savedCardFastTitle">כרטיס שמור</div>
@@ -1659,13 +1646,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Subtle Save As Weekly List Link -->
-        <div class="text-center pb-2">
-          <button type="button" onclick="openSaveListModalFromCart()" class="text-xs font-medium underline underline-offset-4 hover:opacity-75" style="color: var(--ink-secondary);">
-            שמירת העגלה כרשימה שבועית
-          </button>
-        </div>
       </div>
     </div>
 
@@ -1697,12 +1677,6 @@
 
       <!-- Sub-panel A: Saved Liked Items -->
       <div id="likesSavedPanel" class="space-y-6">
-        <div id="likesSavedActionsRow" class="hidden flex justify-center">
-          <button type="button" onclick="addAllRegularsToCart()" class="px-6 py-2.5 rounded-full liquid-glass-card text-xs font-medium hover:opacity-85">
-            הוסף את כל המוצרים לעגלה
-          </button>
-        </div>
-
         <div id="likesEmptyState" class="liquid-glass-card rounded-[30px] py-16 px-6 text-center space-y-3 max-w-md mx-auto">
           <div class="minimal-glass-icon-well mx-auto">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
@@ -1825,7 +1799,7 @@
           <button type="button" onclick="goHomeShop()" class="min-w-[164px] px-6 py-2.5 rounded-full lux-btn-primary text-xs sm:text-sm font-medium hover:opacity-90">
             חזרה לחנות
           </button>
-          <button type="button" id="pwaInstallAppBtn" onclick="triggerPwaInstall()" class="min-w-[164px] px-6 py-2.5 rounded-full liquid-glass-card text-xs sm:text-sm font-medium hover:opacity-85">
+          <button type="button" id="pwaInstallAppBtn" onclick="triggerPwaInstall()" class="hidden min-w-[164px] px-6 py-2.5 rounded-full liquid-glass-card text-xs sm:text-sm font-medium hover:opacity-85">
             התקנת האפליקציה
           </button>
         </div>
@@ -1930,12 +1904,8 @@
   <!-- ==================== VISIBLE BOTTOM FOOTER ==================== -->
   <footer class="relative z-10 mt-1 pt-2.5 px-4 sm:px-8 text-[11.5px]" style="border-top: 1px solid var(--line); color: var(--ink-secondary); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);">
     <div class="max-w-3xl mx-auto flex flex-col items-center justify-center gap-1.5 text-center">
-      <div class="flex flex-wrap items-center justify-center gap-3 font-medium" style="color: var(--ink);">
-        <button type="button" onclick="openTermsModal('howto')" class="hover:underline">איך משתמשים באתר</button>
-        <span>·</span>
-        <button type="button" onclick="openTermsModal('terms')" class="hover:underline">תקנון האתר (11/08/2026)</button>
-        <span>·</span>
-        <button type="button" onclick="openTermsModal('privacy')" class="hover:underline">הצהרת פרטיות</button>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-medium" style="color: var(--ink);">
+        <button type="button" onclick="openTermsModal('terms')" class="hover:underline">תקנון ופרטיות</button>
         <span>·</span>
         <button type="button" onclick="openContactModal()" class="hover:underline">יצירת קשר</button>
       </div>
@@ -1992,16 +1962,6 @@
       <div class="grid grid-cols-2 gap-2.5">
         <button type="button" onclick="closeSaveBasketModal()" class="py-2.5 rounded-full liquid-glass-pill text-xs font-medium">ביטול</button>
         <button type="button" onclick="confirmSaveBasket()" class="py-2.5 rounded-full lux-btn-primary text-xs font-medium">שמירה</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="clearCartModal" class="hidden fixed inset-0 z-50 bg-black/35 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeClearCartModal()">
-    <div class="liquid-glass-card rounded-[30px] max-w-sm w-full p-6 space-y-4 text-center">
-      <h3 class="art-title text-2xl leading-none">לרוקן את העגלה?</h3>
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button type="button" onclick="closeClearCartModal()" class="py-2.5 rounded-full liquid-glass-pill text-xs font-medium">ביטול</button>
-        <button type="button" onclick="confirmClearCart()" class="py-2.5 rounded-full bg-rose-700 text-white text-xs font-medium">ריקון</button>
       </div>
     </div>
   </div>
@@ -3169,17 +3129,10 @@
         : null;
 
       document.getElementById("productPageContent").innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center justify-start">
           <button type="button" onclick="backFromProductPage()" class="px-5 py-2 rounded-full liquid-glass-card text-xs font-medium hover:opacity-85">
             חזרה למדף
           </button>
-          <div class="flex flex-wrap gap-1.5">
-            ${sku.cats.map(c => `
-              <button type="button" onclick="selectVisualCategory('${escapeHtml(c)}'); switchView('shop');" class="px-3.5 py-1.5 rounded-full liquid-glass-pill text-xs hover:opacity-85">
-                ${escapeHtml(c.replace(/^\d+\.\s*/, ""))}
-              </button>
-            `).join("")}
-          </div>
         </div>
 
         <div class="liquid-glass-card rounded-[34px] p-6 sm:p-10 mt-4 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-center">
@@ -3360,7 +3313,8 @@
     }
 
     function setSelectedPaymentChoice(method) {
-      state.selectedPaymentChoice = method === "google_pay" ? "google_pay" : "credit_card";
+      if (method === "google_pay" || method === "cash") state.selectedPaymentChoice = method;
+      else state.selectedPaymentChoice = "credit_card";
       syncCheckoutPaymentMethodUi();
     }
 
@@ -3378,13 +3332,15 @@
       const choice = state.selectedPaymentChoice || "credit_card";
       const gpayBtn = document.getElementById("payChoiceGpayBtn");
       const cardBtn = document.getElementById("payChoiceCardBtn");
-      if (gpayBtn && cardBtn) {
-        const isGp = choice === "google_pay";
-        gpayBtn.style.background = isGp ? "var(--oak-grad)" : "";
-        gpayBtn.style.color = isGp ? "var(--accent-fg)" : "var(--ink)";
-        cardBtn.style.background = !isGp ? "var(--oak-grad)" : "";
-        cardBtn.style.color = !isGp ? "var(--accent-fg)" : "var(--ink)";
-      }
+      const cashBtn = document.getElementById("payChoiceCashBtn");
+      const styleBtn = (el, active) => {
+        if (!el) return;
+        el.style.background = active ? "var(--oak-grad)" : "";
+        el.style.color = active ? "var(--accent-fg)" : "var(--ink)";
+      };
+      styleBtn(gpayBtn, choice === "google_pay");
+      styleBtn(cardBtn, choice === "credit_card");
+      styleBtn(cashBtn, choice === "cash");
 
       const banner = document.getElementById("savedCardFastBanner");
       const bannerTitle = document.getElementById("savedCardFastTitle");
@@ -3401,7 +3357,9 @@
       }
 
       if (btn) {
-        if (choice === "google_pay") {
+        if (choice === "cash") {
+          btn.textContent = "אישור והזמנה במזומן";
+        } else if (choice === "google_pay") {
           btn.textContent = "לתשלום ב-Google Pay";
         } else if (hasSaved) {
           btn.textContent = "אישור והזמנה בכרטיס השמור";
@@ -3425,10 +3383,6 @@
       const empty = rows.length === 0;
       document.getElementById("cartEmptyState").classList.toggle("hidden", !empty);
       document.getElementById("cartFilledGrid").classList.toggle("hidden", empty);
-      const clearWrap = document.getElementById("clearCartPageWrap");
-      if (clearWrap) clearWrap.classList.toggle("hidden", empty);
-      const clearBtn = document.getElementById("clearCartPageBtn");
-      if (clearBtn) clearBtn.classList.toggle("hidden", empty);
       if (empty) return;
 
       document.getElementById("cartTotalFigure").textContent = formatNis(totalPrice);
@@ -3521,24 +3475,8 @@
 
     function renderLikesPage() {
       const skus = state.regulars.map(id => SKU_BY_ID.get(id)).filter(Boolean);
-      const actionsRow = document.getElementById("likesSavedActionsRow");
-      if (actionsRow) actionsRow.classList.toggle("hidden", skus.length === 0);
       document.getElementById("likesEmptyState").classList.toggle("hidden", skus.length > 0);
       document.getElementById("likesGrid").innerHTML = skus.map(buildProductCardHtml).join("");
-    }
-
-    function addAllRegularsToCart() {
-      if (state.regulars.length === 0) { showToast("טרם נשמרו מוצרים אהובים"); return; }
-      for (const skuId of state.regulars) {
-        if (SKU_BY_ID.has(skuId)) {
-          const cur = state.cart[skuId] || { qty: 0, note: "" };
-          state.cart[skuId] = { qty: cur.qty + 1, note: cur.note };
-          updateSingleCardDom(skuId);
-        }
-      }
-      safeSaveStorage();
-      updateGlobalCounters();
-      showToast("כל המוצרים האהובים נוספו לעגלה");
     }
 
     function openAddToListModal(skuId) {
@@ -3905,6 +3843,18 @@
       safeSaveStorage();
 
       const choice = state.selectedPaymentChoice || "credit_card";
+      if (choice === "cash") {
+        finalizeOrderSubmission({
+          paymentType: "CASH",
+          cardBrand: "תשלום במזומן",
+          last4: "",
+          cardToken: "CASH_ON_DELIVERY",
+          installments: 1,
+          shvaApprovalCode: "CASH"
+        });
+        return;
+      }
+
       if (choice === "google_pay") {
         processGooglePayOrder();
         return;
@@ -4121,6 +4071,7 @@
         house,
         orderType: state.checkoutOrderType,
         orderTypeLabel: state.checkoutOrderType === "delivery" ? `משלוח לבית ${house}` : "איסוף עצמי",
+        paymentMethodLabel: (paymentMeta && paymentMeta.cardBrand) || "כרטיס אשראי",
         totalPrice,
         lines: rows.map(r => ({
           skuId: r.sku.id,
@@ -4178,19 +4129,6 @@
           </div>
         </div>
       `;
-    }
-
-    function openClearCartModal() { document.getElementById("clearCartModal").classList.remove("hidden"); pushAppHistoryGuard(); }
-    function closeClearCartModal() { document.getElementById("clearCartModal").classList.add("hidden"); }
-    function confirmClearCart() {
-      const ids = Object.keys(state.cart);
-      state.cart = {};
-      safeSaveStorage();
-      closeClearCartModal();
-      ids.forEach(updateSingleCardDom);
-      updateGlobalCounters();
-      renderCartPage();
-      showToast("העגלה רוקנה");
     }
 
     function savePaymentGatewayConfig(withToast) {
@@ -4565,10 +4503,8 @@
     }
 
     function handleMinimalBackStep() {
-      if (isElVisible("pwaManualInstallSheet")) { closeManualInstallSheet(); return; }
       if (isElVisible("termsModal")) { closeTermsModal(); return; }
       if (isElVisible("contactModal")) { closeContactModal(); return; }
-      if (isElVisible("clearCartModal")) { closeClearCartModal(); return; }
       if (isElVisible("saveBasketModal")) { closeSaveBasketModal(); return; }
       if (isElVisible("addToListModal")) { closeAddToListModal(); return; }
       if (isElVisible("onboardingModal")) {
@@ -4598,8 +4534,8 @@
     window.addEventListener("touchstart", armGestureHistoryGuard, { passive: true });
     window.addEventListener("keydown", armGestureHistoryGuard, { passive: true });
 
-    // === SPLASH & CHROME AUTO INSTALL CONTROLLER ===
-    let deferredPwaPrompt = null;
+    // === SPLASH & NATIVE BROWSER INSTALL CONTROLLER ===
+    let deferredPwaPrompt = window.__makoletDeferredInstall || null;
     let splashDismissed = false;
     let chromeBannerDismissed = false;
 
@@ -4610,8 +4546,20 @@
       );
     }
 
+    function syncNativeInstallUi() {
+      const canInstall = Boolean(deferredPwaPrompt) && !isRunningStandalonePwa();
+      const banner = document.getElementById("chromeAutoInstallBanner");
+      if (banner) {
+        banner.classList.toggle("hidden", !canInstall || chromeBannerDismissed);
+      }
+      const settingsBtn = document.getElementById("pwaInstallAppBtn");
+      if (settingsBtn) {
+        settingsBtn.classList.toggle("hidden", !canInstall);
+      }
+    }
+
     function showChromeAutoInstallBanner() {
-      if (chromeBannerDismissed || isRunningStandalonePwa()) return;
+      if (!deferredPwaPrompt || chromeBannerDismissed || isRunningStandalonePwa()) return;
       const banner = document.getElementById("chromeAutoInstallBanner");
       if (banner) banner.classList.remove("hidden");
     }
@@ -4620,11 +4568,6 @@
       chromeBannerDismissed = true;
       const banner = document.getElementById("chromeAutoInstallBanner");
       if (banner) banner.classList.add("hidden");
-    }
-
-    function closeManualInstallSheet() {
-      const sheet = document.getElementById("pwaManualInstallSheet");
-      if (sheet) sheet.classList.add("hidden");
     }
 
     function dismissSplashScreen() {
@@ -4640,42 +4583,46 @@
       }
     }
 
+    window.addEventListener("makolet-install-ready", () => {
+      if (window.__makoletDeferredInstall) {
+        deferredPwaPrompt = window.__makoletDeferredInstall;
+      }
+      syncNativeInstallUi();
+    });
+
     window.addEventListener("beforeinstallprompt", (evt) => {
       evt.preventDefault();
       deferredPwaPrompt = evt;
-      showChromeAutoInstallBanner();
-      const settingsBtn = document.getElementById("pwaInstallAppBtn");
-      if (settingsBtn) settingsBtn.classList.remove("hidden");
+      window.__makoletDeferredInstall = evt;
+      syncNativeInstallUi();
     });
 
     window.addEventListener("appinstalled", () => {
       deferredPwaPrompt = null;
+      window.__makoletDeferredInstall = null;
       dismissChromeInstallBanner();
-      const menuInstall = document.getElementById("menuInstallRow");
-      if (menuInstall) menuInstall.classList.add("hidden");
+      syncNativeInstallUi();
       showToast("האפליקציה הותקנה בהצלחה על המכשיר");
     });
 
     async function triggerPwaInstall() {
-      if (deferredPwaPrompt) {
-        try {
-          await deferredPwaPrompt.prompt();
-          const choice = await deferredPwaPrompt.userChoice;
-          if (choice && choice.outcome === "accepted") {
-            deferredPwaPrompt = null;
-            dismissChromeInstallBanner();
-          }
-          return;
-        } catch (err) {}
+      const promptEvent = deferredPwaPrompt || window.__makoletDeferredInstall;
+      if (!promptEvent) {
+        syncNativeInstallUi();
+        return;
       }
-      dismissChromeInstallBanner();
-      const sheet = document.getElementById("pwaManualInstallSheet");
-      if (sheet) {
-        sheet.classList.remove("hidden");
-        pushAppHistoryGuard();
-      }
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          deferredPwaPrompt = null;
+          window.__makoletDeferredInstall = null;
+          dismissChromeInstallBanner();
+        }
+      } catch (err) {}
+      syncNativeInstallUi();
     }
-    // === END SPLASH & CHROME AUTO INSTALL CONTROLLER ===
+    // === END SPLASH & NATIVE INSTALL CONTROLLER ===
 
     function initApp() {
       initAppHistoryGuard();
@@ -4693,9 +4640,7 @@
       startCategoryAutoStep();
       checkInitialOnboarding();
       setTimeout(dismissSplashScreen, 420);
-      setTimeout(() => {
-        if (!isRunningStandalonePwa()) showChromeAutoInstallBanner();
-      }, 950);
+      syncNativeInstallUi();
 
       if (window.MakoletSync) {
         window.MakoletSync.onSync((evt) => {
@@ -4731,11 +4676,6 @@
     }
     window.addEventListener("hashchange", applyInitialHashRoute);
     applyInitialHashRoute();
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
 
   </script>
 </body>
