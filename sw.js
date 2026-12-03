@@ -1,9 +1,12 @@
-const SHELL_CACHE = "makolet_tzivon_shell_v9";
-const MEDIA_CACHE = "makolet_tzivon_media_v9";
+const SHELL_CACHE = "makolet_tzivon_shell_v10";
+const MEDIA_CACHE = "makolet_tzivon_media_v10";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./admin.html",
+  "./sync-bridge.js",
+  "./photo_paths.json",
   "./logo_circle.png",
   "./og_thumb.jpg",
   "./og_share.jpg",
@@ -48,11 +51,13 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(SHELL_CACHE).then((c) => c.put("./index.html", clone));
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(SHELL_CACHE).then((c) => c.put(req, clone));
+          }
           return res;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() => caches.match(req).then((m) => m || caches.match("./index.html")))
     );
     return;
   }

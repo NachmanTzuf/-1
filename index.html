@@ -40,51 +40,47 @@
       --font-subtitle: "Frank Ruhl Libre", "Bellefair", Georgia, serif;
       --font-body: "Rubik", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-      /* Light Theme: Warm Sunlit Galilee Woodland + Refined Smoked-Walnut Contrast (Zero Kitschy Brown!) */
-      --bg-base: #E6E9DF;
-      --bg-orb-1: rgba(154, 179, 140, 0.42);
-      --bg-orb-2: rgba(202, 186, 158, 0.34);
-      --bg-orb-3: rgba(164, 188, 153, 0.38);
+      /* Light Theme: Ultra-Minimalist Warm Alabaster Luxury & Smoked Espresso Ink */
+      --bg-base: #F6F3EC;
+      --bg-orb-1: rgba(235, 228, 214, 0.52);
+      --bg-orb-2: rgba(242, 236, 224, 0.44);
+      --bg-orb-3: rgba(226, 220, 206, 0.36);
 
-      /* Refined Natural Walnut/Espresso Contrast (Subtle, Non-Kitschy) */
-      --oak-grad: linear-gradient(135deg, #3A312A 0%, #2B231E 100%);
-      --icon-brown: #5E432C;
-      --oak-soft-bg: rgba(94, 67, 44, 0.09);
-      --oak-border: rgba(72, 54, 39, 0.16);
+      /* Refined Espresso Contrast */
+      --oak-grad: linear-gradient(135deg, #2C251F 0%, #1E1A16 100%);
+      --icon-brown: #4E4237;
+      --oak-soft-bg: rgba(78, 66, 55, 0.08);
+      --oak-border: rgba(30, 26, 22, 0.10);
 
-      --glass-bg: linear-gradient(135deg, rgba(252, 252, 248, 0.84) 0%, rgba(245, 247, 240, 0.68) 55%, rgba(249, 248, 242, 0.78) 100%);
-      /* High-opacity unified menu cards so forest branches never make top cards half see-through */
-      --glass-strip-bg: linear-gradient(135deg, rgba(251, 251, 247, 0.94) 0%, rgba(244, 246, 239, 0.91) 100%);
-      --glass-nav-bg: linear-gradient(135deg, rgba(252, 252, 248, 0.86) 0%, rgba(244, 247, 239, 0.70) 55%, rgba(249, 248, 242, 0.80) 100%);
-      --glass-blob-bg: linear-gradient(135deg, rgba(253, 253, 250, 0.88) 0%, rgba(243, 245, 237, 0.74) 100%);
-      --glass-float-bg: linear-gradient(135deg, rgba(252, 251, 247, 0.84) 0%, rgba(242, 243, 235, 0.72) 100%);
-      --glass-pill-bg: rgba(252, 251, 247, 0.72);
-      --glass-input-bg: rgba(253, 253, 250, 0.76);
-      --glass-border: rgba(255, 255, 255, 0.92);
-      --glass-border-outer: rgba(58, 48, 38, 0.11);
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 250, 246, 0.92) 100%);
+      --glass-strip-bg: rgba(255, 255, 255, 0.96);
+      --glass-nav-bg: rgba(255, 255, 255, 0.88);
+      --glass-blob-bg: rgba(255, 255, 255, 0.92);
+      --glass-float-bg: rgba(255, 255, 255, 0.90);
+      --glass-pill-bg: rgba(255, 255, 255, 0.86);
+      --glass-input-bg: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(30, 26, 22, 0.08);
+      --glass-border-outer: rgba(30, 26, 22, 0.04);
       --glass-shadow:
-        0 18px 42px -12px rgba(34, 30, 24, 0.14),
-        0 3px 12px -2px rgba(34, 30, 24, 0.06),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.44);
+        0 10px 28px -10px rgba(30, 26, 22, 0.08),
+        0 2px 8px -2px rgba(30, 26, 22, 0.04);
       --glass-card-shadow:
-        0 14px 32px -14px rgba(34, 30, 24, 0.11),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+        0 8px 24px -10px rgba(30, 26, 22, 0.07),
+        0 1px 4px rgba(30, 26, 22, 0.03);
 
-      --veil-bg: rgba(230, 233, 223, 0.86);
-      --banner-opacity: 0.90;
+      --veil-bg: rgba(246, 243, 236, 0.92);
+      --banner-opacity: 0;
 
-      --ink: #221D18;
-      --ink-secondary: #564D43;
-      --ink-muted: #787066;
-      --line: rgba(58, 48, 38, 0.10);
-      --accent: #332A23;
+      --ink: #1E1A16;
+      --ink-secondary: #6E655B;
+      --ink-muted: #93897E;
+      --line: rgba(30, 26, 22, 0.09);
+      --accent: #1E1A16;
       --accent-fg: #FAF8F4;
-      --accent-tint: rgba(74, 58, 44, 0.11);
-      --img-well-bg: rgba(253, 253, 250, 0.96);
-      --card-radius: 26px;
-      --grid-gap: 14px;
+      --accent-tint: rgba(30, 26, 22, 0.07);
+      --img-well-bg: #FFFFFF;
+      --card-radius: 24px;
+      --grid-gap: 12px;
     }
 
     /* Dark Theme: Warm Deep Galilee Forest & Dark Walnut Wood (Zero Black!) */
@@ -206,76 +202,12 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Bar'am Oak Forest Reserve Top Bleeding Banner */
+    /* Calm Warm Minimalist Background (Noisy forest image suppressed cleanly) */
     .tzivon-forest-bleed {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 400px;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 1) 0%,
-        rgba(0, 0, 0, 0.94) 36%,
-        rgba(0, 0, 0, 0.65) 62%,
-        rgba(0, 0, 0, 0.24) 84%,
-        rgba(0, 0, 0, 0) 100%
-      );
-      mask-image: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 1) 0%,
-        rgba(0, 0, 0, 0.94) 36%,
-        rgba(0, 0, 0, 0.65) 62%,
-        rgba(0, 0, 0, 0.24) 84%,
-        rgba(0, 0, 0, 0) 100%
-      );
-    }
-    @media (min-width: 768px) {
-      .tzivon-forest-bleed {
-        height: 430px;
-      }
-    }
-    .tzivon-forest-bleed img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 28%;
-      opacity: var(--banner-opacity);
-      filter: saturate(1.06) contrast(1.01);
-    }
-    .tzivon-forest-bleed .baram-forest-fullbg {
-      filter: brightness(1.18) saturate(0.95) contrast(0.93);
-    }
-    body.theme-dark .tzivon-forest-bleed .baram-forest-fullbg {
-      filter: brightness(0.95);
-    }
-    .tzivon-forest-bleed::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(228, 238, 220, 0.56) 0%,
-        rgba(224, 234, 215, 0.36) 24%,
-        rgba(226, 234, 219, 0.28) 50%,
-        rgba(228, 234, 222, 0.68) 78%,
-        var(--bg-base) 100%
-      );
-    }
-    body.theme-dark .tzivon-forest-bleed::after {
-      background: linear-gradient(
-        180deg,
-        rgba(30, 37, 29, 0.06) 0%,
-        rgba(30, 37, 29, 0.28) 48%,
-        rgba(30, 37, 29, 0.72) 78%,
-        var(--bg-base) 100%
-      );
+      display: none !important;
     }
 
-    /* Edge-to-Edge Apple Liquid Glass Top Bar (Zero White Borders, Light Sage Canopy Tint) */
+    /* Edge-to-Edge Frosted Warm Alabaster Top Bar */
     .apple-liquid-bar {
       position: fixed;
       top: 0;
@@ -285,37 +217,38 @@
       width: 100%;
       border-radius: 0;
       padding-top: env(safe-area-inset-top, 0px);
-      background: rgba(244, 249, 239, 0.34);
-      backdrop-filter: blur(36px) saturate(155%);
-      -webkit-backdrop-filter: blur(36px) saturate(155%);
-      border: none;
+      background: rgba(246, 243, 236, 0.86);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      border-bottom: 1px solid rgba(30, 26, 22, 0.08);
       outline: none;
-      box-shadow: 0 8px 28px -12px rgba(18, 24, 16, 0.14);
+      box-shadow: 0 4px 20px -8px rgba(30, 26, 22, 0.06);
     }
     body.theme-dark .apple-liquid-bar {
-      background: rgba(24, 31, 22, 0.30);
+      background: rgba(24, 24, 21, 0.82);
+      border-bottom: 1px solid rgba(245, 240, 230, 0.10);
       box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.38);
     }
     .apple-liquid-search {
-      background: rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: none;
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 22, 0.09);
       outline: none;
-      box-shadow: inset 0 1px 4px rgba(24, 28, 20, 0.08);
-      color: #191511;
-      transition: background 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: inset 0 1px 2px rgba(30, 26, 22, 0.03);
+      color: #1E1A16;
+      transition: background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .apple-liquid-search::placeholder {
-      color: rgba(28, 22, 17, 0.78);
+      color: rgba(110, 101, 91, 0.88);
       opacity: 1;
     }
     .apple-liquid-search:focus {
-      background: rgba(255, 255, 255, 0.42);
-      box-shadow: inset 0 1px 4px rgba(24, 28, 20, 0.10), 0 0 0 2px rgba(58, 49, 42, 0.12);
+      background: #FFFFFF;
+      border-color: rgba(30, 26, 22, 0.24);
+      box-shadow: 0 0 0 3px rgba(30, 26, 22, 0.06);
     }
     body.theme-dark .apple-liquid-search {
       background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(245, 240, 230, 0.14);
       box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.22);
       color: #F7F4EC;
     }
@@ -326,36 +259,38 @@
       background: rgba(255, 255, 255, 0.16);
     }
     .apple-liquid-icon-btn {
-      background: rgba(255, 255, 255, 0.24);
-      border: none;
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 22, 0.09);
       outline: none;
-      color: #261E17;
+      color: #1E1A16;
+      box-shadow: 0 2px 8px rgba(30, 26, 22, 0.04);
     }
     body.theme-dark .apple-liquid-icon-btn {
       background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(245, 240, 230, 0.12);
       color: #F4EFE4;
     }
 
-    /* Liquid Glass Surfaces */
+    /* Clean Warm Surfaces */
     .liquid-glass-nav {
       background: var(--glass-nav-bg);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       border: 1px solid var(--glass-border);
-      outline: 1px solid var(--glass-border-outer);
+      outline: none;
       box-shadow: var(--glass-shadow);
     }
 
     .liquid-glass-card, .lux-surface {
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
       border: 1px solid var(--glass-border);
-      outline: 1px solid var(--glass-border-outer);
+      outline: none;
       box-shadow: var(--glass-card-shadow);
     }
 
-    /* Locked Zero-Scroll Casual-Luxury Boutique Menu Sheet */
+    /* Locked Zero-Scroll Warm Minimalist Boutique Menu Sheet */
     .menu-fixed-overlay {
       position: fixed;
       top: calc(env(safe-area-inset-top, 0px) + 64px);
@@ -366,20 +301,18 @@
       overflow: hidden;
       touch-action: none;
       overscroll-behavior: none;
-      background: linear-gradient(180deg, rgba(16, 26, 15, 0.56) 0%, rgba(20, 30, 19, 0.42) 45%, rgba(230, 233, 223, 0.88) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(246, 243, 236, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
     body.theme-dark .menu-fixed-overlay {
-      background: linear-gradient(180deg, rgba(14, 20, 13, 0.80) 0%, rgba(20, 28, 19, 0.88) 100%);
+      background: rgba(24, 24, 21, 0.95);
     }
     .menu-boutique-sheet {
-      background: rgba(251, 252, 248, 0.88);
-      backdrop-filter: blur(32px) saturate(180%);
-      -webkit-backdrop-filter: blur(32px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 22, 0.08);
       outline: none;
-      box-shadow: var(--glass-card-shadow);
+      box-shadow: 0 10px 30px -12px rgba(30, 26, 22, 0.09);
       border-radius: 26px;
       padding: 0;
       gap: 0;
@@ -390,7 +323,7 @@
       min-height: 0;
     }
     body.theme-dark .menu-boutique-sheet {
-      background: rgba(36, 45, 34, 0.88);
+      background: rgba(34, 34, 30, 0.96);
       border: 1px solid rgba(245, 240, 230, 0.14);
     }
     .menu-boutique-row {
@@ -473,22 +406,21 @@
       color: var(--ink);
     }
 
-    /* Symmetrical Bottom Floating Pair (Apple Liquid Glass: Clear, Blurred, Zero White Edges) */
+    /* Symmetrical Bottom Floating Pair (Clean Porcelain Floating Capsules) */
     .floating-sym-btn {
-      height: 52px;
-      min-width: 138px;
+      height: 50px;
+      min-width: 136px;
       padding: 0 18px;
       border-radius: 9999px;
-      background: rgba(248, 250, 244, 0.24);
-      backdrop-filter: blur(34px) saturate(185%);
-      -webkit-backdrop-filter: blur(34px) saturate(185%);
-      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(30, 26, 22, 0.09);
       outline: none;
       box-shadow:
-        0 14px 36px -8px rgba(16, 22, 14, 0.26),
-        0 2px 10px -2px rgba(16, 22, 14, 0.10);
-      color: #191511;
-      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.45);
+        0 10px 26px -8px rgba(30, 26, 22, 0.16),
+        0 2px 8px -2px rgba(30, 26, 22, 0.06);
+      color: #1E1A16;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -496,14 +428,13 @@
       transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease, background 0.18s ease;
     }
     body.theme-dark .floating-sym-btn {
-      background: rgba(28, 36, 26, 0.30);
-      border: none;
+      background: rgba(34, 34, 30, 0.92);
+      border: 1px solid rgba(245, 240, 230, 0.14);
       outline: none;
       box-shadow:
         0 16px 38px -8px rgba(0, 0, 0, 0.52),
         0 2px 10px -2px rgba(0, 0, 0, 0.28);
       color: #F8F6EE;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
     }
     .floating-sym-btn:hover {
       transform: translateY(-2px) scale(1.02);
@@ -587,32 +518,30 @@
       padding: 6px 11px;
       height: 58px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(252, 253, 248, 0.62) 0%, rgba(242, 246, 237, 0.48) 100%);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 22, 0.08);
       outline: none;
-      box-shadow:
-        0 10px 26px -10px rgba(22, 30, 18, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 14px -6px rgba(30, 26, 22, 0.07);
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
       text-align: right;
       user-select: none;
       overflow: hidden;
     }
     body.theme-dark .cat-wide-pill {
-      background: linear-gradient(135deg, rgba(42, 52, 40, 0.58) 0%, rgba(34, 42, 32, 0.46) 100%);
+      background: rgba(34, 34, 30, 0.90);
       border: 1px solid rgba(245, 240, 230, 0.14);
       outline: none;
     }
     .cat-wide-pill:hover {
       transform: translateY(-1px);
+      box-shadow: 0 8px 20px -8px rgba(30, 26, 22, 0.11);
     }
     .cat-wide-pill.active {
-      background: linear-gradient(135deg, rgba(244, 247, 238, 0.80) 0%, rgba(232, 238, 222, 0.68) 100%);
-      border: 1.5px solid var(--icon-brown);
+      background: #FAF8F3;
+      border: 1.5px solid #1E1A16;
       outline: none;
+      box-shadow: 0 6px 18px -6px rgba(30, 26, 22, 0.13);
     }
     body.theme-dark .cat-wide-pill.active {
       background: rgba(94, 67, 44, 0.42);
@@ -622,8 +551,8 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(72, 54, 39, 0.08);
+      background: #F9F7F2;
+      border: 1px solid rgba(30, 26, 22, 0.06);
       padding: 2.5px;
       display: flex;
       align-items: center;
@@ -664,12 +593,10 @@
     }
 
     .cat-pag-capsule {
-      background: rgba(250, 252, 246, 0.46);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 22, 0.08);
       outline: none;
-      box-shadow: 0 6px 18px -8px rgba(18, 24, 16, 0.16);
+      box-shadow: 0 3px 12px -6px rgba(30, 26, 22, 0.08);
     }
     body.theme-dark .cat-pag-capsule {
       background: rgba(28, 36, 26, 0.46);
@@ -955,38 +882,33 @@
 <body id="appBody" class="min-h-screen flex flex-col antialiased relative overflow-x-hidden">
 
   <!-- === START SPLASH AND CHROME INSTALL === -->
-  <!-- 1. LUXURY BAR'AM OAK FOREST LOADING SCREEN WITH GIANT STORE CREST -->
+  <!-- 1. ULTRA-MINIMALIST WARM LUXURY LOADING SCREEN WITH CREST -->
   <div
     id="forestSplashScreen"
     onclick="dismissSplashScreen()"
     class="fixed inset-0 z-[110] grid p-6 select-none overflow-hidden transition-all duration-700"
-    style="background-color: #233022; grid-template-rows: 1fr auto 1fr; align-items: center; justify-items: center;"
+    style="background: linear-gradient(180deg, #FAF8F4 0%, #F3EFE6 100%); grid-template-rows: 1fr auto 1fr; align-items: center; justify-items: center;"
   >
-    <div class="absolute inset-0 baram-forest-fullbg scale-[1.03]"></div>
-    <div
-      class="absolute inset-0"
-      style="background: linear-gradient(180deg, rgba(22, 34, 20, 0.44) 0%, rgba(28, 43, 25, 0.24) 40%, rgba(18, 30, 16, 0.56) 76%, rgba(11, 19, 10, 0.88) 100%);"
-    ></div>
     <div
       class="absolute inset-0 pointer-events-none"
-      style="background: radial-gradient(circle at 50% 50%, rgba(248, 244, 228, 0.34) 0%, rgba(248, 244, 228, 0) 58%);"
+      style="background: radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.92) 0%, rgba(246, 243, 236, 0) 68%);"
     ></div>
 
-    <!-- UPPER ZONE: Artistic Farm-Luxury Title -->
+    <!-- UPPER ZONE: Calm Warm Minimalist Title -->
     <div class="relative z-10 flex flex-col items-center text-center self-center pt-4">
-      <svg class="w-16 h-5 text-[#F6F2E7]/85 mb-2" viewBox="0 0 80 24" fill="none" stroke="currentColor" stroke-width="1.3">
+      <svg class="w-16 h-5 text-[#6E655B]/75 mb-2" viewBox="0 0 80 24" fill="none" stroke="currentColor" stroke-width="1.3">
         <path stroke-linecap="round" d="M6 12h24m20 0h24" />
         <path stroke-linecap="round" stroke-linejoin="round" d="M40 5c2.6 2.8 4 5.2 4 7s-1.4 4.2-4 7c-2.6-2.8-4-5.2-4-7s1.4-4.2 4-7z" />
       </svg>
       <h2
-        class="text-[54px] sm:text-[68px] leading-[0.94] tracking-wide text-[#FAF7EC]"
-        style="font-family: 'Bellefair', 'Bona Nova', 'Frank Ruhl Libre', serif; text-shadow: 0 4px 24px rgba(10, 18, 9, 0.58);"
+        class="text-[52px] sm:text-[64px] leading-[0.94] tracking-wide text-[#1E1A16]"
+        style="font-family: 'Bellefair', 'Bona Nova', 'Frank Ruhl Libre', serif;"
       >
         מכולת צבעון
       </h2>
       <span
-        class="mt-2.5 text-[15px] sm:text-[17px] tracking-[0.09em] text-[#F1ECE0]/92"
-        style="font-family: 'Bona Nova', 'Frank Ruhl Libre', serif; text-shadow: 0 2px 12px rgba(10, 18, 9, 0.55);"
+        class="mt-2.5 text-[15px] sm:text-[17px] tracking-[0.09em] text-[#6E655B]"
+        style="font-family: 'Bona Nova', 'Frank Ruhl Libre', serif;"
       >
         הסל הירוק · קיבוץ צבעון
       </span>
@@ -995,23 +917,23 @@
     <!-- MIDDLE ZONE: Dead-Center Big Circular Seal -->
     <div class="relative z-10 flex items-center justify-center splash-crest-anim">
       <div
-        class="rounded-full overflow-hidden"
-        style="box-shadow: 0 28px 64px rgba(10, 18, 9, 0.52), 0 0 0 1.5px rgba(250, 247, 236, 0.30), 0 0 54px rgba(246, 242, 224, 0.24);"
+        class="rounded-full overflow-hidden bg-white p-1"
+        style="box-shadow: 0 20px 52px rgba(30, 26, 22, 0.12), 0 0 0 1px rgba(30, 26, 22, 0.08);"
       >
         <img
           src="./logo_circle.png"
           alt="מכולת צבעון הסל הירוק"
-          class="w-[235px] h-[235px] sm:w-[270px] sm:h-[270px] object-cover block rounded-full"
+          class="w-[225px] h-[225px] sm:w-[258px] sm:h-[258px] object-cover block rounded-full"
         />
       </div>
     </div>
 
     <!-- BOTTOM ZONE: Shimmer Bar Grounded Toward Bottom -->
     <div class="relative z-10 self-end pb-8 sm:pb-10 flex flex-col items-center gap-2.5">
-      <div class="w-44 h-[4px] rounded-full bg-[#FAF7EC]/28 overflow-hidden backdrop-blur-xs">
-        <div class="w-20 h-full rounded-full bg-[#FAF7EC] splash-bar-shimmer"></div>
+      <div class="w-40 h-[3px] rounded-full bg-[#1E1A16]/12 overflow-hidden">
+        <div class="w-20 h-full rounded-full bg-[#1E1A16]/75 splash-bar-shimmer"></div>
       </div>
-      <span class="text-[12px] tracking-[0.14em] text-[#EFEAD8]/80">שמורת אלוני ברעם</span>
+      <span class="text-[12px] tracking-[0.14em] text-[#756C62]">שמורת אלוני ברעם</span>
     </div>
   </div>
 
@@ -1216,18 +1138,11 @@
   <div
     id="onboardingModal"
     class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 pt-24 pb-6 overflow-y-auto glass-fade"
-    style="background-color: #243122;"
+    style="background: rgba(246, 243, 236, 0.94); backdrop-filter: blur(18px);"
   >
-    <!-- Clean Full-Screen Bar'am Oak Forest Background Behind Account Registration -->
-    <div class="fixed inset-0 baram-forest-fullbg pointer-events-none"></div>
     <div
-      class="fixed inset-0 pointer-events-none"
-      style="background: radial-gradient(circle at 50% 42%, rgba(246, 248, 240, 0.24) 0%, rgba(20, 29, 18, 0.52) 100%);"
-    ></div>
-
-    <div
-      class="rounded-[34px] max-w-md w-full p-6 sm:p-7 space-y-4 relative z-10 border border-white/90 shadow-2xl backdrop-blur-2xl my-auto"
-      style="background: linear-gradient(155deg, rgba(250, 251, 246, 0.92) 0%, rgba(240, 243, 233, 0.88) 100%); box-shadow: 0 28px 68px -14px rgba(12, 18, 10, 0.48);"
+      class="rounded-[34px] max-w-md w-full p-6 sm:p-7 space-y-4 relative z-10 border border-black/10 shadow-2xl my-auto"
+      style="background: #FFFFFF; box-shadow: 0 24px 60px -14px rgba(30, 26, 22, 0.16);"
     >
 
       <!-- STEP A: Main Welcome Card with Official Store Crest & Tzivon Forest Identity -->
@@ -1348,17 +1263,17 @@
         <div class="flex flex-col items-center text-center pt-3 shrink-0">
           <h2
             class="text-[36px] sm:text-[42px] leading-none tracking-wide"
-            style="font-family: 'Bellefair', 'Bona Nova', 'Frank Ruhl Libre', serif; color: #F6F2E7; text-shadow: 0 3px 16px rgba(12, 20, 10, 0.60);"
+            style="font-family: 'Bellefair', 'Bona Nova', 'Frank Ruhl Libre', serif; color: var(--ink);"
           >
             מכולת צבעון
           </h2>
           <p
             class="text-[14.5px] sm:text-[15.5px] mt-1 tracking-[0.05em]"
-            style="font-family: 'Bona Nova', 'Frank Ruhl Libre', serif; color: #EFEAD8; text-shadow: 0 2px 10px rgba(12, 20, 10, 0.55);"
+            style="font-family: 'Bona Nova', 'Frank Ruhl Libre', serif; color: var(--ink-secondary);"
           >
             הסל הירוק · קיבוץ צבעון
           </p>
-          <div class="w-16 h-[1px] bg-[#EFEAD8]/50 mt-2"></div>
+          <div class="w-16 h-[1px] mt-2" style="background-color: var(--line);"></div>
         </div>
 
         <nav aria-label="תפריט ראשי" class="menu-boutique-sheet my-[18px]">
@@ -1471,8 +1386,8 @@
       </div>
     </div>
 
-    <!-- ==================== PAGE 1: BAR'AM OAK FOREST VISUAL SHOP ==================== -->
-    <div id="viewShop" class="pt-[48px]">
+    <!-- ==================== PAGE 1: MINIMALIST WARM LUXURY SHOP ==================== -->
+    <div id="viewShop" class="pt-[20px]">
 
       <!-- FLOWY 4-AT-A-TIME CENTERED SNAP CATEGORY CAROUSEL -->
       <section id="categoryBoxesSection" aria-label="קטגוריות המכולת">
@@ -1523,8 +1438,8 @@
         </div>
       </section>
 
-      <!-- Compact One-Line Boutique Section Header (Exact 48px Top Margin Symmetry) -->
-      <section class="flex items-center justify-between gap-2 px-1 mt-[48px] mb-[12px]">
+      <!-- Compact One-Line Boutique Section Header -->
+      <section class="flex items-center justify-between gap-2 px-1 mt-[20px] mb-[12px]">
         <div class="flex items-baseline gap-2 min-w-0">
           <h1 id="shopHeadingTitle" class="art-title text-[22px] sm:text-[26px] leading-none truncate">כל החנות</h1>
           <span id="shopHeadingCount" class="text-xs font-medium shrink-0" style="color: var(--ink-secondary)">· 494</span>
@@ -1913,14 +1828,17 @@
           <h1 class="art-title text-4xl sm:text-5xl leading-none">הגדרות</h1>
           <p class="art-subtitle text-sm sm:text-base" style="color: var(--ink-secondary)">עיצוב, נגישות, פרופיל תושב וחיבור מהיר לסליקת אוטוסופט 20</p>
         </div>
-        <div class="flex items-center justify-center gap-3">
-          <button type="button" onclick="goHomeShop()" class="min-w-[148px] px-5 py-2.5 rounded-full liquid-glass-card text-xs font-medium hover:opacity-85">
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" onclick="goHomeShop()" class="min-w-[132px] px-4 py-2.5 rounded-full liquid-glass-card text-xs font-medium hover:opacity-85">
             חזרה לחנות
           </button>
-          <button type="button" onclick="reopenOnboarding()" class="min-w-[148px] px-5 py-2.5 rounded-full lux-btn-primary text-xs font-medium">
+          <a href="./admin.html" class="min-w-[148px] px-5 py-2.5 rounded-full lux-btn-primary text-xs font-medium text-center">
+            ניהול והזמנות (בעל החנות)
+          </a>
+          <button type="button" onclick="reopenOnboarding()" class="min-w-[132px] px-4 py-2.5 rounded-full liquid-glass-card text-xs font-medium hover:opacity-85">
             חיבור חשבון Google
           </button>
-          <button type="button" id="pwaInstallAppBtn" onclick="triggerPwaInstall()" class="min-w-[148px] px-5 py-2.5 rounded-full liquid-glass-card text-xs font-medium hover:opacity-85">
+          <button type="button" id="pwaInstallAppBtn" onclick="triggerPwaInstall()" class="min-w-[132px] px-4 py-2.5 rounded-full liquid-glass-card text-xs font-medium hover:opacity-85">
             הורדת האפליקציה
           </button>
         </div>
@@ -2193,6 +2111,7 @@
 
   <div id="toastContainer" class="fixed bottom-20 left-5 z-50 space-y-2 pointer-events-none"></div>
 
+  <script src="./sync-bridge.js"></script>
   <script>
     // =========================================================================
     // 1. CATALOG DATA, LIVE ORIGINAL LOGO & PRODUCT PHOTO RESOLVER
@@ -2223,27 +2142,9 @@
       "34. כללי לא למאכל": "p53", "35. לחתול ולכלב": "p78"
     };
 
-    const ALL_35_CATEGORIES = Array.from(
-      new Set(STORE_DATA.skus.flatMap(s => s.cats))
-    ).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
-
-    const CATEGORY_COUNTS = new Map();
-    for (const c of ALL_35_CATEGORIES) {
-      CATEGORY_COUNTS.set(c, STORE_DATA.skus.filter(s => s.cats.includes(c)).length);
-    }
-
-    // 36 items total ("כל החנות" + 35 categories) -> Exactly 9 centered pages of 4 categories!
-    const VISUAL_CATEGORY_BOXES = [
-      { id: "all", label: "כל החנות", count: STORE_DATA.skus.length, img: "p27" },
-      ...ALL_35_CATEGORIES.map(c => ({
-        id: c,
-        label: c.replace(/^\d+\.\s*/, ""),
-        count: CATEGORY_COUNTS.get(c) || 0,
-        img: CATEGORY_THUMB_MAP[c] || "p01"
-      }))
-    ];
-
-    const CAT_TOTAL_PAGES = Math.ceil(VISUAL_CATEGORY_BOXES.length / 4);
+    const BASE_SKUS = STORE_DATA.skus.map(s => ({ ...s }));
+    let VISUAL_CATEGORY_BOXES = [];
+    let CAT_TOTAL_PAGES = 1;
 
     const STARTER_BASKETS = [
       {
@@ -2290,18 +2191,15 @@
     const LIVE_RESOLVED_PHOTO = new Map();
     const PROBED_SKUS = new Set();
 
-    for (const s of STORE_DATA.skus) {
-      SKU_BY_ID.set(s.id, s);
-      if (s.barcode && !SKU_BY_BARCODE.has(s.barcode)) {
-        SKU_BY_BARCODE.set(s.barcode, s);
-      }
-    }
-
     function getFallbackPhoto(imgKey) {
+      if (typeof imgKey === "string" && (imgKey.startsWith("http") || imgKey.startsWith("data:") || imgKey.startsWith("./"))) {
+        return imgKey;
+      }
       return (STORE_DATA.photoPaths && STORE_DATA.photoPaths[imgKey]) || STORE_DATA.photoPaths.p01;
     }
 
     function getBestSkuPhoto(sku) {
+      if (sku && sku.customPhoto) return sku.customPhoto;
       if (LIVE_RESOLVED_PHOTO.has(sku.id)) return LIVE_RESOLVED_PHOTO.get(sku.id);
       return getFallbackPhoto(sku.img);
     }
@@ -2441,19 +2339,49 @@
     }
 
     const SEARCH_INDEX = new Map();
-    for (const sku of STORE_DATA.skus) {
-      const nameNorm = normClean(sku.name);
-      const fullNorm = normClean(`${sku.name} ${sku.posName} ${sku.brand || ""} ${sku.desc || ""} ${sku.aliases || ""} ${sku.unit} ${sku.cats.join(" ")} ${sku.kw || ""}`);
-      const tokens = Array.from(new Set(fullNorm.split(" ").filter(t => t.length >= 2)));
-      SEARCH_INDEX.set(sku.id, {
-        nameNorm,
-        fullNorm,
-        barcode: sku.barcode || "",
-        tokens,
-        skels: tokens.map(hebrewSkeleton),
-        phons: tokens.map(phoneticKey)
-      });
+
+    function rebuildCatalogAndTaxonomy(preserveCategory) {
+      const merged = window.MakoletSync ? window.MakoletSync.applyCatalogPatches(BASE_SKUS) : BASE_SKUS;
+      if (window.MakoletTaxonomy) {
+        const { boxes, activeSkus } = window.MakoletTaxonomy.classifyAndBuildCategories(merged);
+        STORE_DATA.skus = activeSkus;
+        VISUAL_CATEGORY_BOXES = boxes;
+      } else {
+        STORE_DATA.skus = merged;
+        VISUAL_CATEGORY_BOXES = [{ id: "all", label: "כל החנות", count: merged.length, img: "p27" }];
+      }
+      CAT_TOTAL_PAGES = Math.max(1, Math.ceil(VISUAL_CATEGORY_BOXES.length / 4));
+
+      SKU_BY_ID.clear();
+      SKU_BY_BARCODE.clear();
+      SEARCH_INDEX.clear();
+      for (const sku of STORE_DATA.skus) {
+        SKU_BY_ID.set(sku.id, sku);
+        if (sku.barcode && !SKU_BY_BARCODE.has(sku.barcode)) {
+          SKU_BY_BARCODE.set(sku.barcode, sku);
+        }
+        const nameNorm = normClean(sku.name);
+        const fullNorm = normClean(`${sku.name} ${sku.posName || ""} ${sku.brand || ""} ${sku.desc || ""} ${sku.aliases || ""} ${sku.unit || ""} ${(sku.cats || []).join(" ")} ${sku.kw || ""}`);
+        const tokens = Array.from(new Set(fullNorm.split(" ").filter(t => t.length >= 2)));
+        SEARCH_INDEX.set(sku.id, {
+          nameNorm,
+          fullNorm,
+          barcode: sku.barcode || "",
+          tokens,
+          skels: tokens.map(hebrewSkeleton),
+          phons: tokens.map(phoneticKey)
+        });
+      }
+
+      if (!preserveCategory || (state.activeCategory !== "all" && !VISUAL_CATEGORY_BOXES.some(b => b.id === state.activeCategory))) {
+        state.activeCategory = "all";
+      }
+      if (state.catPageIndex >= CAT_TOTAL_PAGES) {
+        state.catPageIndex = 0;
+      }
     }
+
+    rebuildCatalogAndTaxonomy(false);
 
     function scoreQueryAgainstSku(qRaw, sku) {
       const idx = SEARCH_INDEX.get(sku.id);
@@ -3020,6 +2948,8 @@
       expandedGrid.classList.add("hidden");
       if (expandLabel) expandLabel.textContent = "כל הקטגוריות";
 
+      if (state.catPageIndex >= CAT_TOTAL_PAGES) state.catPageIndex = 0;
+
       const slidesHtml = [];
       for (let p = 0; p < CAT_TOTAL_PAGES; p++) {
         const group = VISUAL_CATEGORY_BOXES.slice(p * 4, p * 4 + 4);
@@ -3311,9 +3241,12 @@
       const isFav = state.regulars.includes(sku.id);
       const photoSrc = getBestSkuPhoto(sku);
 
-      const related = STORE_DATA.skus
-        .filter(s => s.id !== sku.id && s.cats.some(c => sku.cats.includes(c)))
-        .slice(0, 5);
+      const related = window.MakoletTaxonomy
+        ? window.MakoletTaxonomy.computeSimilarProducts(sku, STORE_DATA.skus, 8)
+        : STORE_DATA.skus.filter(s => s.id !== sku.id && s.cats.some(c => sku.cats.includes(c))).slice(0, 8);
+      const complementaryBox = window.MakoletTaxonomy
+        ? window.MakoletTaxonomy.getComplementaryCategory(sku, VISUAL_CATEGORY_BOXES)
+        : null;
 
       document.getElementById("productPageContent").innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3395,10 +3328,28 @@
 
         ${related.length > 0 ? `
           <div class="pt-4 space-y-4">
-            <h2 class="art-title text-2xl sm:text-3xl text-center">עוד מאותה מחלקה</h2>
+            <div class="text-center space-y-1">
+              <h2 class="art-title text-2xl sm:text-3xl">מוצרים דומים שעשויים להתאים</h2>
+              <p class="text-xs" style="color: var(--ink-secondary)">מדורג מהמוצר הקרוב ביותר</p>
+            </div>
             <div class="shop-products-grid">
               ${related.map(buildProductCardHtml).join("")}
             </div>
+          </div>
+        ` : ""}
+
+        ${complementaryBox ? `
+          <div class="pt-3 pb-4 text-center">
+            <button
+              type="button"
+              onclick="selectVisualCategory('${escapeHtml(complementaryBox.id)}'); switchView('shop'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full liquid-glass-card text-xs sm:text-sm font-semibold hover:opacity-85 transition-opacity"
+              style="color: var(--ink);"
+            >
+              <span>משלים לקנייה שלך:</span>
+              <span class="underline underline-offset-4">${escapeHtml(complementaryBox.label)} (${complementaryBox.count})</span>
+              <span>←</span>
+            </button>
           </div>
         ` : ""}
       `;
@@ -3425,7 +3376,7 @@
         const lineTotal = sku.price * entry.qty;
         totalItems += entry.qty;
         totalPrice += lineTotal;
-        if (sku.cats.some(c => c.startsWith("20."))) hasWine = true;
+        if (sku.cats.some(c => c === "יינות" || c.startsWith("20."))) hasWine = true;
         rows.push({ sku, qty: entry.qty, note: entry.note || "", lineTotal });
       }
       return { totalItems, totalPrice, hasWine, rows };
@@ -4116,14 +4067,35 @@
       const fullPayload = buildAutosoftOrderPayload(Object.assign({ orderId }, paymentMeta || {}));
       const bridgeResult = await dispatchOrderToLiveBridgeIfConfigured(fullPayload);
 
-      state.orderHistory.unshift({
+      const orderRecord = {
         orderId,
         shvaRef,
         dateText,
+        createdAt: Date.now(),
+        status: "new",
+        customerName: fullName,
+        phone,
+        house,
+        orderType: state.checkoutOrderType,
         orderTypeLabel: state.checkoutOrderType === "delivery" ? `משלוח לבית ${house}` : "איסוף עצמי",
         totalPrice,
-        lines: rows.map(r => ({ skuId: r.sku.id, barcode: r.sku.barcode, name: r.sku.name, qty: r.qty, note: r.note }))
-      });
+        lines: rows.map(r => ({
+          skuId: r.sku.id,
+          barcode: r.sku.barcode || "",
+          name: r.sku.posName || r.sku.name,
+          unit: r.sku.unit || "",
+          qty: r.qty,
+          price: r.sku.price,
+          note: r.note || "",
+          photo: getBestSkuPhoto(r.sku),
+          picked: false
+        }))
+      };
+
+      state.orderHistory.unshift(orderRecord);
+      if (window.MakoletSync) {
+        await window.MakoletSync.submitOrder(orderRecord);
+      }
 
       const waLines = [
         `*הזמנה #${orderId} – מכולת צבעון*`,
@@ -4649,6 +4621,7 @@
       safeLoadStorage();
       applyVisualSettings();
       probeOriginalStoreLogo();
+      rebuildCatalogAndTaxonomy(true);
       renderSortButtons();
       renderVisualCategoryBoxes();
       renderShopShelfFresh();
@@ -4658,7 +4631,28 @@
       setupInfiniteScroll();
       startCategoryAutoStep();
       checkInitialOnboarding();
-      setTimeout(dismissSplashScreen, 1450);
+      setTimeout(dismissSplashScreen, 1150);
+
+      if (window.MakoletSync) {
+        window.MakoletSync.onSync((evt) => {
+          if (evt && (evt.type === "catalog_updated" || evt.type === "catalog")) {
+            rebuildCatalogAndTaxonomy(true);
+            renderVisualCategoryBoxes();
+            renderShopShelfFresh();
+            updateGlobalCounters();
+            if (state.view === "product") renderProductPage();
+            if (state.view === "cart") renderCartPage();
+          }
+        });
+        window.MakoletSync.fetchCloudCatalog().then((res) => {
+          if (res) {
+            rebuildCatalogAndTaxonomy(true);
+            renderVisualCategoryBoxes();
+            renderShopShelfFresh();
+            updateGlobalCounters();
+          }
+        }).catch(() => {});
+      }
     }
 
     initApp();
