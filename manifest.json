@@ -14,8 +14,8 @@
   ],
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
-  "background_color": "#233022",
-  "theme_color": "#233022",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
   "categories": [
     "shopping",
     "food"

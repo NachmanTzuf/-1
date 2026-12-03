@@ -3,267 +3,503 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>ניהול מכולת צבעון · הזמנות וקטלוג</title>
+  <meta name="theme-color" content="#F6F3EC" />
+  <title>מכולת צבעון · ניהול</title>
   <link rel="icon" type="image/png" href="./logo_circle.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Bellefair&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Bona+Nova:wght@400;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
       --bg: #F6F3EC;
       --surface: #FFFFFF;
       --surface-soft: #FAF8F3;
       --ink: #1E1A16;
-      --ink-muted: #756C62;
-      --line: rgba(30, 26, 22, 0.09);
-      --accent: #1E1A16;
+      --ink-secondary: #6E655B;
+      --line: rgba(30, 26, 22, 0.08);
+      --icon-brown: #4E4237;
       --green: #2B623D;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: 'Assistant', system-ui, -apple-system, sans-serif;
+      font-family: 'Rubik', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
     }
-    .brand-serif { font-family: 'Bellefair', serif; }
-    .card {
+    .brand-serif { font-family: 'Bellefair', 'Bona Nova', serif; }
+    .clean-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      box-shadow: 0 6px 22px -12px rgba(30, 26, 22, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 4px 18px -10px rgba(30, 26, 22, 0.07);
     }
-    .tab-pill {
-      transition: all 0.16s ease;
+    .bottom-nav-wrap {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--line);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    .tab-pill.active {
-      background: var(--ink);
-      color: #FAF8F4;
-      box-shadow: 0 4px 12px rgba(30, 26, 22, 0.16);
+    .bottom-nav-btn {
+      color: #8A8177;
+      transition: color 0.15s ease, transform 0.12s ease;
+    }
+    .bottom-nav-btn.active {
+      color: var(--ink);
+    }
+    .bottom-nav-btn:active {
+      transform: scale(0.95);
     }
     .price-flash {
-      animation: priceSavedFlash 1.1s ease;
+      animation: priceSavedFlash 1s ease;
     }
     @keyframes priceSavedFlash {
       0% { background-color: rgba(43, 98, 61, 0.18); border-color: rgba(43, 98, 61, 0.65); }
-      100% { background-color: #FFFFFF; border-color: var(--line); }
+      100% { background-color: #FFFFFF; border-color: rgba(30, 26, 22, 0.12); }
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Matching Customer Storefront 4-Category Swipe Carousel */
+    .cat-carousel-viewport {
+      width: 100%;
+      direction: ltr;
+      overflow: hidden;
+      padding: 0;
+      touch-action: pan-y;
+    }
+    .cat-carousel-track {
+      display: flex;
+      direction: ltr;
+      width: 100%;
+      will-change: transform;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cat-page-slide {
+      width: 100%;
+      min-width: 100%;
+      max-width: 100%;
+      flex: 0 0 100%;
+      direction: rtl;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, 58px);
+      gap: 9px 10px;
+      padding: 0 2px;
+    }
+    .cat-wide-pill {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 11px;
+      height: 58px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 22, 0.08);
+      box-shadow: 0 4px 14px -6px rgba(30, 26, 22, 0.07);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+    }
+    .cat-wide-pill.active {
+      background: #FAF8F3;
+      border: 1.5px solid #1E1A16;
+      box-shadow: 0 6px 18px -6px rgba(30, 26, 22, 0.13);
+    }
+    .cat-wide-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #F9F7F2;
+      border: 1px solid rgba(30, 26, 22, 0.06);
+      padding: 2.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cat-wide-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .cat-wide-text {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.16;
+    }
+    .cat-wide-title {
+      font-family: 'Bona Nova', 'Rubik', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-wide-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-pag-capsule {
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 26, 22, 0.08);
+      box-shadow: 0 3px 12px -6px rgba(30, 26, 22, 0.08);
+    }
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: rgba(58, 49, 42, 0.25);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .cat-dot.active {
+      width: 22px;
+      height: 7px;
+      background: var(--icon-brown);
+    }
   </style>
 </head>
-<body class="pb-20">
+<body class="pb-24">
 
-  <!-- Sticky Warm Minimalist Owner Header -->
-  <header class="sticky top-0 z-40 border-b backdrop-blur-xl" style="background: rgba(246, 243, 236, 0.88); border-color: var(--line);">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <img src="./logo_circle.png" alt="מכולת צבעון" class="w-10 h-10 rounded-full object-cover border border-black/10 shrink-0" />
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="brand-serif text-2xl leading-none truncate">ניהול מכולת צבעון</h1>
-            <span id="syncStatusDot" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-white border border-black/10 text-[#6E655B]">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-              <span>סנכרון מיידי</span>
-            </span>
-          </div>
-          <p class="text-xs truncate" style="color: var(--ink-muted);">הזמנות נכנסות, עריכת מחירים והוספת פריטים בקליק</p>
-        </div>
+  <!-- Minimalist Clean Header (Zero Clutter) -->
+  <header class="sticky top-0 z-30 border-b backdrop-blur-xl" style="background: rgba(246, 243, 236, 0.90); border-color: var(--line);">
+    <div class="max-w-2xl mx-auto h-14 px-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img src="./logo_circle.png" alt="מכולת צבעון" class="w-9 h-9 rounded-full object-cover border border-black/10" />
+        <span class="brand-serif text-[26px] leading-none">מכולת צבעון</span>
       </div>
-
-      <a
-        href="./index.html"
-        class="px-3.5 py-2 rounded-full bg-white border border-black/10 text-xs font-semibold hover:bg-black/5 shrink-0"
-      >
-        לחנות ←
-      </a>
-    </div>
-
-    <!-- Clean 3-Tab Switcher -->
-    <div class="max-w-3xl mx-auto px-4 pb-3">
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-white/80 border border-black/10">
-        <button type="button" id="tabBtnOrders" onclick="switchTab('orders')" class="tab-pill active py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5">
-          <span>הזמנות</span>
-          <span id="ordersNewBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-700 text-white text-[10.5px] flex items-center justify-center">0</span>
+      <div class="flex items-center gap-2">
+        <button id="devToolsBtn" type="button" onclick="openDevModal()" class="hidden w-8 h-8 rounded-full bg-white border border-black/10 flex items-center justify-center text-xs">
+          ⚙
         </button>
-        <button type="button" id="tabBtnCatalog" onclick="switchTab('catalog')" class="tab-pill py-2 rounded-full text-xs sm:text-sm font-semibold">
-          מוצרים ומחירים
-        </button>
-        <button type="button" id="tabBtnSettings" onclick="switchTab('settings')" class="tab-pill py-2 rounded-full text-xs sm:text-sm font-semibold">
-          חיבור וגיבוי
-        </button>
+        <a href="./index.html" class="px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-xs font-medium hover:bg-black/5">
+          לחנות
+        </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 pt-5 space-y-5">
+  <main class="max-w-2xl mx-auto px-3.5 pt-4">
 
-    <!-- ==================== TAB 1: MINIMALIST PHOTO-STRIP ORDERS ==================== -->
-    <section id="panelOrders" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+    <!-- ==================== TAB 1: ORDERS (ULTRA-CLEAN PHOTO STRIPS) ==================== -->
+    <section id="panelOrders" class="space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" data-ord-filter="all" onclick="setOrderFilter('all')" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1E1A16] text-white">הכל</button>
-          <button type="button" data-ord-filter="new" onclick="setOrderFilter('new')" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-black/10">חדשות</button>
-          <button type="button" data-ord-filter="picking" onclick="setOrderFilter('picking')" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-black/10">בליקוט</button>
-          <button type="button" data-ord-filter="done" onclick="setOrderFilter('done')" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-black/10">הושלמו</button>
+          <button type="button" data-ord-filter="all" onclick="setOrderFilter('all')" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1E1A16] text-white">הכל</button>
+          <button type="button" data-ord-filter="new" onclick="setOrderFilter('new')" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/10">חדשות</button>
+          <button type="button" data-ord-filter="picking" onclick="setOrderFilter('picking')" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/10">בליקוט</button>
+          <button type="button" data-ord-filter="done" onclick="setOrderFilter('done')" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/10">הושלמו</button>
         </div>
-        <button type="button" onclick="createDemoOrder()" class="px-3.5 py-1.5 rounded-full bg-white border border-black/10 text-xs font-semibold hover:bg-black/5">
-          + הזמנת הדגמה
+      </div>
+
+      <div id="ordersList" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 2: PRODUCTS & INLINE PRICE (SAME CATEGORIES + INSTANT SEARCH) ==================== -->
+    <section id="panelCatalog" class="hidden space-y-3.5">
+      <!-- Instant Prefix Search -->
+      <div class="relative flex items-center">
+        <svg class="w-[18px] h-[18px] text-[#6E655B] absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.5" />
+          <path stroke-linecap="round" d="M16 16l4.2 4.2" />
+        </svg>
+        <input
+          id="catSearchInput"
+          type="text"
+          oninput="handleAdminSearch(this.value)"
+          placeholder="חיפוש מוצר..."
+          class="w-full h-11 pr-10 pl-9 rounded-full bg-white border border-black/10 text-sm focus:outline-none focus:border-black/30"
+        />
+        <button
+          id="adminClearSearchBtn"
+          type="button"
+          onclick="clearAdminSearch()"
+          class="hidden absolute left-2.5 w-6 h-6 rounded-full bg-black/10 text-[11px] font-semibold flex items-center justify-center"
+        >
+          ✕
         </button>
       </div>
 
-      <div id="ordersList" class="space-y-4"></div>
+      <!-- Matching Visual 4-Category Swipe Carousel -->
+      <div id="adminCatSection">
+        <div
+          id="adminCatViewport"
+          class="cat-carousel-viewport"
+          onpointerdown="handleAdminCatPointerDown(event)"
+          onpointerup="handleAdminCatPointerUp(event)"
+          ontouchstart="handleAdminCatTouchStart(event)"
+          ontouchend="handleAdminCatTouchEnd(event)"
+        >
+          <div id="adminCatTrack" class="cat-carousel-track"></div>
+        </div>
+
+        <div id="adminCatExpandedGrid" class="hidden grid grid-cols-2 gap-2.5 py-1"></div>
+
+        <div id="adminCatPaginationRow" class="w-full px-[2px] mt-2">
+          <div dir="ltr" class="w-full flex items-center justify-between px-2.5 h-[34px] rounded-full cat-pag-capsule">
+            <button type="button" onclick="stepAdminCatCarousel(1)" class="w-8 h-7 rounded-full flex items-center justify-center hover:bg-black/5 shrink-0" style="color: var(--icon-brown);">
+              <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div id="adminCatDots" dir="ltr" class="flex items-center justify-between flex-1 px-4 sm:px-6"></div>
+            <button type="button" onclick="stepAdminCatCarousel(-1)" class="w-8 h-7 rounded-full flex items-center justify-center hover:bg-black/5 shrink-0" style="color: var(--icon-brown);">
+              <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Category Header -->
+      <div class="flex items-center justify-between px-1 pt-1">
+        <div class="flex items-baseline gap-2">
+          <h2 id="adminCatTitle" class="text-lg font-bold">כל החנות</h2>
+          <span id="catResultCount" class="text-xs" style="color: var(--ink-secondary);">· 0</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="adminResetCatBtn"
+            type="button"
+            onclick="selectAdminCategory('all'); clearAdminSearch();"
+            class="hidden px-3 py-1 rounded-full bg-[#1E1A16] text-white text-[11px] font-medium"
+          >
+            הכל ✕
+          </button>
+          <button
+            type="button"
+            onclick="toggleAdminExpandCats()"
+            class="px-3 py-1 rounded-full bg-white border border-black/10 text-[11px] font-medium"
+          >
+            <span id="adminExpandCatsLabel">כל הקטגוריות</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Rows with Instant Price Edit -->
+      <div id="catalogRowsList" class="space-y-2"></div>
     </section>
 
-    <!-- ==================== TAB 2: PRODUCTS & INLINE PRICE EDITOR ==================== -->
-    <section id="panelCatalog" class="hidden space-y-4">
-      <div class="flex items-center gap-2">
-        <div class="relative flex-1">
+    <!-- ==================== TAB 3: ADD PRODUCT (BARCODE SCAN + CAMERA + AUTO GOOGLE/WEB PHOTO) ==================== -->
+    <section id="panelAdd" class="hidden space-y-4">
+      <div class="clean-card p-4 space-y-4">
+        <!-- Big 2-Button Camera Capture Bar -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="openBarcodeScanner()"
+            class="h-12 rounded-2xl bg-[#1E1A16] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-xs"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/>
+              <path stroke-linecap="round" d="M7 9v6M11 9v6M14 9v6M17 9v6"/>
+            </svg>
+            <span>סרוק ברקוד</span>
+          </button>
+
+          <label class="h-12 rounded-2xl bg-[#FAF8F3] border border-black/10 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
+              <circle cx="12" cy="13" r="3.5"/>
+            </svg>
+            <span>צלם מוצר</span>
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleAddCameraPhoto(this)" />
+          </label>
+        </div>
+
+        <!-- Product Image Preview + Auto Fetched Candidates -->
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#FAF8F3] border border-black/5">
+          <img id="addPhotoPreview" src="./logo_circle.png" alt="תמונה" class="w-20 h-20 rounded-xl object-contain bg-white border border-black/10 p-1 shrink-0" />
+          <div class="flex-1 min-w-0 space-y-2">
+            <div id="addLookupStatus" class="text-xs font-medium text-[#6E655B]">סרוק ברקוד או צלם תמונה</div>
+            <div id="addPhotoGallery" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            <button type="button" onclick="searchImagesForAdd()" class="px-3 py-1 rounded-full bg-white border border-black/10 text-[11px] font-medium">
+              חפש תמונה לפי שם
+            </button>
+          </div>
+        </div>
+
+        <!-- Barcode Number with Auto Lookup -->
+        <div class="flex items-center gap-2">
           <input
-            id="catSearchInput"
+            id="addBarcodeInput"
             type="text"
-            oninput="renderCatalogList()"
-            placeholder="חיפוש מוצר לעדכון מחיר או פרטים..."
-            class="w-full h-11 pr-4 pl-9 rounded-2xl bg-white border border-black/10 text-sm focus:outline-none focus:border-black/30"
+            dir="ltr"
+            inputmode="numeric"
+            placeholder="ברקוד (אוטומטי בסריקה)"
+            oninput="maybeAutoLookupBarcode(this.value)"
+            class="flex-1 h-11 px-3.5 rounded-2xl bg-[#FAF8F3] border border-black/10 text-sm focus:outline-none"
+          />
+          <button
+            type="button"
+            onclick="runBarcodeLookup(document.getElementById('addBarcodeInput').value)"
+            class="h-11 px-4 rounded-2xl bg-white border border-black/10 text-xs font-semibold shrink-0"
+          >
+            שליפה
+          </button>
+        </div>
+
+        <!-- Essential Product Fields Only -->
+        <input
+          id="addNameInput"
+          type="text"
+          placeholder="שם המוצר"
+          class="w-full h-11 px-3.5 rounded-2xl bg-[#FAF8F3] border border-black/10 text-sm font-medium focus:outline-none"
+        />
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <input
+            id="addPriceInput"
+            type="number"
+            dir="ltr"
+            step="0.1"
+            min="0"
+            inputmode="decimal"
+            placeholder="מחיר ₪"
+            class="h-11 px-3.5 rounded-2xl bg-[#FAF8F3] border border-black/10 text-base font-bold text-center focus:outline-none"
+          />
+          <input
+            id="addUnitInput"
+            type="text"
+            placeholder="משקל / יחידה"
+            class="h-11 px-3.5 rounded-2xl bg-[#FAF8F3] border border-black/10 text-sm focus:outline-none"
           />
         </div>
+
+        <select id="addCatSelect" class="w-full h-11 px-3 rounded-2xl bg-[#FAF8F3] border border-black/10 text-sm focus:outline-none"></select>
+
         <button
           type="button"
-          onclick="openProductModal(null)"
-          class="h-11 px-4 rounded-2xl text-white text-xs sm:text-sm font-semibold shrink-0"
-          style="background: var(--ink);"
+          onclick="submitNewProduct()"
+          class="w-full h-12 rounded-full bg-[#1E1A16] text-white text-sm font-bold shadow-sm"
         >
-          + הוספת פריט
+          הוסף לחנות
         </button>
-      </div>
-
-      <div id="catFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-
-      <div class="flex items-center justify-between text-xs px-1" style="color: var(--ink-muted);">
-        <span id="catResultCount">טוען קטלוג...</span>
-        <span>הקלדת מחיר נשמרת מיידית ✓</span>
-      </div>
-
-      <div id="catalogRowsList" class="space-y-2.5"></div>
-    </section>
-
-    <!-- ==================== TAB 3: CLOUD SYNC & BACKUP ==================== -->
-    <section id="panelSettings" class="hidden space-y-4">
-      <div class="card p-5 space-y-4">
-        <div>
-          <h2 class="text-base font-bold">סנכרון ענן בין מכשירים (אופציונלי)</h2>
-          <p class="text-xs mt-1" style="color: var(--ink-muted);">
-            כברירת מחדל שינויים מסתנכרנים מיידית באותו מכשיר ודפדפן. חיבור כתובת Cloudflare Worker מאפשר קבלת הזמנות מכל טלפון ישירות לכאן.
-          </p>
-        </div>
-
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold mb-1" for="cloudUrlInput">כתובת שרת סנכרון (Worker URL)</label>
-            <input id="cloudUrlInput" dir="ltr" type="url" placeholder="https://makolet-sync.yourname.workers.dev" class="w-full h-10 px-3.5 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1" for="cloudPinInput">קוד ניהול (PIN, אופציונלי)</label>
-            <input id="cloudPinInput" dir="ltr" type="password" placeholder="לדוגמה 1234" class="w-full h-10 px-3.5 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs focus:outline-none" />
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="saveCloudSettings()" class="px-4 py-2 rounded-full text-white text-xs font-semibold" style="background: var(--ink);">
-              שמירה ובדיקת חיבור
-            </button>
-            <button type="button" onclick="syncNowFromCloud()" class="px-4 py-2 rounded-full bg-[#FAF8F3] border border-black/10 text-xs font-semibold">
-              משיכת הזמנות עכשיו
-            </button>
-          </div>
-          <p id="cloudTestResult" class="text-xs hidden"></p>
-        </div>
-      </div>
-
-      <div class="card p-5 space-y-3">
-        <h2 class="text-base font-bold">גיבוי ופעולות מהירות</h2>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="exportBackupJson()" class="px-4 py-2 rounded-full bg-[#FAF8F3] border border-black/10 text-xs font-semibold">
-            הורדת גיבוי JSON
-          </button>
-          <button type="button" onclick="createDemoOrder()" class="px-4 py-2 rounded-full bg-[#FAF8F3] border border-black/10 text-xs font-semibold">
-            + יצירת הזמנת הדגמה
-          </button>
-          <button type="button" onclick="resetLocalPatches()" class="px-4 py-2 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-            איפוס עריכות מקומיות לבסיס
-          </button>
-        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== CLEAN ADD / EDIT PRODUCT MODAL ==================== -->
-  <div id="productModal" onclick="if(event.target===this)closeProductModal()" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-md bg-white rounded-t-[28px] sm:rounded-[28px] p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl border border-black/10">
+  <!-- ==================== FIXED MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bottom-nav-wrap" aria-label="ניווט ניהול">
+    <div class="max-w-2xl mx-auto h-16 grid grid-cols-3">
+      <button type="button" id="navBtnOrders" onclick="switchTab('orders')" class="bottom-nav-btn active flex flex-col items-center justify-center gap-0.5 relative">
+        <div class="relative">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path stroke-linecap="round" d="M9 12h6M9 16h4"/>
+          </svg>
+          <span id="ordersNewBadge" class="hidden absolute -top-1.5 -left-2.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#2B623D] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </div>
+        <span class="text-[11px] font-semibold">הזמנות</span>
+      </button>
+
+      <button type="button" id="navBtnCatalog" onclick="switchTab('catalog')" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+        <span class="text-[11px] font-semibold">מוצרים</span>
+      </button>
+
+      <button type="button" id="navBtnAdd" onclick="switchTab('add')" class="bottom-nav-btn flex flex-col items-center justify-center gap-0.5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path stroke-linecap="round" d="M12 8v8M8 12h8"/>
+        </svg>
+        <span class="text-[11px] font-semibold">הוספה</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== LIVE CAMERA BARCODE SCANNER OVERLAY ==================== -->
+  <div id="barcodeScannerOverlay" class="hidden fixed inset-0 z-50 bg-black flex flex-col">
+    <div class="flex items-center justify-between p-4 text-white z-10">
+      <span class="text-sm font-semibold">כוון את המצלמה אל הברקוד</span>
+      <button type="button" onclick="closeBarcodeScanner()" class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-sm">✕</button>
+    </div>
+    <div class="relative flex-1 flex items-center justify-center overflow-hidden">
+      <video id="scannerVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+      <div class="w-72 h-40 border-2 border-white/85 rounded-2xl shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] pointer-events-none"></div>
+    </div>
+    <div class="p-4 text-center text-xs text-white/80" id="scannerStatusText">מזהה ברקוד אוטומטית...</div>
+  </div>
+
+  <!-- ==================== CLEAN EDIT PRODUCT MODAL ==================== -->
+  <div id="editProductModal" onclick="if(event.target===this)closeEditModal()" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center">
+    <div class="w-full max-w-md bg-white rounded-t-[28px] sm:rounded-[28px] p-5 space-y-3.5 max-h-[90vh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
-        <h2 id="modalTitle" class="text-lg font-bold">עריכת מוצר</h2>
-        <button type="button" onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-sm">✕</button>
+        <h3 class="text-base font-bold">עריכת מוצר</h3>
+        <button type="button" onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-xs">✕</button>
       </div>
 
-      <!-- Photo preview + fast upload from phone camera/gallery -->
-      <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-[#FAF8F3] border border-black/5">
-        <img id="modalPhotoPreview" src="./logo_circle.png" alt="תצוגה" class="w-16 h-16 rounded-xl object-contain bg-white border border-black/10 p-1 shrink-0" />
-        <div class="flex-1 min-w-0 space-y-1.5">
-          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1E1A16] text-white text-xs font-semibold cursor-pointer">
-            <span>העלאת תמונה מהטלפון</span>
-            <input id="modalPhotoFile" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(this)" />
+      <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-[#FAF8F3]">
+        <img id="editPhotoPreview" src="./logo_circle.png" alt="תמונה" class="w-16 h-16 rounded-xl object-contain bg-white border border-black/10 p-1 shrink-0" />
+        <div class="flex-1 flex flex-wrap gap-1.5">
+          <label class="px-3 py-1.5 rounded-full bg-[#1E1A16] text-white text-xs font-medium cursor-pointer">
+            צילום / תמונה
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleEditPhotoUpload(this)" />
           </label>
-          <input id="modalPhotoUrl" dir="ltr" type="url" placeholder="או הדבקת קישור לתמונה (https://...)" oninput="previewPhotoUrl(this.value)" class="w-full h-8 px-2.5 rounded-lg bg-white border border-black/10 text-[11px] focus:outline-none" />
+          <button type="button" onclick="fetchEditPhotoByBarcodeOrName()" class="px-3 py-1.5 rounded-full bg-white border border-black/10 text-xs font-medium">
+            תמונה אוטומטית
+          </button>
         </div>
       </div>
 
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold mb-1" for="modalNameInput">שם מלא של המוצר</label>
-          <input id="modalNameInput" type="text" placeholder="לדוגמה: שמן זית כתית מעולה 750 מ״ל" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-sm focus:outline-none" />
-        </div>
+      <input id="editNameInput" type="text" placeholder="שם המוצר" class="w-full h-10 px-3.5 rounded-xl bg-[#FAF8F3] border border-black/10 text-sm focus:outline-none" />
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-semibold mb-1" for="modalPriceInput">מחיר (₪)</label>
-            <input id="modalPriceInput" dir="ltr" type="number" step="0.1" min="0" placeholder="0.00" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-sm font-semibold focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1" for="modalUnitInput">משקל / יחידה</label>
-            <input id="modalUnitInput" type="text" placeholder="לדוגמה: 500 גרם" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-sm focus:outline-none" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-semibold mb-1" for="modalCatSelect">קטגוריה</label>
-            <select id="modalCatSelect" class="w-full h-10 px-2.5 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs focus:outline-none"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1" for="modalBarcodeInput">ברקוד (אופציונלי)</label>
-            <input id="modalBarcodeInput" dir="ltr" type="text" placeholder="729..." class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs focus:outline-none" />
-          </div>
-        </div>
-
-        <label class="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F3] border border-black/5 cursor-pointer">
-          <span class="text-xs font-semibold">זמין במלאי (מוצג בחנות)</span>
-          <input id="modalInStockCheck" type="checkbox" checked class="w-4 h-4 accent-[#1E1A16]" />
-        </label>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="editPriceInput" type="number" dir="ltr" step="0.1" min="0" placeholder="מחיר ₪" class="h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-sm font-bold text-center focus:outline-none" />
+        <input id="editUnitInput" type="text" placeholder="משקל / יחידה" class="h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-sm focus:outline-none" />
       </div>
+
+      <select id="editCatSelect" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs focus:outline-none"></select>
+
+      <label class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#FAF8F3] cursor-pointer">
+        <span class="text-xs font-semibold">זמין במלאי</span>
+        <input id="editInStockCheck" type="checkbox" checked class="w-4 h-4 accent-[#1E1A16]" />
+      </label>
 
       <div class="flex items-center gap-2 pt-1">
-        <button type="button" onclick="saveProductModal()" class="flex-1 h-11 rounded-full text-white text-sm font-semibold" style="background: var(--ink);">
-          שמירה
-        </button>
-        <button id="modalDeleteBtn" type="button" onclick="deleteModalProduct()" class="hidden h-11 px-4 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold">
-          הסרה
-        </button>
+        <button type="button" onclick="saveEditModal()" class="flex-1 h-11 rounded-full bg-[#1E1A16] text-white text-sm font-semibold">שמירה</button>
+        <button type="button" onclick="deleteEditProduct()" class="h-11 px-4 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold">הסרה</button>
       </div>
     </div>
   </div>
 
-  <div id="adminToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1E1A16] text-white text-xs font-semibold shadow-lg"></div>
+  <!-- ==================== HIDDEN DEVELOPER MODAL (?dev=1 ONLY) ==================== -->
+  <div id="devModal" onclick="if(event.target===this)closeDevModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold">הגדרות מפתח</h3>
+        <button type="button" onclick="closeDevModal()" class="w-7 h-7 rounded-full bg-black/5 text-xs">✕</button>
+      </div>
+      <input id="cloudUrlInput" dir="ltr" type="url" placeholder="Worker URL" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs" />
+      <input id="cloudPinInput" dir="ltr" type="password" placeholder="PIN (optional)" class="w-full h-10 px-3 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs" />
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="saveCloudSettings()" class="px-4 py-2 rounded-full bg-[#1E1A16] text-white text-xs font-semibold">שמירה</button>
+        <button type="button" onclick="createDemoOrder(); closeDevModal();" class="px-4 py-2 rounded-full bg-[#FAF8F3] border border-black/10 text-xs font-semibold">+ הזמנת בדיקה</button>
+        <button type="button" onclick="exportBackupJson()" class="px-4 py-2 rounded-full bg-[#FAF8F3] border border-black/10 text-xs font-semibold">גיבוי JSON</button>
+        <button type="button" onclick="resetLocalPatches()" class="px-4 py-2 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold">איפוס עריכות</button>
+      </div>
+      <p id="cloudTestResult" class="text-xs hidden"></p>
+    </div>
+  </div>
+
+  <div id="adminToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1E1A16] text-white text-xs font-semibold shadow-lg"></div>
 
   <script src="./sync-bridge.js"></script>
   <script>
@@ -271,12 +507,22 @@
     let PHOTO_PATHS = {};
     let ACTIVE_SKUS = [];
     let CATEGORY_BOXES = [];
+
     let activeTab = "orders";
     let orderFilter = "all";
     let catalogCatFilter = "all";
-    let catalogLimit = 60;
+    let catalogSearch = "";
+    let catPageIndex = 0;
+    let catTotalPages = 1;
+    let expandCats = false;
+    let catalogLimit = 50;
+
+    let addPhotoDataOrUrl = "";
     let editingSkuId = null;
-    let modalUploadedPhotoData = "";
+    let editPhotoDataOrUrl = "";
+    let barcodeLookupTimer = null;
+    let scannerStream = null;
+    let scannerStopFlag = false;
 
     function escapeHtml(s) {
       return String(s || "")
@@ -296,7 +542,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add("hidden"), 2200);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2000);
     }
 
     function resolvePhoto(skuOrKey) {
@@ -316,10 +562,13 @@
       const { boxes, activeSkus, allSkus } = window.MakoletTaxonomy.classifyAndBuildCategories(merged);
       ACTIVE_SKUS = allSkus || activeSkus;
       CATEGORY_BOXES = boxes;
+      catTotalPages = Math.max(1, Math.ceil(CATEGORY_BOXES.length / 4));
+      if (catPageIndex >= catTotalPages) catPageIndex = 0;
       if (catalogCatFilter !== "all" && !CATEGORY_BOXES.some(b => b.id === catalogCatFilter)) {
         catalogCatFilter = "all";
       }
-      renderCatFilterPills();
+      populateAddCategories();
+      renderAdminCategoryBoxes();
       renderCatalogList();
     }
 
@@ -327,31 +576,33 @@
       activeTab = tab;
       document.getElementById("panelOrders").classList.toggle("hidden", tab !== "orders");
       document.getElementById("panelCatalog").classList.toggle("hidden", tab !== "catalog");
-      document.getElementById("panelSettings").classList.toggle("hidden", tab !== "settings");
-      document.getElementById("tabBtnOrders").classList.toggle("active", tab === "orders");
-      document.getElementById("tabBtnCatalog").classList.toggle("active", tab === "catalog");
-      document.getElementById("tabBtnSettings").classList.toggle("active", tab === "settings");
+      document.getElementById("panelAdd").classList.toggle("hidden", tab !== "add");
+
+      document.getElementById("navBtnOrders").classList.toggle("active", tab === "orders");
+      document.getElementById("navBtnCatalog").classList.toggle("active", tab === "catalog");
+      document.getElementById("navBtnAdd").classList.toggle("active", tab === "add");
+
       if (tab === "orders") renderOrders();
-      if (tab === "catalog") renderCatalogList();
-      if (tab === "settings") loadCloudSettingsUi();
+      if (tab === "catalog") { renderAdminCategoryBoxes(); renderCatalogList(); }
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    // ==================== ORDERS VIEW (ULTRA-MINIMALIST PHOTO STRIPS) ====================
+    // ==================== ORDERS VIEW ====================
     function setOrderFilter(f) {
       orderFilter = f;
       document.querySelectorAll(".ord-filter-btn").forEach(btn => {
         const active = btn.getAttribute("data-ord-filter") === f;
         btn.className = active
-          ? "ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1E1A16] text-white"
-          : "ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-black/10";
+          ? "ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1E1A16] text-white"
+          : "ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/10";
       });
       renderOrders();
     }
 
     function statusMeta(st) {
-      if (st === "done") return { label: "הושלמה", cls: "bg-stone-100 text-stone-700 border-stone-200", next: null, nextLabel: "" };
-      if (st === "picking") return { label: "בליקוט", cls: "bg-amber-50 text-amber-800 border-amber-200", next: "done", nextLabel: "סיום הזמנה ✓" };
-      return { label: "חדשה", cls: "bg-emerald-50 text-emerald-800 border-emerald-200", next: "picking", nextLabel: "התחלת ליקוט" };
+      if (st === "done") return { label: "הושלמה", cls: "bg-stone-100 text-stone-700", next: null, nextLabel: "" };
+      if (st === "picking") return { label: "בליקוט", cls: "bg-amber-50 text-amber-800", next: "done", nextLabel: "סיום הזמנה ✓" };
+      return { label: "חדשה", cls: "bg-emerald-50 text-emerald-800", next: "picking", nextLabel: "התחל ליקוט" };
     }
 
     function renderOrders() {
@@ -364,15 +615,7 @@
       const list = orders.filter(o => orderFilter === "all" || (o.status || "new") === orderFilter);
       const wrap = document.getElementById("ordersList");
       if (list.length === 0) {
-        wrap.innerHTML = `
-          <div class="card p-8 text-center space-y-3">
-            <p class="text-base font-bold">אין כרגע הזמנות בתצוגה זו</p>
-            <p class="text-xs" style="color: var(--ink-muted);">כל הזמנה שלקוח שולח מהחנות מופיעה כאן אוטומטית עם תמונת הפריט ושם מלא.</p>
-            <button type="button" onclick="createDemoOrder()" class="px-4 py-2 rounded-full text-white text-xs font-semibold" style="background: var(--ink);">
-              + יצירת הזמנת הדגמה לבדיקה
-            </button>
-          </div>
-        `;
+        wrap.innerHTML = `<div class="clean-card p-10 text-center text-sm" style="color: var(--ink-secondary);">אין כרגע הזמנות</div>`;
         return;
       }
 
@@ -380,27 +623,24 @@
         const meta = statusMeta(order.status || "new");
         const cleanPhone = String(order.phone || "").replace(/[^\d]/g, "");
         const waPhone = cleanPhone.startsWith("0") ? `972${cleanPhone.slice(1)}` : cleanPhone;
+
         const linesHtml = (order.lines || []).map((line, idx) => {
           const matchedSku = ACTIVE_SKUS.find(s => s.id === line.skuId || (line.barcode && s.barcode === line.barcode));
           const photo = line.photo ? resolvePhoto(line.photo) : resolvePhoto(matchedSku);
           const fullName = line.name || (matchedSku && (matchedSku.posName || matchedSku.name)) || "מוצר";
-          const unit = line.unit || (matchedSku && matchedSku.unit) || "";
           const picked = Boolean(line.picked);
           return `
             <div
               onclick="togglePickLine('${escapeHtml(order.orderId)}', ${idx})"
-              class="flex items-center gap-3 p-2.5 rounded-2xl border cursor-pointer transition-colors ${picked ? "bg-emerald-50/60 border-emerald-200/80" : "bg-[#FAF8F3] border-black/5 hover:bg-black/[0.02]"}"
+              class="flex items-center gap-3 p-2 rounded-2xl cursor-pointer transition-colors ${picked ? "bg-emerald-50/70" : "bg-[#FAF8F3]"}"
             >
-              <img src="${photo}" alt="${escapeHtml(fullName)}" class="w-[56px] h-[56px] rounded-xl object-contain bg-white border border-black/10 p-1 shrink-0" />
+              <img src="${photo}" alt="${escapeHtml(fullName)}" class="w-[54px] h-[54px] rounded-xl object-contain bg-white border border-black/10 p-1 shrink-0" />
               <div class="flex-1 min-w-0">
-                <div class="text-sm font-bold leading-snug ${picked ? "line-through text-[#756C62]" : ""}">${escapeHtml(fullName)}</div>
-                <div class="flex flex-wrap items-center gap-2 text-xs mt-0.5" style="color: var(--ink-muted);">
-                  ${unit ? `<span>${escapeHtml(unit)}</span>` : ""}
-                  ${line.note ? `<span class="px-1.5 py-0.5 rounded bg-amber-100/70 text-amber-900 text-[11px]">הערה: ${escapeHtml(line.note)}</span>` : ""}
-                </div>
+                <div class="text-sm font-semibold leading-snug ${picked ? "line-through text-[#6E655B]" : ""}">${escapeHtml(fullName)}</div>
+                ${line.note ? `<div class="text-[11px] text-amber-800 mt-0.5">${escapeHtml(line.note)}</div>` : ""}
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <span class="px-2.5 py-1 rounded-full bg-white border border-black/10 text-xs font-bold">×${Number(line.qty || 1)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-xs font-bold">×${Number(line.qty || 1)}</span>
                 <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold ${picked ? "bg-[#2B623D] border-[#2B623D] text-white" : "bg-white border-black/15 text-transparent"}">✓</span>
               </div>
             </div>
@@ -408,32 +648,30 @@
         }).join("");
 
         return `
-          <article class="card p-4 space-y-3.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-0.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-sm font-bold">#${escapeHtml(order.orderId)}</span>
-                  <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${meta.cls}">${meta.label}</span>
-                </div>
-                <div class="text-xs font-semibold">${escapeHtml(order.customerName || "לקוח")} · ${escapeHtml(order.orderTypeLabel || "")}</div>
-                <div class="text-[11px]" style="color: var(--ink-muted);">${escapeHtml(order.dateText || "")}</div>
+          <article class="clean-card p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.cls}">${meta.label}</span>
+                <span class="text-sm font-bold truncate">${escapeHtml(order.customerName || "לקוח")} · ${escapeHtml(order.orderTypeLabel || "")}</span>
               </div>
-              <div class="text-left shrink-0">
-                <div class="text-base font-bold">${formatNis(order.totalPrice)}</div>
-                ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline">וואטסאפ ללקוח</a>` : ""}
+              <div class="flex items-center gap-2 shrink-0">
+                ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-bold" title="וואטסאפ">✆</a>` : ""}
+                <span class="text-sm font-bold">${formatNis(order.totalPrice)}</span>
               </div>
             </div>
 
-            <div class="space-y-2">${linesHtml}</div>
+            <div class="space-y-1.5">${linesHtml}</div>
 
-            <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--line);">
+            <div class="flex items-center gap-2 pt-1">
               ${meta.next ? `
-                <button type="button" onclick="advanceOrderStatus('${escapeHtml(order.orderId)}', '${meta.next}')" class="px-4 py-2 rounded-full text-white text-xs font-semibold" style="background: var(--ink);">
+                <button type="button" onclick="advanceOrderStatus('${escapeHtml(order.orderId)}', '${meta.next}')" class="flex-1 h-10 rounded-full bg-[#1E1A16] text-white text-xs font-semibold">
                   ${meta.nextLabel}
                 </button>
-              ` : `<span class="text-xs font-semibold text-emerald-700">ההזמנה טופלה ✓</span>`}
-              <button type="button" onclick="removeOrder('${escapeHtml(order.orderId)}')" class="px-3 py-1.5 rounded-full text-xs text-rose-700 hover:bg-rose-50">
-                מחיקה
+              ` : `
+                <div class="flex-1 h-9 rounded-full bg-stone-100 text-stone-600 text-xs font-medium flex items-center justify-center">הושלמה ✓</div>
+              `}
+              <button type="button" onclick="removeOrder('${escapeHtml(order.orderId)}')" class="h-9 px-3 rounded-full text-xs text-rose-700 hover:bg-rose-50">
+                מחק
               </button>
             </div>
           </article>
@@ -449,134 +687,194 @@
     async function advanceOrderStatus(orderId, nextStatus) {
       await window.MakoletSync.updateOrderStatus(orderId, nextStatus);
       renderOrders();
-      showAdminToast("סטטוס ההזמנה עודכן ✓");
+      showAdminToast("עודכן ✓");
     }
 
     async function removeOrder(orderId) {
       await window.MakoletSync.deleteOrder(orderId);
       renderOrders();
-      showAdminToast("ההזמנה הוסרה");
     }
 
-    async function createDemoOrder() {
-      const picks = ACTIVE_SKUS.slice(0, 3);
-      if (picks.length === 0) return;
-      const lines = picks.map((s, i) => ({
-        skuId: s.id,
-        barcode: s.barcode || "",
-        name: s.posName || s.name,
-        unit: s.unit || "",
-        qty: i === 0 ? 2 : 1,
-        price: s.price,
-        note: i === 0 ? "אשמח לתוקף ארוך" : "",
-        photo: resolvePhoto(s),
-        picked: false
-      }));
-      const totalPrice = lines.reduce((sum, l) => sum + Number(l.price) * l.qty, 0);
-      await window.MakoletSync.submitOrder({
-        orderId: "TZ-" + String(Math.floor(100000 + Math.random() * 900000)),
-        dateText: new Date().toLocaleDateString("he-IL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
-        createdAt: Date.now(),
-        status: "new",
-        customerName: "תושב לדוגמה · צבעון",
-        phone: "0587700798",
-        house: "14",
-        orderTypeLabel: "משלוח לבית 14",
-        totalPrice,
-        lines
-      });
-      renderOrders();
-      showAdminToast("הזמנת הדגמה נוספה ✓");
+    // ==================== MATCHING STOREFRONT CATEGORY CAROUSEL ====================
+    function buildAdminCatCardHtml(box, isSearching) {
+      const active = !isSearching && catalogCatFilter === box.id;
+      return `
+        <button
+          type="button"
+          onclick="selectAdminCategory('${escapeHtml(box.id)}')"
+          class="cat-wide-pill ${active ? "active" : ""}"
+        >
+          <div class="cat-wide-icon">
+            <img src="${resolvePhoto(box.img)}" alt="${escapeHtml(box.label)}" loading="lazy" />
+          </div>
+          <div class="cat-wide-text">
+            <span class="cat-wide-title">${escapeHtml(box.label)}</span>
+            <span class="cat-wide-sub">${box.count} מוצרים</span>
+          </div>
+        </button>
+      `;
     }
 
-    // ==================== CATALOG & INSTANT PRICE EDITOR ====================
-    function renderCatFilterPills() {
-      const wrap = document.getElementById("catFilterPills");
-      wrap.innerHTML = CATEGORY_BOXES.map(b => {
-        const active = catalogCatFilter === b.id;
-        return `
-          <button
-            type="button"
-            onclick="selectCatFilter('${escapeHtml(b.id)}')"
-            class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 border ${active ? "bg-[#1E1A16] text-white border-[#1E1A16]" : "bg-white text-[#1E1A16] border-black/10"}"
-          >
-            ${escapeHtml(b.label)} (${b.count})
-          </button>
-        `;
-      }).join("");
+    function updateAdminCatTrackPos() {
+      const track = document.getElementById("adminCatTrack");
+      if (track) track.style.transform = `translate3d(-${catPageIndex * 100}%, 0, 0)`;
+      const dotsWrap = document.getElementById("adminCatDots");
+      if (dotsWrap) {
+        Array.from(dotsWrap.children).forEach((d, idx) => d.classList.toggle("active", idx === catPageIndex));
+      }
     }
 
-    function selectCatFilter(id) {
-      catalogCatFilter = id;
-      catalogLimit = 60;
-      renderCatFilterPills();
+    function stepAdminCatCarousel(delta) {
+      catPageIndex = (catPageIndex + delta + catTotalPages) % catTotalPages;
+      updateAdminCatTrackPos();
+    }
+
+    function goAdminCatPage(idx) {
+      catPageIndex = Math.max(0, Math.min(catTotalPages - 1, idx));
+      updateAdminCatTrackPos();
+    }
+
+    let adminCatDragX = null;
+    function handleAdminCatPointerDown(e) { adminCatDragX = e.clientX; }
+    function handleAdminCatPointerUp(e) {
+      if (adminCatDragX == null) return;
+      const dx = e.clientX - adminCatDragX;
+      adminCatDragX = null;
+      if (Math.abs(dx) > 36) stepAdminCatCarousel(dx < 0 ? 1 : -1);
+    }
+    function handleAdminCatTouchStart(e) {
+      if (e.touches && e.touches[0]) adminCatDragX = e.touches[0].clientX;
+    }
+    function handleAdminCatTouchEnd(e) {
+      if (adminCatDragX == null || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - adminCatDragX;
+      adminCatDragX = null;
+      if (Math.abs(dx) > 32) stepAdminCatCarousel(dx < 0 ? 1 : -1);
+    }
+
+    function renderAdminCategoryBoxes() {
+      const vp = document.getElementById("adminCatViewport");
+      const track = document.getElementById("adminCatTrack");
+      const grid = document.getElementById("adminCatExpandedGrid");
+      const pagRow = document.getElementById("adminCatPaginationRow");
+      const dotsWrap = document.getElementById("adminCatDots");
+      const expLbl = document.getElementById("adminExpandCatsLabel");
+      const isSearching = catalogSearch.trim().length > 0;
+
+      document.getElementById("adminCatSection").style.opacity = isSearching ? "0.45" : "1";
+
+      if (expandCats) {
+        vp.classList.add("hidden");
+        pagRow.classList.add("hidden");
+        grid.classList.remove("hidden");
+        grid.innerHTML = CATEGORY_BOXES.map(b => buildAdminCatCardHtml(b, isSearching)).join("");
+        expLbl.textContent = "סגור";
+        return;
+      }
+
+      vp.classList.remove("hidden");
+      pagRow.classList.remove("hidden");
+      grid.classList.add("hidden");
+      expLbl.textContent = "כל הקטגוריות";
+
+      const slides = [];
+      for (let p = 0; p < catTotalPages; p++) {
+        const group = CATEGORY_BOXES.slice(p * 4, p * 4 + 4);
+        slides.push(`<div class="cat-page-slide">${group.map(b => buildAdminCatCardHtml(b, isSearching)).join("")}</div>`);
+      }
+      track.innerHTML = slides.join("");
+      dotsWrap.innerHTML = Array.from({ length: catTotalPages }, (_, i) =>
+        `<button type="button" onclick="goAdminCatPage(${i})" class="cat-dot ${i === catPageIndex ? "active" : ""}" aria-label="${i + 1}"></button>`
+      ).join("");
+      updateAdminCatTrackPos();
+    }
+
+    function selectAdminCategory(catId) {
+      catalogCatFilter = catId;
+      catalogLimit = 50;
+      if (expandCats) expandCats = false;
+      renderAdminCategoryBoxes();
+      renderCatalogList();
+    }
+
+    function toggleAdminExpandCats() {
+      expandCats = !expandCats;
+      renderAdminCategoryBoxes();
+    }
+
+    // ==================== INSTANT 1-LETTER SEARCH + INLINE PRICE ====================
+    function handleAdminSearch(val) {
+      catalogSearch = val;
+      catalogLimit = 50;
+      document.getElementById("adminClearSearchBtn").classList.toggle("hidden", !val.trim());
+      renderAdminCategoryBoxes();
+      renderCatalogList();
+    }
+
+    function clearAdminSearch() {
+      catalogSearch = "";
+      document.getElementById("catSearchInput").value = "";
+      document.getElementById("adminClearSearchBtn").classList.add("hidden");
+      renderAdminCategoryBoxes();
       renderCatalogList();
     }
 
     function renderCatalogList() {
-      const q = (document.getElementById("catSearchInput").value || "").trim().toLowerCase();
+      const q = catalogSearch.trim();
       let items = ACTIVE_SKUS;
-      if (catalogCatFilter !== "all") {
-        items = items.filter(s => (s.cats || []).includes(catalogCatFilter) || s.primaryCat === catalogCatFilter);
-      }
+
       if (q) {
-        items = items.filter(s => `${s.name} ${s.posName || ""} ${s.barcode || ""} ${s.primaryCat || ""}`.toLowerCase().includes(q));
+        items = window.MakoletTaxonomy.searchSkus(ACTIVE_SKUS, q);
+        document.getElementById("adminCatTitle").textContent = `תוצאות`;
+      } else if (catalogCatFilter !== "all") {
+        items = items.filter(s => (s.cats || []).includes(catalogCatFilter) || s.primaryCat === catalogCatFilter);
+        const box = CATEGORY_BOXES.find(b => b.id === catalogCatFilter);
+        document.getElementById("adminCatTitle").textContent = box ? box.label : catalogCatFilter;
+      } else {
+        document.getElementById("adminCatTitle").textContent = "כל החנות";
       }
 
-      document.getElementById("catResultCount").textContent = `${items.length} מוצרים`;
+      document.getElementById("adminResetCatBtn").classList.toggle("hidden", !q && catalogCatFilter === "all");
+      document.getElementById("catResultCount").textContent = `· ${items.length}`;
+
       const visible = items.slice(0, catalogLimit);
       const wrap = document.getElementById("catalogRowsList");
-
       if (visible.length === 0) {
-        wrap.innerHTML = `<div class="card p-6 text-center text-xs" style="color: var(--ink-muted);">לא נמצאו מוצרים תואמים.</div>`;
+        wrap.innerHTML = `<div class="clean-card p-6 text-center text-xs" style="color: var(--ink-secondary);">לא נמצאו מוצרים</div>`;
         return;
       }
 
       wrap.innerHTML = visible.map(sku => `
-        <div class="card p-2.5 flex items-center gap-2.5">
+        <div class="clean-card p-2.5 flex items-center gap-2.5">
           <img
             src="${resolvePhoto(sku)}"
             alt="${escapeHtml(sku.posName || sku.name)}"
-            onclick="openProductModal('${escapeHtml(sku.id)}')"
+            onclick="openEditModal('${escapeHtml(sku.id)}')"
             class="w-12 h-12 rounded-xl object-contain bg-[#FAF8F3] border border-black/5 p-1 shrink-0 cursor-pointer"
           />
-          <div class="flex-1 min-w-0 cursor-pointer" onclick="openProductModal('${escapeHtml(sku.id)}')">
-            <div class="text-sm font-bold leading-snug truncate">${escapeHtml(sku.posName || sku.name)}</div>
-            <div class="flex items-center gap-1.5 text-[11px] truncate" style="color: var(--ink-muted);">
-              <span>${escapeHtml(sku.primaryCat || "")}</span>
-              ${sku.unit ? `<span>· ${escapeHtml(sku.unit)}</span>` : ""}
-              ${sku.inStock === false ? `<span class="text-rose-700 font-semibold">· אזל</span>` : ""}
+          <div class="flex-1 min-w-0 cursor-pointer" onclick="openEditModal('${escapeHtml(sku.id)}')">
+            <div class="text-sm font-semibold leading-snug truncate">${escapeHtml(sku.posName || sku.name)}</div>
+            <div class="text-[11px] truncate" style="color: var(--ink-secondary);">
+              ${escapeHtml(sku.unit || "")}${sku.inStock === false ? " · אזל" : ""}
             </div>
           </div>
-
-          <!-- Instant inline price editor -->
-          <div class="flex items-center gap-1.5 shrink-0">
-            <div class="relative flex items-center">
-              <input
-                id="priceIn_${escapeHtml(sku.id)}"
-                type="number"
-                dir="ltr"
-                step="0.1"
-                min="0"
-                value="${Number(sku.price || 0).toFixed(2)}"
-                onchange="saveInlinePrice('${escapeHtml(sku.id)}', this)"
-                class="w-20 h-9 px-2 rounded-xl bg-white border border-black/15 text-xs font-bold text-center focus:outline-none focus:border-black/40"
-              />
-              <span class="text-[11px] mr-1" style="color: var(--ink-muted);">₪</span>
-            </div>
-            <button
-              type="button"
-              onclick="openProductModal('${escapeHtml(sku.id)}')"
-              class="h-9 px-2.5 rounded-xl bg-[#FAF8F3] border border-black/10 text-xs font-semibold hover:bg-black/5"
-            >
-              עריכה
-            </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <input
+              type="number"
+              dir="ltr"
+              step="0.1"
+              min="0"
+              value="${Number(sku.price || 0).toFixed(2)}"
+              onchange="saveInlinePrice('${escapeHtml(sku.id)}', this)"
+              class="w-20 h-9 px-2 rounded-xl bg-white border border-black/15 text-xs font-bold text-center focus:outline-none focus:border-black/40"
+            />
+            <span class="text-xs" style="color: var(--ink-secondary);">₪</span>
           </div>
         </div>
       `).join("") + (items.length > visible.length ? `
         <div class="pt-2 text-center">
-          <button type="button" onclick="catalogLimit += 60; renderCatalogList();" class="px-5 py-2 rounded-full bg-white border border-black/10 text-xs font-semibold">
-            הצגת עוד (${items.length - visible.length} נותרו)
+          <button type="button" onclick="catalogLimit += 50; renderCatalogList();" class="px-5 py-2 rounded-full bg-white border border-black/10 text-xs font-medium">
+            עוד (${items.length - visible.length})
           </button>
         </div>
       ` : "");
@@ -592,60 +890,19 @@
       inputEl.classList.add("price-flash");
       const sku = ACTIVE_SKUS.find(s => s.id === skuId);
       if (sku) sku.price = nextPrice;
-      showAdminToast("המחיר עודכן בחנות ✓");
+      showAdminToast("המחיר עודכן ✓");
     }
 
-    // ==================== ADD / EDIT PRODUCT MODAL ====================
-    function openProductModal(skuId) {
-      editingSkuId = skuId;
-      modalUploadedPhotoData = "";
-      const sku = skuId ? ACTIVE_SKUS.find(s => s.id === skuId) : null;
-
-      document.getElementById("modalTitle").textContent = sku ? "עריכת פרטי מוצר" : "הוספת מוצר חדש לחנות";
-      document.getElementById("modalDeleteBtn").classList.toggle("hidden", !sku);
-
-      const catSelect = document.getElementById("modalCatSelect");
+    // ==================== ADD PRODUCT (BARCODE SCAN + AUTO IMAGE LOOKUP + CAMERA) ====================
+    function populateAddCategories() {
+      const sel = document.getElementById("addCatSelect");
       const validCats = CATEGORY_BOXES.filter(b => b.id !== "all").map(b => b.id);
-      if (sku && sku.primaryCat && !validCats.includes(sku.primaryCat)) validCats.unshift(sku.primaryCat);
-      catSelect.innerHTML = validCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-
-      if (sku) {
-        document.getElementById("modalNameInput").value = sku.posName || sku.name || "";
-        document.getElementById("modalPriceInput").value = Number(sku.price || 0).toFixed(2);
-        document.getElementById("modalUnitInput").value = sku.unit || "";
-        document.getElementById("modalBarcodeInput").value = sku.barcode || "";
-        catSelect.value = sku.primaryCat || validCats[0] || "מזווה ובישול";
-        document.getElementById("modalInStockCheck").checked = sku.inStock !== false;
-        document.getElementById("modalPhotoUrl").value = sku.customPhoto && sku.customPhoto.startsWith("http") ? sku.customPhoto : "";
-        document.getElementById("modalPhotoPreview").src = resolvePhoto(sku);
-      } else {
-        document.getElementById("modalNameInput").value = "";
-        document.getElementById("modalPriceInput").value = "";
-        document.getElementById("modalUnitInput").value = "יחידה";
-        document.getElementById("modalBarcodeInput").value = "";
-        catSelect.value = catalogCatFilter !== "all" ? catalogCatFilter : (validCats[0] || "מזווה ובישול");
-        document.getElementById("modalInStockCheck").checked = true;
-        document.getElementById("modalPhotoUrl").value = "";
-        document.getElementById("modalPhotoPreview").src = resolvePhoto("p01");
-      }
-
-      document.getElementById("productModal").classList.remove("hidden");
+      const cur = sel.value;
+      sel.innerHTML = validCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (cur && validCats.includes(cur)) sel.value = cur;
     }
 
-    function closeProductModal() {
-      document.getElementById("productModal").classList.add("hidden");
-    }
-
-    function previewPhotoUrl(url) {
-      if (url && (url.startsWith("http") || url.startsWith("data:"))) {
-        modalUploadedPhotoData = "";
-        document.getElementById("modalPhotoPreview").src = url;
-      }
-    }
-
-    function handlePhotoUpload(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
+    function compressImageFile(file, callback) {
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -659,76 +916,297 @@
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUri = canvas.toDataURL("image/jpeg", 0.78);
-          modalUploadedPhotoData = dataUri;
-          document.getElementById("modalPhotoUrl").value = "";
-          document.getElementById("modalPhotoPreview").src = dataUri;
+          callback(canvas.toDataURL("image/jpeg", 0.78));
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
     }
 
-    async function saveProductModal() {
-      const name = document.getElementById("modalNameInput").value.trim();
-      const price = Number(document.getElementById("modalPriceInput").value);
-      const unit = document.getElementById("modalUnitInput").value.trim() || "יחידה";
-      const barcode = document.getElementById("modalBarcodeInput").value.trim();
-      const chosenCat = document.getElementById("modalCatSelect").value;
-      const inStock = document.getElementById("modalInStockCheck").checked;
-      const urlPhoto = document.getElementById("modalPhotoUrl").value.trim();
+    function handleAddCameraPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUri) => {
+        addPhotoDataOrUrl = dataUri;
+        document.getElementById("addPhotoPreview").src = dataUri;
+        document.getElementById("addLookupStatus").textContent = "תמונה צולמה ✓";
+      });
+    }
 
-      if (!name) {
-        showAdminToast("נא להזין שם מוצר");
+    function setAddPhotoGallery(photos) {
+      const wrap = document.getElementById("addPhotoGallery");
+      if (!photos || photos.length === 0) {
+        wrap.classList.add("hidden");
+        wrap.innerHTML = "";
         return;
       }
-      if (!Number.isFinite(price) || price < 0) {
-        showAdminToast("נא להזין מחיר תקין");
-        return;
+      wrap.classList.remove("hidden");
+      wrap.innerHTML = photos.map(u => `
+        <img
+          src="${escapeHtml(u)}"
+          onclick="selectAddPhotoCandidate('${escapeHtml(u)}')"
+          class="w-10 h-10 rounded-lg object-contain bg-white border border-black/15 p-0.5 shrink-0 cursor-pointer"
+        />
+      `).join("");
+    }
+
+    function selectAddPhotoCandidate(url) {
+      addPhotoDataOrUrl = url;
+      document.getElementById("addPhotoPreview").src = url;
+    }
+
+    function maybeAutoLookupBarcode(val) {
+      const digits = String(val || "").replace(/[^\d]/g, "");
+      clearTimeout(barcodeLookupTimer);
+      if (digits.length >= 8 && digits.length <= 14) {
+        barcodeLookupTimer = setTimeout(() => runBarcodeLookup(digits), 380);
+      }
+    }
+
+    async function runBarcodeLookup(rawCode) {
+      const digits = String(rawCode || "").replace(/[^\d]/g, "");
+      if (!digits) return;
+      document.getElementById("addBarcodeInput").value = digits;
+      document.getElementById("addLookupStatus").textContent = "מחפש פרטים ותמונה...";
+
+      // Check existing catalog first
+      const localMatch = ACTIVE_SKUS.find(s => s.barcode === digits);
+      if (localMatch && !document.getElementById("addNameInput").value.trim()) {
+        document.getElementById("addNameInput").value = localMatch.posName || localMatch.name || "";
+        document.getElementById("addPriceInput").value = Number(localMatch.price || 0).toFixed(2);
+        document.getElementById("addUnitInput").value = localMatch.unit || "";
       }
 
-      const patch = {
+      const res = await window.MakoletSync.lookupBarcode(digits);
+      if (res && res.found) {
+        if (res.name && !document.getElementById("addNameInput").value.trim()) {
+          const full = res.brand && !res.name.includes(res.brand) ? `${res.name} ${res.brand}` : res.name;
+          document.getElementById("addNameInput").value = full;
+        }
+        if (res.unit && !document.getElementById("addUnitInput").value.trim()) {
+          document.getElementById("addUnitInput").value = res.unit;
+        }
+        if (res.photos && res.photos.length > 0) {
+          addPhotoDataOrUrl = res.photos[0];
+          document.getElementById("addPhotoPreview").src = res.photos[0];
+          setAddPhotoGallery(res.photos);
+        } else if (res.photo) {
+          addPhotoDataOrUrl = res.photo;
+          document.getElementById("addPhotoPreview").src = res.photo;
+        }
+        document.getElementById("addLookupStatus").textContent = "נמצאו פרטי מוצר ותמונה ✓";
+      } else {
+        document.getElementById("addLookupStatus").textContent = "לא נמצא אוטומטית — הזן שם או צלם";
+      }
+    }
+
+    async function searchImagesForAdd() {
+      const q = document.getElementById("addNameInput").value.trim();
+      if (!q) { showAdminToast("הזן שם מוצר תחילה"); return; }
+      document.getElementById("addLookupStatus").textContent = "מחפש תמונה...";
+      const res = await window.MakoletSync.searchProductImages(q);
+      if (res && res.photos && res.photos.length > 0) {
+        addPhotoDataOrUrl = res.photos[0];
+        document.getElementById("addPhotoPreview").src = res.photos[0];
+        setAddPhotoGallery(res.photos);
+        document.getElementById("addLookupStatus").textContent = "בחר תמונה מתאימה ✓";
+      } else {
+        document.getElementById("addLookupStatus").textContent = "לא נמצאה תמונה — אפשר לצלם";
+      }
+    }
+
+    async function openBarcodeScanner() {
+      const overlay = document.getElementById("barcodeScannerOverlay");
+      const video = document.getElementById("scannerVideo");
+      const st = document.getElementById("scannerStatusText");
+      overlay.classList.remove("hidden");
+      scannerStopFlag = false;
+      st.textContent = "פותח מצלמה...";
+
+      try {
+        scannerStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        video.srcObject = scannerStream;
+        await video.play();
+        st.textContent = "מזהה ברקוד אוטומטית...";
+
+        if ("BarcodeDetector" in window) {
+          const detector = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128"] });
+          const tick = async () => {
+            if (scannerStopFlag) return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                const code = codes[0].rawValue;
+                closeBarcodeScanner();
+                await runBarcodeLookup(code);
+                document.getElementById("addPriceInput").focus();
+                return;
+              }
+            } catch (e) {}
+            if (!scannerStopFlag) setTimeout(tick, 220);
+          };
+          tick();
+        } else {
+          // Safari / iOS fallback via ZXing ESM
+          try {
+            const mod = await import("https://esm.sh/@zxing/browser@0.1.5");
+            const reader = new mod.BrowserMultiFormatReader();
+            reader.decodeFromVideoElement(video, (result) => {
+              if (scannerStopFlag) return;
+              if (result && result.getText()) {
+                const code = result.getText();
+                closeBarcodeScanner();
+                runBarcodeLookup(code).then(() => document.getElementById("addPriceInput").focus());
+              }
+            });
+          } catch (err) {
+            st.textContent = "הקלד מספר ברקוד ידנית";
+          }
+        }
+      } catch (err) {
+        st.textContent = "לא ניתנה הרשאת מצלמה";
+      }
+    }
+
+    function closeBarcodeScanner() {
+      scannerStopFlag = true;
+      document.getElementById("barcodeScannerOverlay").classList.add("hidden");
+      if (scannerStream) {
+        scannerStream.getTracks().forEach(t => t.stop());
+        scannerStream = null;
+      }
+      const video = document.getElementById("scannerVideo");
+      video.srcObject = null;
+    }
+
+    async function submitNewProduct() {
+      const name = document.getElementById("addNameInput").value.trim();
+      const price = Number(document.getElementById("addPriceInput").value);
+      const unit = document.getElementById("addUnitInput").value.trim() || "יחידה";
+      const barcode = document.getElementById("addBarcodeInput").value.trim();
+      const cat = document.getElementById("addCatSelect").value;
+
+      if (!name) { showAdminToast("הזן שם מוצר"); return; }
+      if (!Number.isFinite(price) || price <= 0) { showAdminToast("הזן מחיר"); return; }
+
+      await window.MakoletSync.addCustomProduct({
         name,
         posName: name,
         price,
         unit,
         barcode,
-        primaryCat: chosenCat,
-        cats: [chosenCat],
-        inStock
-      };
-      if (modalUploadedPhotoData) {
-        patch.customPhoto = modalUploadedPhotoData;
-      } else if (urlPhoto) {
-        patch.customPhoto = urlPhoto;
-      }
+        primaryCat: cat,
+        cats: [cat],
+        img: "p01",
+        customPhoto: addPhotoDataOrUrl || ""
+      });
 
-      if (editingSkuId) {
-        await window.MakoletSync.upsertProductEdit(editingSkuId, patch);
-        showAdminToast("המוצר עודכן בחנות ✓");
-      } else {
-        await window.MakoletSync.addCustomProduct({ ...patch, img: "p01" });
-        showAdminToast("מוצר חדש נוסף לחנות ✓");
-      }
-
-      closeProductModal();
+      // Reset form cleanly
+      addPhotoDataOrUrl = "";
+      document.getElementById("addBarcodeInput").value = "";
+      document.getElementById("addNameInput").value = "";
+      document.getElementById("addPriceInput").value = "";
+      document.getElementById("addUnitInput").value = "";
+      document.getElementById("addPhotoPreview").src = "./logo_circle.png";
+      document.getElementById("addLookupStatus").textContent = "נוסף לחנות ✓";
+      setAddPhotoGallery([]);
       rebuildCatalog();
+      showAdminToast("מוצר נוסף לחנות ✓");
     }
 
-    async function deleteModalProduct() {
+    // ==================== EDIT PRODUCT MODAL ====================
+    function openEditModal(skuId) {
+      editingSkuId = skuId;
+      editPhotoDataOrUrl = "";
+      const sku = ACTIVE_SKUS.find(s => s.id === skuId);
+      if (!sku) return;
+
+      const sel = document.getElementById("editCatSelect");
+      const validCats = CATEGORY_BOXES.filter(b => b.id !== "all").map(b => b.id);
+      if (sku.primaryCat && !validCats.includes(sku.primaryCat)) validCats.unshift(sku.primaryCat);
+      sel.innerHTML = validCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      sel.value = sku.primaryCat || validCats[0] || "מזווה וכללי";
+
+      document.getElementById("editNameInput").value = sku.posName || sku.name || "";
+      document.getElementById("editPriceInput").value = Number(sku.price || 0).toFixed(2);
+      document.getElementById("editUnitInput").value = sku.unit || "";
+      document.getElementById("editInStockCheck").checked = sku.inStock !== false;
+      document.getElementById("editPhotoPreview").src = resolvePhoto(sku);
+      document.getElementById("editProductModal").classList.remove("hidden");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editProductModal").classList.add("hidden");
+    }
+
+    function handleEditPhotoUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUri) => {
+        editPhotoDataOrUrl = dataUri;
+        document.getElementById("editPhotoPreview").src = dataUri;
+      });
+    }
+
+    async function fetchEditPhotoByBarcodeOrName() {
+      const sku = ACTIVE_SKUS.find(s => s.id === editingSkuId);
+      if (!sku) return;
+      if (sku.barcode) {
+        const res = await window.MakoletSync.lookupBarcode(sku.barcode);
+        if (res && res.photo) {
+          editPhotoDataOrUrl = res.photo;
+          document.getElementById("editPhotoPreview").src = res.photo;
+          showAdminToast("נמצאה תמונה ✓");
+          return;
+        }
+      }
+      const name = document.getElementById("editNameInput").value.trim();
+      const sRes = await window.MakoletSync.searchProductImages(name);
+      if (sRes && sRes.photos && sRes.photos[0]) {
+        editPhotoDataOrUrl = sRes.photos[0];
+        document.getElementById("editPhotoPreview").src = sRes.photos[0];
+        showAdminToast("נמצאה תמונה ✓");
+      } else {
+        showAdminToast("לא נמצאה תמונה");
+      }
+    }
+
+    async function saveEditModal() {
+      if (!editingSkuId) return;
+      const name = document.getElementById("editNameInput").value.trim();
+      const price = Number(document.getElementById("editPriceInput").value);
+      const unit = document.getElementById("editUnitInput").value.trim() || "יחידה";
+      const cat = document.getElementById("editCatSelect").value;
+      const inStock = document.getElementById("editInStockCheck").checked;
+      if (!name || !Number.isFinite(price)) return;
+
+      const patch = { name, posName: name, price, unit, primaryCat: cat, cats: [cat], inStock };
+      if (editPhotoDataOrUrl) patch.customPhoto = editPhotoDataOrUrl;
+      await window.MakoletSync.upsertProductEdit(editingSkuId, patch);
+      closeEditModal();
+      rebuildCatalog();
+      showAdminToast("המוצר עודכן ✓");
+    }
+
+    async function deleteEditProduct() {
       if (!editingSkuId) return;
       await window.MakoletSync.deleteProduct(editingSkuId);
-      closeProductModal();
+      closeEditModal();
       rebuildCatalog();
-      showAdminToast("המוצר הוסר מהחנות");
+      showAdminToast("המוצר הוסר");
     }
 
-    // ==================== CLOUD SETTINGS & BACKUP ====================
-    function loadCloudSettingsUi() {
+    // ==================== DEVELOPER TOOLS (?dev=1 ONLY) ====================
+    function openDevModal() {
       const cfg = window.MakoletSync.getCloudConfig();
       document.getElementById("cloudUrlInput").value = cfg.apiUrl || "";
       document.getElementById("cloudPinInput").value = cfg.adminPin || "";
+      document.getElementById("devModal").classList.remove("hidden");
     }
+    function closeDevModal() { document.getElementById("devModal").classList.add("hidden"); }
 
     async function saveCloudSettings() {
       const apiUrl = document.getElementById("cloudUrlInput").value.trim();
@@ -736,39 +1214,32 @@
       window.MakoletSync.setCloudConfig({ apiUrl, adminPin });
       const msg = document.getElementById("cloudTestResult");
       msg.classList.remove("hidden");
-      if (!apiUrl) {
-        msg.className = "text-xs text-[#6E655B]";
-        msg.textContent = "עובד במצב סנכרון מקומי בלבד ✓";
-        return;
-      }
-      msg.className = "text-xs text-[#6E655B]";
-      msg.textContent = "בודק חיבור לשרת...";
-      try {
-        const res = await fetch(`${apiUrl.replace(/\/+$/, "")}/api/health`);
-        if (res.ok) {
-          msg.className = "text-xs text-emerald-700 font-semibold";
-          msg.textContent = "מחובר לשרת הסנכרון בהצלחה ✓";
-          await syncNowFromCloud();
-        } else {
-          msg.className = "text-xs text-rose-700";
-          msg.textContent = `שגיאת חיבור (${res.status})`;
-        }
-      } catch (e) {
-        msg.className = "text-xs text-rose-700";
-        msg.textContent = "לא ניתן להגיע לכתובת שהוזנה";
-      }
+      msg.textContent = "נשמר ✓";
     }
 
-    async function syncNowFromCloud() {
-      const r1 = await window.MakoletSync.fetchCloudCatalog();
-      const r2 = await window.MakoletSync.fetchCloudOrders();
-      rebuildCatalog();
+    async function createDemoOrder() {
+      const picks = ACTIVE_SKUS.slice(0, 3);
+      if (picks.length === 0) return;
+      const lines = picks.map((s, i) => ({
+        skuId: s.id,
+        barcode: s.barcode || "",
+        name: s.posName || s.name,
+        qty: i === 0 ? 2 : 1,
+        price: s.price,
+        photo: resolvePhoto(s),
+        picked: false
+      }));
+      const totalPrice = lines.reduce((sum, l) => sum + Number(l.price) * l.qty, 0);
+      await window.MakoletSync.submitOrder({
+        orderId: "TZ-" + String(Math.floor(100000 + Math.random() * 900000)),
+        customerName: "תושב לדוגמה",
+        phone: "0587700798",
+        orderTypeLabel: "משלוח לבית 14",
+        totalPrice,
+        lines
+      });
       renderOrders();
-      if (r1 || (Array.isArray(r2) && window.MakoletSync.getCloudConfig().apiUrl)) {
-        showAdminToast("סונכרן מול הענן ✓");
-      } else {
-        showAdminToast("סונכרן מקומית");
-      }
+      showAdminToast("נוצרה הזמנת בדיקה ✓");
     }
 
     function exportBackupJson() {
@@ -780,17 +1251,21 @@
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `makolet-tzivon-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `makolet-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
     }
 
-    async function resetLocalPatches() {
+    function resetLocalPatches() {
       window.MakoletSync.saveCatalogPatches({ deleted: [], edits: {}, added: [], updatedAt: Date.now() });
       rebuildCatalog();
-      showAdminToast("הקטלוג אופס לבסיס");
+      showAdminToast("הקטלוג אופס");
     }
 
+    // ==================== BOOT ====================
     async function bootAdmin() {
+      if (window.location.search.includes("dev=1")) {
+        document.getElementById("devToolsBtn").classList.remove("hidden");
+      }
       try {
         const [catRes, photoRes] = await Promise.all([
           fetch("./catalog_e33b.json"),
@@ -813,10 +1288,17 @@
 
       const cfg = window.MakoletSync.getCloudConfig();
       if (cfg.apiUrl) {
-        syncNowFromCloud().catch(() => {});
+        Promise.all([
+          window.MakoletSync.fetchCloudCatalog(),
+          window.MakoletSync.fetchCloudOrders()
+        ]).then(() => {
+          rebuildCatalog();
+          renderOrders();
+        }).catch(() => {});
+
         setInterval(() => {
           window.MakoletSync.fetchCloudOrders().then(() => renderOrders()).catch(() => {});
-        }, 12000);
+        }, 10000);
       }
     }
 

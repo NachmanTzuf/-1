@@ -359,6 +359,43 @@
     return candidates[0] || null;
   }
 
+  function searchSkus(skus, queryRaw) {
+    const list = Array.isArray(skus) ? skus : [];
+    const q = cleanTitle(queryRaw || "");
+    if (!q) return list;
+
+    const qWords = q.split(" ").filter(Boolean);
+    const scored = [];
+    for (const sku of list) {
+      if (!sku || sku._deleted) continue;
+      const nameNorm = cleanTitle(sku.posName || sku.name || "");
+      const nameWords = nameNorm.split(" ").filter(Boolean);
+      const barcode = String(sku.barcode || "");
+
+      let score = 0;
+      if (q.length === 1) {
+        if (nameNorm.startsWith(q)) score = 300;
+        else if (nameWords.some((w) => w.startsWith(q))) score = 220;
+      } else {
+        const metaNorm = cleanTitle(`${sku.primaryCat || ""} ${(sku.cats || []).join(" ")} ${sku.unit || ""} ${sku.kw || ""}`);
+        if (barcode && barcode.includes(q)) score = 320;
+        else if (nameNorm.startsWith(q)) score = 300;
+        else if (qWords.every((qw) => nameWords.some((nw) => nw.startsWith(qw)))) score = 260;
+        else if (nameNorm.includes(q)) score = 210;
+        else if (metaNorm.includes(q)) score = 160;
+        else {
+          const allCombined = nameNorm + " " + metaNorm;
+          if (qWords.every((qw) => allCombined.includes(qw))) score = 130;
+        }
+      }
+
+      if (score > 0) scored.push({ sku, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score || (a.sku.name || "").localeCompare(b.sku.name || "", "he"));
+    return scored.map((x) => x.sku);
+  }
+
   // =========================================================================
   // 2. LIVE SYNC BRIDGE (LOCAL STORAGE + BROADCAST CHANNEL + CLOUD REST API)
   // =========================================================================
@@ -643,6 +680,43 @@
     return getOrdersLocal();
   }
 
+  async function lookupBarcode(barcode) {
+    const clean = String(barcode || "").replace(/[^\d]/g, "");
+    if (!clean) return { ok: false, found: false, barcode: "", photos: [] };
+    const cfg = getCloudConfig();
+    if (cfg.apiUrl && cfg.apiUrl.startsWith("https://")) {
+      try {
+        const res = await fetch(cfg.apiUrl + "/api/lookup?barcode=" + encodeURIComponent(clean), { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch (e) {}
+    }
+    // Direct client fallback via OpenFoodFacts if cloud API unavailable
+    try {
+      const res = await fetch("https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(clean) + ".json?fields=product_name,product_name_he,brands,quantity,image_front_url,image_url");
+      if (res.ok) {
+        const j = await res.json();
+        const p = j && j.product;
+        const photo = (p && (p.image_front_url || p.image_url)) || "";
+        const name = (p && (p.product_name_he || p.product_name)) || "";
+        return { ok: true, found: Boolean(name || photo), barcode: clean, name, brand: (p && p.brands) || "", unit: (p && p.quantity) || "", photo, photos: photo ? [photo] : [] };
+      }
+    } catch (e) {}
+    return { ok: false, found: false, barcode: clean, photos: [] };
+  }
+
+  async function searchProductImages(query) {
+    const q = String(query || "").trim();
+    if (!q) return { ok: false, photos: [] };
+    const cfg = getCloudConfig();
+    if (cfg.apiUrl && cfg.apiUrl.startsWith("https://")) {
+      try {
+        const res = await fetch(cfg.apiUrl + "/api/image-search?q=" + encodeURIComponent(q), { cache: "no-store" });
+        if (res.ok) return await res.json();
+      } catch (e) {}
+    }
+    return { ok: false, photos: [] };
+  }
+
   function onSync(callback) {
     if (typeof callback !== "function") return;
     if (bc) {
@@ -661,7 +735,8 @@
     computeSimilarProducts,
     getComplementaryCategory,
     assignSmartCategories,
-    stripCatNumber
+    stripCatNumber,
+    searchSkus
   };
 
   const SyncApi = {
@@ -682,6 +757,8 @@
     fetchCloudCatalog,
     fetchCloudOrders,
     pushCloudCatalog,
+    lookupBarcode,
+    searchProductImages,
     onSync
   };
 

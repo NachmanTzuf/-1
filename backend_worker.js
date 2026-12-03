@@ -53,6 +53,66 @@ export default {
         return json({ ok: true, store: "e33b", hasKv: Boolean(env.MAKOLET_KV), pinEnabled: Boolean(env.ADMIN_PIN) });
       }
 
+      if (path === "/api/lookup" && request.method === "GET") {
+        const barcode = (url.searchParams.get("barcode") || "").replace(/[^\d]/g, "");
+        if (!barcode) return json({ ok: false, error: "Missing barcode" }, 400);
+
+        const [offRes, obfRes, upcRes, ramiOk, pricezOk] = await Promise.allSettled([
+          fetch(`https://world.openfoodfacts.org/api/v2/product/${barcode}.json?fields=product_name,product_name_he,brands,quantity,image_front_url,image_url`, { headers: { "User-Agent": "MakoletTzivon/1.0" } }).then(r => r.ok ? r.json() : null),
+          fetch(`https://world.openbeautyfacts.org/api/v2/product/${barcode}.json?fields=product_name,product_name_he,brands,quantity,image_front_url,image_url`, { headers: { "User-Agent": "MakoletTzivon/1.0" } }).then(r => r.ok ? r.json() : null),
+          fetch(`https://api.upcitemdb.com/prod/trial/lookup?upc=${barcode}`).then(r => r.ok ? r.json() : null),
+          fetch(`https://img.rami-levy.co.il/product/${barcode}/medium.jpg`, { method: "HEAD" }).then(r => r.ok ? `https://img.rami-levy.co.il/product/${barcode}/medium.jpg` : ""),
+          fetch(`https://m.pricez.co.il/ProductPictures/200x/${barcode}.jpg`, { method: "HEAD" }).then(r => r.ok ? `https://m.pricez.co.il/ProductPictures/200x/${barcode}.jpg` : "")
+        ]);
+
+        const photos = [];
+        const addPhoto = (u) => { if (u && typeof u === "string" && u.startsWith("http") && !photos.includes(u)) photos.push(u); };
+        if (ramiOk.status === "fulfilled") addPhoto(ramiOk.value);
+        if (pricezOk.status === "fulfilled") addPhoto(pricezOk.value);
+
+        let name = "", brand = "", unit = "";
+        for (const res of [offRes, obfRes]) {
+          if (res.status === "fulfilled" && res.value && res.value.status === 1 && res.value.product) {
+            const p = res.value.product;
+            if (!name) name = (p.product_name_he || p.product_name || "").trim();
+            if (!brand) brand = (p.brands || "").trim();
+            if (!unit) unit = (p.quantity || "").trim();
+            addPhoto(p.image_front_url);
+            addPhoto(p.image_url);
+          }
+        }
+        if (upcRes.status === "fulfilled" && upcRes.value && Array.isArray(upcRes.value.items) && upcRes.value.items[0]) {
+          const it = upcRes.value.items[0];
+          if (!name && it.title) name = String(it.title).trim();
+          if (!brand && it.brand) brand = String(it.brand).trim();
+          if (Array.isArray(it.images)) it.images.forEach(addPhoto);
+        }
+
+        return json({ ok: true, found: Boolean(name || photos.length), barcode, name, brand, unit, photo: photos[0] || "", photos });
+      }
+
+      if (path === "/api/image-search" && request.method === "GET") {
+        const q = (url.searchParams.get("q") || "").trim();
+        if (!q) return json({ ok: false, photos: [] });
+        const enc = encodeURIComponent(q);
+        const [offSearch, obfSearch] = await Promise.allSettled([
+          fetch(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${enc}&search_simple=1&action=process&json=1&page_size=6`, { headers: { "User-Agent": "MakoletTzivon/1.0" } }).then(r => r.ok ? r.json() : null),
+          fetch(`https://world.openbeautyfacts.org/cgi/search.pl?search_terms=${enc}&search_simple=1&action=process&json=1&page_size=6`, { headers: { "User-Agent": "MakoletTzivon/1.0" } }).then(r => r.ok ? r.json() : null)
+        ]);
+        const photos = [];
+        for (const res of [offSearch, obfSearch]) {
+          if (res.status === "fulfilled" && res.value && Array.isArray(res.value.products)) {
+            for (const p of res.value.products) {
+              const u = p.image_front_url || p.image_url;
+              if (u && typeof u === "string" && u.startsWith("http") && !photos.includes(u)) {
+                photos.push(u);
+              }
+            }
+          }
+        }
+        return json({ ok: true, photos: photos.slice(0, 6) });
+      }
+
       if (!env.MAKOLET_KV) {
         return json({ error: "KV namespace MAKOLET_KV not bound" }, 500);
       }

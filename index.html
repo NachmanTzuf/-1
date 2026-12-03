@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="מכולת צבעון" />
   <meta name="twitter:description" content="הסל הירוק" />
   <meta name="twitter:image" content="https://nachmantzuf.github.io/-1/og_thumb.jpg?v=4" />
-  <meta name="theme-color" content="#233022" />
+  <meta name="theme-color" content="#F6F3EC" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -933,7 +933,6 @@
       <div class="w-40 h-[3px] rounded-full bg-[#1E1A16]/12 overflow-hidden">
         <div class="w-20 h-full rounded-full bg-[#1E1A16]/75 splash-bar-shimmer"></div>
       </div>
-      <span class="text-[12px] tracking-[0.14em] text-[#756C62]">שמורת אלוני ברעם</span>
     </div>
   </div>
 
@@ -1852,10 +1851,10 @@
           <div class="text-xs text-center" style="color: var(--ink-secondary)">גוון האפליקציה</div>
           <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-full liquid-glass-pill">
             <button type="button" id="setThemeLightCard" onclick="setTheme('light')" class="seg-option py-2.5 px-4 rounded-full text-xs font-medium text-center">
-              אלוני צבעון בהיר
+              בהיר
             </button>
             <button type="button" id="setThemeDarkCard" onclick="setTheme('dark')" class="seg-option py-2.5 px-4 rounded-full text-xs font-medium text-center">
-              אלון ויער כהה
+              כהה
             </button>
           </div>
         </div>
@@ -2373,26 +2372,36 @@
         });
       }
 
-      if (!preserveCategory || (state.activeCategory !== "all" && !VISUAL_CATEGORY_BOXES.some(b => b.id === state.activeCategory))) {
-        state.activeCategory = "all";
-      }
-      if (state.catPageIndex >= CAT_TOTAL_PAGES) {
-        state.catPageIndex = 0;
+      if (typeof state !== "undefined") {
+        if (!preserveCategory || (state.activeCategory !== "all" && !VISUAL_CATEGORY_BOXES.some(b => b.id === state.activeCategory))) {
+          state.activeCategory = "all";
+        }
+        if (state.catPageIndex >= CAT_TOTAL_PAGES) {
+          state.catPageIndex = 0;
+        }
       }
     }
 
-    rebuildCatalogAndTaxonomy(false);
-
     function scoreQueryAgainstSku(qRaw, sku) {
       const idx = SEARCH_INDEX.get(sku.id);
+      if (!idx) return { score: 0, usedFuzzy: false };
       const qClean = normClean(qRaw);
       if (!qClean) return { score: 1, usedFuzzy: false };
-      if (idx.barcode && idx.barcode.includes(qClean)) return { score: 155, usedFuzzy: false };
-      if (idx.nameNorm.startsWith(qClean)) return { score: 145, usedFuzzy: false };
-      if (idx.nameNorm.includes(qClean)) return { score: 125, usedFuzzy: false };
-      if (idx.fullNorm.includes(qClean)) return { score: 105, usedFuzzy: false };
+      const nameWords = idx.nameNorm.split(" ").filter(Boolean);
+
+      if (qClean.length === 1) {
+        if (idx.nameNorm.startsWith(qClean)) return { score: 300, usedFuzzy: false };
+        if (nameWords.some(w => w.startsWith(qClean))) return { score: 220, usedFuzzy: false };
+        return { score: 0, usedFuzzy: false };
+      }
 
       const qTokens = qClean.split(" ").filter(Boolean);
+      if (idx.barcode && idx.barcode.includes(qClean)) return { score: 320, usedFuzzy: false };
+      if (idx.nameNorm.startsWith(qClean)) return { score: 300, usedFuzzy: false };
+      if (qTokens.every(qt => nameWords.some(nw => nw.startsWith(qt)))) return { score: 260, usedFuzzy: false };
+      if (idx.nameNorm.includes(qClean)) return { score: 210, usedFuzzy: false };
+      if (idx.fullNorm.includes(qClean)) return { score: 160, usedFuzzy: false };
+
       let total = 0, usedFuzzy = false;
       for (const qt of qTokens) {
         if (idx.fullNorm.includes(qt)) { total += 92; continue; }
@@ -3046,7 +3055,9 @@
           fuzzyNote = "חיפוש מקורב";
         }
 
-        if (state.sortMode === "recommended") scored.sort((a, b) => b.score - a.score);
+        if (state.sortMode === "recommended") {
+          scored.sort((a, b) => b.score - a.score || (a.sku.name || "").localeCompare(b.sku.name || "", "he"));
+        }
         pool = scored.map(x => x.sku);
       } else {
         pool = state.activeCategory === "all"
@@ -3196,16 +3207,12 @@
       obs.observe(wrap);
     }
 
-    let searchRaf = null;
     function handleSearchInput(val) {
       state.search = val;
       document.getElementById("clearSearchBtn").classList.toggle("hidden", !val.trim());
       if (state.view !== "shop") switchView("shop", true);
-      if (searchRaf) cancelAnimationFrame(searchRaf);
-      searchRaf = requestAnimationFrame(() => {
-        renderVisualCategoryBoxes();
-        renderShopShelfFresh();
-      });
+      renderVisualCategoryBoxes();
+      renderShopShelfFresh();
     }
 
     function clearSearch() {
@@ -4631,7 +4638,7 @@
       setupInfiniteScroll();
       startCategoryAutoStep();
       checkInitialOnboarding();
-      setTimeout(dismissSplashScreen, 1150);
+      setTimeout(dismissSplashScreen, 420);
 
       if (window.MakoletSync) {
         window.MakoletSync.onSync((evt) => {
