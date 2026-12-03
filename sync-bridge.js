@@ -5,6 +5,7 @@
   const ORDERS_KEY = "makolet_tzivon_orders_v1";
   const CLOUD_CFG_KEY = "makolet_tzivon_cloud_cfg_v1";
   const CHANNEL_NAME = "makolet_tzivon_sync";
+  const DEFAULT_CLOUD_API_URL = "https://makolet-tzivon-sync.makolet-tzivon.workers.dev";
 
   let bc = null;
   try {
@@ -362,7 +363,11 @@
   // 2. LIVE SYNC BRIDGE (LOCAL STORAGE + BROADCAST CHANNEL + CLOUD REST API)
   // =========================================================================
   function getCloudConfig() {
-    return readLS(CLOUD_CFG_KEY, { apiUrl: "", adminPin: "" });
+    const saved = readLS(CLOUD_CFG_KEY, null);
+    if (saved && typeof saved === "object" && Object.prototype.hasOwnProperty.call(saved, "apiUrl")) {
+      return { apiUrl: saved.apiUrl || "", adminPin: saved.adminPin || "" };
+    }
+    return { apiUrl: DEFAULT_CLOUD_API_URL, adminPin: "" };
   }
 
   function setCloudConfig(cfg) {
