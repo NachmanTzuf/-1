@@ -511,33 +511,61 @@
     </div>
   </div>
 
-  <!-- ==================== EXPANDED ORDER DETAIL MODAL + FLOATING CLOSE X ==================== -->
+  <!-- ==================== EXPANDED ORDER DETAIL MODAL (TOP X + 2 SYMMETRICAL BOTTOM BUTTONS) ==================== -->
   <div id="orderDetailModal" onclick="if(event.target===this)closeOrderDetail()" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="relative w-full max-w-lg bg-[#FAF8F3] rounded-t-[28px] sm:rounded-[28px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div id="orderDetailBody" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 pb-20"></div>
+      <div class="shrink-0 px-4 sm:px-5 pt-3.5 pb-1 grid grid-cols-[36px_1fr_36px] items-center">
+        <button
+          id="closeOrderDetailTopBtn"
+          type="button"
+          onclick="closeOrderDetail()"
+          aria-label="סגירת הזמנה"
+          class="w-9 h-9 rounded-full bg-white/90 border border-black/8 shadow-xs flex items-center justify-center text-sm font-bold text-[#1E1A16] active:scale-95 transition-transform"
+        >
+          ✕
+        </button>
+        <div class="text-center text-xs font-semibold text-[#6E655B]">פרטי הזמנה</div>
+        <span aria-hidden="true" class="w-9 h-9"></span>
+      </div>
+      <div id="orderDetailBody" class="p-4 sm:p-5 pt-2.5 overflow-y-auto space-y-3.5 pb-20"></div>
       <div class="fixed sm:sticky bottom-4 inset-x-0 pointer-events-none z-10">
         <div class="w-full max-w-lg mx-auto px-4 sm:px-5 grid grid-cols-2 gap-2.5">
+          <button
+            id="orderDetailActionFloatBtn"
+            type="button"
+            class="pointer-events-auto w-full h-11 rounded-full bg-[#1E1A16] text-white shadow-xl flex items-center justify-center text-[13px] font-semibold active:scale-95 transition-transform"
+          ></button>
           <a
             id="orderDetailWaFloatBtn"
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden pointer-events-auto w-full h-11 rounded-full bg-white/85 backdrop-blur-md text-emerald-700 border border-white shadow-lg flex items-center justify-center gap-2 text-[13px] font-bold active:scale-95 transition-transform"
+            class="hidden pointer-events-auto w-full h-11 rounded-full bg-white/90 backdrop-blur-md text-emerald-700 border border-white shadow-lg flex items-center justify-center gap-2 text-[13px] font-bold active:scale-95 transition-transform"
           >
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             <span>וואטסאפ ללקוח</span>
           </a>
-          <button
-            id="closeOrderDetailFloatBtn"
-            type="button"
-            onclick="closeOrderDetail()"
-            aria-label="סגירת הזמנה"
-            class="pointer-events-auto w-full h-11 rounded-full bg-[#1E1A16]/90 text-white shadow-xl backdrop-blur-md flex items-center justify-center gap-2 text-[13px] font-bold active:scale-95 transition-transform border border-white/20"
-          >
-            <span>✕</span>
-            <span>סגירה</span>
-          </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE ORDER CONFIRMATION MODAL ==================== -->
+  <div id="deleteOrderConfirmModal" onclick="if(event.target===this)closeDeleteOrderConfirm()" class="hidden fixed inset-0 z-[60] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-[26px] p-5 shadow-2xl space-y-4 text-center">
+      <div class="space-y-1.5">
+        <h3 class="text-base font-bold text-[#1E1A16]">למחוק את ההזמנה לצמיתות?</h3>
+        <p id="deleteOrderConfirmText" class="text-xs leading-relaxed text-[#6E655B]">
+          לא ניתן לשחזר או להחזיר הזמנות שנמחקו.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="closeDeleteOrderConfirm()" class="w-full h-11 rounded-full bg-[#FAF8F3] border border-black/10 text-xs font-semibold text-[#1E1A16]">
+          ביטול
+        </button>
+        <button type="button" onclick="confirmDeleteOrder()" class="w-full h-11 rounded-full bg-rose-600 text-white text-xs font-semibold shadow-sm">
+          כן, מחק לצמיתות
+        </button>
       </div>
     </div>
   </div>
@@ -723,13 +751,24 @@
       }).join("");
 
       const waBtn = document.getElementById("orderDetailWaFloatBtn");
-      const closeFloatBtn = document.getElementById("closeOrderDetailFloatBtn");
+      const actionFloatBtn = document.getElementById("orderDetailActionFloatBtn");
       if (waBtn) {
         waBtn.href = waPhone ? `https://wa.me/${waPhone}` : "#";
         waBtn.classList.toggle("hidden", !waPhone);
       }
-      if (closeFloatBtn) {
-        closeFloatBtn.classList.toggle("col-span-2", !waPhone);
+      if (actionFloatBtn) {
+        actionFloatBtn.classList.toggle("col-span-2", !waPhone);
+        if (meta.next) {
+          actionFloatBtn.textContent = meta.nextLabel;
+          actionFloatBtn.disabled = false;
+          actionFloatBtn.className = `pointer-events-auto w-full h-11 rounded-full bg-[#1E1A16] text-white shadow-xl flex items-center justify-center text-[13px] font-semibold active:scale-95 transition-transform${waPhone ? "" : " col-span-2"}`;
+          actionFloatBtn.onclick = () => advanceOrderStatus(order.orderId, meta.next);
+        } else {
+          actionFloatBtn.textContent = "הזמנה הושלמה ✓";
+          actionFloatBtn.disabled = true;
+          actionFloatBtn.className = `pointer-events-auto w-full h-11 rounded-full bg-stone-200/90 text-stone-700 shadow-sm flex items-center justify-center text-[13px] font-semibold${waPhone ? "" : " col-span-2"}`;
+          actionFloatBtn.onclick = null;
+        }
       }
 
       document.getElementById("orderDetailBody").innerHTML = `
@@ -748,16 +787,9 @@
 
         <div class="space-y-1.5">${linesHtml}</div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          ${meta.next ? `
-            <button type="button" onclick="advanceOrderStatus('${escapeHtml(order.orderId)}', '${meta.next}')" class="w-full h-11 rounded-full bg-[#1E1A16] text-white text-[13px] font-semibold shadow-sm flex items-center justify-center">
-              ${meta.nextLabel}
-            </button>
-          ` : `
-            <div class="w-full h-11 rounded-full bg-stone-200/70 text-stone-700 text-[13px] font-semibold flex items-center justify-center">הזמנה הושלמה ✓</div>
-          `}
-          <button type="button" onclick="removeOrder('${escapeHtml(order.orderId)}')" class="w-full h-11 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70 text-[13px] font-semibold flex items-center justify-center">
-            מחק הזמנה
+        <div class="pt-5 pb-1 text-center">
+          <button type="button" onclick="promptDeleteOrder('${escapeHtml(order.orderId)}')" class="text-[11px] font-medium text-[#9A9086] hover:text-rose-700 px-3 py-1.5 rounded-full transition-colors">
+            מחיקת הזמנה לצמיתות
           </button>
         </div>
       `;
@@ -815,6 +847,32 @@
       closeOrderDetail();
       renderOrders();
       showAdminToast("עודכן ✓");
+    }
+
+    let pendingDeleteOrderId = null;
+
+    function promptDeleteOrder(orderId) {
+      pendingDeleteOrderId = orderId;
+      const orders = window.MakoletSync.getOrdersLocal();
+      const order = orders.find(o => o.orderId === orderId);
+      const name = order && order.customerName ? `של ${order.customerName} ` : "";
+      const txtEl = document.getElementById("deleteOrderConfirmText");
+      if (txtEl) {
+        txtEl.textContent = `פעולה זו תמחק את ההזמנה ${name}לחלוטין ולא ניתן יהיה לשחזר או להחזיר הזמנות שנמחקו.`;
+      }
+      document.getElementById("deleteOrderConfirmModal").classList.remove("hidden");
+    }
+
+    function closeDeleteOrderConfirm() {
+      pendingDeleteOrderId = null;
+      document.getElementById("deleteOrderConfirmModal").classList.add("hidden");
+    }
+
+    async function confirmDeleteOrder() {
+      if (!pendingDeleteOrderId) return;
+      const id = pendingDeleteOrderId;
+      closeDeleteOrderConfirm();
+      await removeOrder(id);
     }
 
     async function removeOrder(orderId) {
@@ -1526,6 +1584,7 @@
     }
 
     function handleAdminMinimalBackStep() {
+      if (isAdminElOpen("deleteOrderConfirmModal")) { closeDeleteOrderConfirm(); return; }
       if (isAdminElOpen("orderDetailModal")) { closeOrderDetail(); return; }
       if (isAdminElOpen("barcodeScannerOverlay")) { closeBarcodeScanner(); return; }
       if (isAdminElOpen("editProductModal")) { closeEditModal(); return; }
