@@ -1422,6 +1422,92 @@
       syncAdminInstallUi();
     }
 
+    // ==================== OWNER APP SWIPE-BACK & HISTORY GUARD ====================
+    let adminHistDepth = 0;
+    let adminGuardRearm = false;
+    let adminEdgeSwipe = null;
+
+    function isAdminElOpen(id) {
+      const el = document.getElementById(id);
+      return Boolean(el && !el.classList.contains("hidden"));
+    }
+
+    function handleAdminMinimalBackStep() {
+      if (isAdminElOpen("barcodeScannerOverlay")) { closeBarcodeScanner(); return; }
+      if (isAdminElOpen("editProductModal")) { closeEditModal(); return; }
+      if (isAdminElOpen("devModal")) { closeDevModal(); return; }
+      if (activeTab === "catalog") {
+        if (catalogSearch.trim().length > 0) { clearAdminSearch(); return; }
+        if (expandCats) { expandCats = false; renderAdminCategoryBoxes(); return; }
+        if (catalogCatFilter !== "all") { selectAdminCategory("all"); return; }
+      }
+      if (activeTab !== "orders") { switchTab("orders"); return; }
+      if (orderFilter !== "all") { setOrderFilter("all"); return; }
+      if (window.scrollY > 120) { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    }
+
+    function initAdminHistoryGuard() {
+      try {
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        history.replaceState({ adminGuard: "base", depth: 0 }, "");
+        history.pushState({ adminGuard: "guard", depth: 1 }, "");
+        history.pushState({ adminGuard: "active", depth: ++adminHistDepth + 1 }, "");
+      } catch (e) {}
+    }
+
+    function armAdminHistoryGuard() {
+      if (adminGuardRearm || !history.state || history.state.adminGuard !== "active") {
+        adminGuardRearm = false;
+        try {
+          history.pushState({ adminGuard: "active", depth: ++adminHistDepth + 1 }, "");
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      handleAdminMinimalBackStep();
+      adminGuardRearm = true;
+      try {
+        history.pushState({ adminGuard: "active", depth: ++adminHistDepth + 1 }, "");
+      } catch (e) {}
+    });
+
+    window.addEventListener("touchstart", (e) => {
+      armAdminHistoryGuard();
+      if (!e.touches || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const vw = window.innerWidth || 390;
+      const nearEdge = t.clientX <= 26 || t.clientX >= vw - 26;
+      const inCarousel = Boolean(e.target && e.target.closest && e.target.closest(".cat-carousel-viewport"));
+      adminEdgeSwipe = nearEdge && !inCarousel ? { x: t.clientX, y: t.clientY } : null;
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!adminEdgeSwipe || !e.touches || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - adminEdgeSwipe.x;
+      const dy = t.clientY - adminEdgeSwipe.y;
+      if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (e.cancelable) e.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener("touchend", (e) => {
+      if (!adminEdgeSwipe || !e.changedTouches || !e.changedTouches[0]) { adminEdgeSwipe = null; return; }
+      const t = e.changedTouches[0];
+      const dx = t.clientX - adminEdgeSwipe.x;
+      const dy = t.clientY - adminEdgeSwipe.y;
+      adminEdgeSwipe = null;
+      if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        handleAdminMinimalBackStep();
+      }
+    }, { passive: true });
+
+    window.addEventListener("pointerdown", armAdminHistoryGuard, { passive: true });
+    window.addEventListener("click", armAdminHistoryGuard, { passive: true });
+    window.addEventListener("keydown", armAdminHistoryGuard, { passive: true });
+
+    initAdminHistoryGuard();
     bootAdmin();
     syncAdminInstallUi();
   </script>

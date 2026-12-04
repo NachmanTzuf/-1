@@ -1412,23 +1412,27 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            id="backToAllCatsBtn"
-            onclick="clearSearch(); selectVisualCategory('all');"
-            class="hidden px-3.5 py-1.5 rounded-full lux-btn-primary text-xs font-medium shrink-0"
-          >
-            ← חזרה לכל הקטגוריות
-          </button>
-          <button
-            type="button"
             id="expandCatsBtn"
             onclick="pauseCategoryAutoStep(); toggleExpandCategories();"
-            class="px-3 py-1 rounded-full liquid-glass-nav text-[11.5px] font-medium hover:opacity-90 transition-opacity shrink-0"
+            class="px-3.5 py-1.5 rounded-full liquid-glass-nav text-xs font-medium hover:opacity-90 transition-opacity shrink-0"
             style="color: var(--ink);"
           >
             <span id="expandCatsBtnLabel">כל הקטגוריות</span>
           </button>
         </div>
       </section>
+
+      <!-- Full-Width Symmetrical Edge-to-Edge Return to All Store Button -->
+      <div id="backToAllCatsWrap" class="hidden mb-3.5">
+        <button
+          type="button"
+          id="backToAllCatsBtn"
+          onclick="clearSearch(); selectVisualCategory('all');"
+          class="w-full py-3 px-4 rounded-2xl lux-btn-primary text-sm sm:text-base font-semibold text-center shadow-sm active:scale-[0.99] transition-all"
+        >
+          ← חזרה לכל החנות
+        </button>
+      </div>
 
       <!-- Airy Product Shelf Grid -->
       <div id="productGrid" class="shop-products-grid"></div>
@@ -1439,11 +1443,11 @@
         </button>
       </div>
 
-      <div id="emptyResultsBox" class="hidden py-16 text-center space-y-4 max-w-sm mx-auto liquid-glass-card rounded-[30px] p-8">
+      <div id="emptyResultsBox" class="hidden py-16 text-center space-y-4 max-w-md mx-auto liquid-glass-card rounded-[30px] p-8">
         <p class="art-title text-2xl">לא נמצאו מוצרים תואמים</p>
         <p class="art-subtitle text-sm" style="color: var(--ink-secondary)">נסו מילה אחרת או חזרו לכל מדפי המכולת</p>
-        <button type="button" onclick="clearSearch(); selectVisualCategory('all');" class="px-6 py-2.5 rounded-full lux-btn-primary text-xs font-medium">
-          חזרה לכל החנות
+        <button type="button" onclick="clearSearch(); selectVisualCategory('all');" class="w-full py-3 px-4 rounded-2xl lux-btn-primary text-sm font-semibold text-center">
+          ← חזרה לכל החנות
         </button>
       </div>
     </div>
@@ -3043,8 +3047,11 @@
 
       document.getElementById("shopHeadingTitle").textContent = heading;
       document.getElementById("shopHeadingCount").textContent = `· ${total}`;
+      const isFiltered = Boolean(qTrim) || state.activeCategory !== "all";
+      const backWrap = document.getElementById("backToAllCatsWrap");
+      if (backWrap) backWrap.classList.toggle("hidden", !isFiltered);
       const backBtn = document.getElementById("backToAllCatsBtn");
-      if (backBtn) backBtn.classList.toggle("hidden", !qTrim && state.activeCategory === "all");
+      if (backBtn) backBtn.classList.toggle("hidden", !isFiltered);
 
       if (total === 0) {
         grid.innerHTML = "";
@@ -3102,7 +3109,17 @@
     function openProductPage(skuId) {
       const sku = SKU_BY_ID.get(skuId);
       if (!sku) return;
-      if (state.view !== "product" && state.view !== "menu") state.previousView = state.view;
+      if (!Array.isArray(state.productStack)) state.productStack = [];
+      if (state.view !== "product") {
+        state.previousView = state.view !== "menu" ? state.view : (state.beforeMenuView || "shop");
+        state.savedReturnScrollY = Math.max(
+          0,
+          window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0
+        );
+        state.productStack = [skuId];
+      } else {
+        state.productStack.push(skuId);
+      }
       state.activeProductId = skuId;
       probeOriginalPhotoForSku(sku);
       renderProductPage();
@@ -3111,7 +3128,24 @@
     }
 
     function backFromProductPage() {
-      switchView(state.previousView || "shop");
+      if (Array.isArray(state.productStack) && state.productStack.length > 1) {
+        state.productStack.pop();
+        const prevSkuId = state.productStack[state.productStack.length - 1];
+        if (prevSkuId && SKU_BY_ID.has(prevSkuId)) {
+          state.activeProductId = prevSkuId;
+          renderProductPage();
+          window.scrollTo({ top: 0, behavior: "instant" });
+          return;
+        }
+      }
+      state.productStack = [];
+      const returnView = state.previousView || "shop";
+      const returnY = Math.max(0, state.savedReturnScrollY || 0);
+      switchView(returnView, true);
+      window.scrollTo({ top: returnY, behavior: "instant" });
+      if (typeof requestAnimationFrame === "function") {
+        requestAnimationFrame(() => window.scrollTo({ top: returnY, behavior: "instant" }));
+      }
     }
 
     function renderProductPage() {
@@ -3129,34 +3163,33 @@
         : null;
 
       document.getElementById("productPageContent").innerHTML = `
-        <div class="flex items-center justify-start">
-          <button type="button" onclick="backFromProductPage()" class="px-5 py-2 rounded-full liquid-glass-card text-xs font-medium hover:opacity-85">
-            חזרה למדף
-          </button>
-        </div>
+        <button
+          type="button"
+          onclick="backFromProductPage()"
+          class="w-full py-3 px-4 rounded-2xl liquid-glass-card text-sm sm:text-base font-semibold text-center hover:opacity-90 active:scale-[0.99] transition-all"
+        >
+          ← חזרה לחנות
+        </button>
 
-        <div class="liquid-glass-card rounded-[34px] p-6 sm:p-10 mt-4 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-center">
-          <div style="background: var(--img-well-bg);" class="md:col-span-6 rounded-[26px] aspect-square p-10 sm:p-12 flex items-center justify-center shadow-2xs">
-            <img data-sku-img="${sku.id}" src="${photoSrc}" alt="${escapeHtml(sku.posName)}" class="w-full h-full object-contain" />
+        <div class="liquid-glass-card rounded-[32px] p-6 sm:p-9 mt-4 grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 items-center">
+          <div style="background: var(--img-well-bg);" class="md:col-span-6 rounded-[26px] aspect-square p-10 sm:p-12 flex items-center justify-center">
+            <img data-sku-img="${sku.id}" src="${photoSrc}" alt="${escapeHtml(sku.posName || sku.name)}" class="w-full h-full object-contain" />
           </div>
 
           <div class="md:col-span-6 space-y-5 text-center md:text-right">
             <div class="space-y-1.5">
-              <h1 class="art-title text-3xl sm:text-4xl leading-tight">${escapeHtml(sku.posName)}</h1>
-              <p class="art-subtitle text-sm" style="color: var(--ink-secondary)">
-                ${escapeHtml(sku.unit || "יחידה")}
-                ${sku.barcode ? ` · ברקוד ${escapeHtml(sku.barcode)}` : ""}
-              </p>
+              <h1 class="art-title text-3xl sm:text-4xl leading-tight">${escapeHtml(sku.posName || sku.name)}</h1>
+              ${sku.unit ? `<p class="text-sm" style="color: var(--ink-secondary)">${escapeHtml(sku.unit)}</p>` : ""}
             </div>
 
             <div class="art-title text-4xl leading-none">${formatNis(sku.price)}</div>
 
-            <div class="space-y-2.5">
+            <div class="space-y-3 pt-1">
               ${entry.qty === 0 ? `
                 <button
                   type="button"
                   onclick="changeCartQty('${sku.id}', 1); renderProductPage();"
-                  class="w-full py-3.5 rounded-full lux-btn-primary text-sm font-medium"
+                  class="w-full py-3.5 rounded-full lux-btn-primary text-sm sm:text-base font-semibold"
                 >
                   + הוספה לעגלה
                 </button>
@@ -3188,23 +3221,12 @@
                 </button>
               </div>
             </div>
-
-            <input
-              type="text"
-              value="${escapeHtml(entry.note || "")}"
-              oninput="updateCartItemNote('${sku.id}', this.value)"
-              placeholder="הערה למלקט עבור פריט זה..."
-              class="w-full px-4 py-2.5 rounded-2xl liquid-glass-input text-xs sm:text-sm focus:outline-none"
-            />
           </div>
         </div>
 
         ${related.length > 0 ? `
           <div class="pt-4 space-y-4">
-            <div class="text-center space-y-1">
-              <h2 class="art-title text-2xl sm:text-3xl">מוצרים דומים שעשויים להתאים</h2>
-              <p class="text-xs" style="color: var(--ink-secondary)">מדורג מהמוצר הקרוב ביותר</p>
-            </div>
+            <h2 class="art-title text-2xl sm:text-3xl text-center">מוצרים דומים</h2>
             <div class="shop-products-grid">
               ${related.map(buildProductCardHtml).join("")}
             </div>
@@ -3212,11 +3234,11 @@
         ` : ""}
 
         ${complementaryBox ? `
-          <div class="pt-3 pb-6 flex justify-center">
+          <div class="pt-2 pb-6 flex justify-center">
             <button
               type="button"
               onclick="selectVisualCategory('${escapeHtml(complementaryBox.id)}'); switchView('shop'); window.scrollTo({ top: 0, behavior: 'smooth' });"
-              class="w-full max-w-md flex items-center justify-between gap-3 px-4 py-3 rounded-[24px] liquid-glass-card text-right hover:opacity-90 active:scale-[0.99] transition-all"
+              class="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-[24px] liquid-glass-card text-right hover:opacity-90 active:scale-[0.99] transition-all"
               style="color: var(--ink);"
             >
               <div class="flex items-center gap-3 min-w-0">
@@ -4469,32 +4491,41 @@
     function closeTermsModal() { document.getElementById("termsModal").classList.add("hidden"); }
 
     // =========================================================================
-    // 13. BULLETPROOF SWIPE-BACK HISTORY GUARD & INIT
+    // 13. BULLETPROOF CROSS-DEVICE SWIPE-BACK HISTORY GUARD & EDGE INTERCEPTOR
     // =========================================================================
     let appHistoryDepth = 0;
     let userGestureGuardArmed = false;
+    let guardNeedsUserRearm = false;
+    let edgeSwipeState = null;
 
     function initAppHistoryGuard() {
       try {
-        history.replaceState({ appGuard: "base" }, "");
-        history.pushState({ appGuard: "active", depth: ++appHistoryDepth }, "");
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        history.replaceState({ appGuard: "base", depth: 0 }, "");
+        history.pushState({ appGuard: "guard", depth: 1 }, "");
+        history.pushState({ appGuard: "active", depth: ++appHistoryDepth + 1 }, "");
       } catch (e) {}
     }
 
     function pushAppHistoryGuard() {
       try {
-        if (!history.state || history.state.appGuard !== "active") {
-          history.pushState({ appGuard: "active", depth: ++appHistoryDepth }, "");
-        }
+        history.pushState({ appGuard: "active", depth: ++appHistoryDepth + 1 }, "");
+        guardNeedsUserRearm = false;
       } catch (e) {}
     }
 
     function armGestureHistoryGuard() {
-      if (userGestureGuardArmed) return;
-      userGestureGuardArmed = true;
-      try {
-        history.pushState({ appGuard: "active", depth: ++appHistoryDepth }, "");
-      } catch (e) {}
+      if (!userGestureGuardArmed || guardNeedsUserRearm) {
+        userGestureGuardArmed = true;
+        guardNeedsUserRearm = false;
+        try {
+          if (!history.state || history.state.appGuard !== "active") {
+            history.pushState({ appGuard: "active", depth: ++appHistoryDepth + 1 }, "");
+          } else if (guardNeedsUserRearm === false && history.length < 3) {
+            history.pushState({ appGuard: "active", depth: ++appHistoryDepth + 1 }, "");
+          }
+        } catch (e) {}
+      }
     }
 
     function isElVisible(id) {
@@ -4516,7 +4547,18 @@
       if (state.view === "product") { backFromProductPage(); return; }
       if (state.view === "cart") {
         if (isElVisible("chkStepCard")) { backToCheckoutDetails(); return; }
+        if (isElVisible("checkoutPanelWrap")) {
+          const wrap = document.getElementById("checkoutPanelWrap");
+          const startBtn = document.getElementById("cartStartCheckoutBtn");
+          if (wrap) wrap.classList.add("hidden");
+          if (startBtn) startBtn.classList.remove("hidden");
+          return;
+        }
         switchView("shop");
+        return;
+      }
+      if (state.view === "likes" && state.likesSubTab === "weekly") {
+        setLikesSubTab("saved");
         return;
       }
       if (state.view !== "shop") { switchView("shop"); return; }
@@ -4528,10 +4570,53 @@
 
     window.addEventListener("popstate", () => {
       handleMinimalBackStep();
-      pushAppHistoryGuard();
+      guardNeedsUserRearm = true;
+      try {
+        history.pushState({ appGuard: "active", depth: ++appHistoryDepth + 1 }, "");
+      } catch (e) {}
     });
+
+    // Cross-device edge-swipe interception (prevents Safari/PWA back gesture from leaving the app)
+    window.addEventListener("touchstart", (e) => {
+      armGestureHistoryGuard();
+      if (!e.touches || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const vw = window.innerWidth || 390;
+      const nearEdge = t.clientX <= 26 || t.clientX >= vw - 26;
+      const inCarousel = Boolean(e.target && e.target.closest && e.target.closest(".cat-carousel-viewport"));
+      if (nearEdge && !inCarousel) {
+        edgeSwipeState = { x: t.clientX, y: t.clientY, handled: false };
+      } else {
+        edgeSwipeState = null;
+      }
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!edgeSwipeState || !e.touches || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - edgeSwipeState.x;
+      const dy = t.clientY - edgeSwipeState.y;
+      if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (e.cancelable) e.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener("touchend", (e) => {
+      if (!edgeSwipeState || edgeSwipeState.handled || !e.changedTouches || !e.changedTouches[0]) {
+        edgeSwipeState = null;
+        return;
+      }
+      const t = e.changedTouches[0];
+      const dx = t.clientX - edgeSwipeState.x;
+      const dy = t.clientY - edgeSwipeState.y;
+      edgeSwipeState = null;
+      if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        handleMinimalBackStep();
+      }
+    }, { passive: true });
+
     window.addEventListener("pointerdown", armGestureHistoryGuard, { passive: true });
-    window.addEventListener("touchstart", armGestureHistoryGuard, { passive: true });
+    window.addEventListener("click", armGestureHistoryGuard, { passive: true });
     window.addEventListener("keydown", armGestureHistoryGuard, { passive: true });
 
     // === SPLASH & NATIVE BROWSER INSTALL CONTROLLER ===
