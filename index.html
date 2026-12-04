@@ -1725,79 +1725,79 @@
       </div>
     </div>
 
-    <!-- ==================== PAGE 5: OPERATING & DELIVERY HOURS (SINGLE SCREEN) ==================== -->
-    <div id="viewHours" class="hidden max-w-2xl mx-auto pt-1 space-y-3">
-      <header class="text-center space-y-2">
-        <h1 class="art-title text-[28px] sm:text-4xl leading-none">משלוחים ושעות פעילות</h1>
-        <div>
-          <button type="button" onclick="goHomeShop()" class="min-w-[148px] px-5 py-2 rounded-full lux-btn-primary text-xs font-medium hover:opacity-90">
+    <!-- ==================== PAGE 5: OPERATING & DELIVERY HOURS (FULL-SCREEN 3 CARDS) ==================== -->
+    <div id="viewHours" class="hidden max-w-2xl mx-auto">
+      <div class="min-h-[calc(100dvh-148px)] pb-16 sm:pb-8 pt-1 flex flex-col gap-3">
+        <header class="shrink-0 flex items-center justify-between gap-3 px-1">
+          <h1 class="art-title text-[28px] sm:text-4xl leading-none">משלוחים ושעות</h1>
+          <button type="button" onclick="goHomeShop()" class="px-5 py-2 rounded-full lux-btn-primary text-xs font-semibold hover:opacity-90 shrink-0">
             חזרה לחנות
           </button>
-        </div>
-      </header>
+        </header>
 
-      <section class="liquid-glass-card rounded-[24px] py-3.5 px-5 text-center space-y-1">
-        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full liquid-glass-pill text-[11px] font-medium">
-          <span id="hoursPageDot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
-          <span>סטטוס משלוחים בצבעון</span>
-        </div>
-        <h2 id="hoursPageLiveHeadline" class="art-title text-[22px] sm:text-[28px] leading-tight pt-0.5"></h2>
-        <p id="hoursPageSubCountdown" class="art-subtitle text-[12px] sm:text-sm leading-snug" style="color: var(--ink-secondary)"></p>
-      </section>
+        <div class="flex-1 flex flex-col gap-3">
+          <section class="liquid-glass-card rounded-[28px] px-6 py-4 flex-1 flex flex-col items-center justify-center text-center space-y-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-glass-pill text-xs font-medium">
+              <span id="hoursPageDot" class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+              <span>סטטוס משלוחים</span>
+            </div>
+            <h2 id="hoursPageLiveHeadline" class="art-title text-[26px] sm:text-3xl leading-tight"></h2>
+            <p id="hoursPageSubCountdown" class="art-subtitle text-[14px] sm:text-base font-medium leading-snug" style="color: var(--ink-secondary)"></p>
+          </section>
 
-      <section class="liquid-glass-card rounded-[26px] p-4 sm:p-5 space-y-3.5">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 shrink-0" style="color: var(--ink-secondary)" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 4l9 6.5M5.5 9.5V19a1 1 0 001 1h11a1 1 0 001-1V9.5"/>
-              </svg>
-              <h3 class="art-title text-[18px] sm:text-xl leading-none">משלוח עד הבית</h3>
+          <section class="liquid-glass-card rounded-[28px] px-6 py-4 flex-1 flex flex-col justify-center space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1px solid var(--line);">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 shrink-0" style="color: var(--ink-secondary)" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 4l9 6.5M5.5 9.5V19a1 1 0 001 1h11a1 1 0 001-1V9.5"/>
+                </svg>
+                <h3 class="art-title text-[22px] sm:text-2xl leading-none">משלוח עד הבית</h3>
+              </div>
+              <span class="text-xs font-medium" style="color: var(--ink-muted)">חינם בצבעון</span>
             </div>
-            <span class="text-[11px]" style="color: var(--ink-muted)">ללא עלות בצבעון</span>
-          </div>
-          <div class="space-y-1.5 text-[12.5px] sm:text-sm">
-            <div class="flex items-center justify-between">
-              <span style="color: var(--ink-secondary)">ימים א׳ – ה׳ (הזמנה עד 18:00)</span>
-              <span dir="ltr" class="font-medium tabular-nums">18:00 – 19:00</span>
+            <div class="space-y-2 text-[15px] sm:text-base">
+              <div class="flex items-center justify-between gap-3">
+                <span style="color: var(--ink-secondary)">א׳ – ה׳ (עד 18:00)</span>
+                <span dir="ltr" class="font-semibold tabular-nums">18:00 – 19:00</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span style="color: var(--ink-secondary)">שישי וערבי חג (עד 13:00)</span>
+                <span dir="ltr" class="font-semibold tabular-nums">13:00 – 14:00</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span style="color: var(--ink-secondary)">שבת</span>
+                <span style="color: var(--ink-muted)">ללא חלוקה</span>
+              </div>
             </div>
-            <div class="flex items-center justify-between">
-              <span style="color: var(--ink-secondary)">שישי וערבי חג (עד 13:00)</span>
-              <span dir="ltr" class="font-medium tabular-nums">13:00 – 14:00</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span style="color: var(--ink-secondary)">יום שבת</span>
-              <span style="color: var(--ink-muted)">ללא חלוקה</span>
-            </div>
-          </div>
-        </div>
+          </section>
 
-        <div class="pt-3 space-y-2" style="border-top: 1px solid var(--line);">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 shrink-0" style="color: var(--ink-secondary)" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9V6.5a4 4 0 018 0V9M4.5 9.5h15l-1.4 9.2a2.2 2.2 0 01-2.2 1.8H8.1a2.2 2.2 0 01-2.2-1.8L4.5 9.5z"/>
-              </svg>
-              <h3 class="art-title text-[18px] sm:text-xl leading-none">איסוף עצמי וקנייה</h3>
+          <section class="liquid-glass-card rounded-[28px] px-6 py-4 flex-1 flex flex-col justify-center space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2" style="border-bottom: 1px solid var(--line);">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 shrink-0" style="color: var(--ink-secondary)" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9V6.5a4 4 0 018 0V9M4.5 9.5h15l-1.4 9.2a2.2 2.2 0 01-2.2 1.8H8.1a2.2 2.2 0 01-2.2-1.8L4.5 9.5z"/>
+                </svg>
+                <h3 class="art-title text-[22px] sm:text-2xl leading-none">איסוף עצמי</h3>
+              </div>
+              <span class="text-xs font-medium" style="color: var(--ink-muted)">במחסן המכולת</span>
             </div>
-            <span class="text-[11px]" style="color: var(--ink-muted)">במחסן המכולת</span>
-          </div>
-          <div class="space-y-1.5 text-[12.5px] sm:text-sm">
-            <div class="flex items-center justify-between">
-              <span style="color: var(--ink-secondary)">ימים א׳ – ה׳</span>
-              <span dir="ltr" class="font-medium tabular-nums">15:00 – 18:00</span>
+            <div class="space-y-2 text-[15px] sm:text-base">
+              <div class="flex items-center justify-between gap-3">
+                <span style="color: var(--ink-secondary)">א׳ – ה׳</span>
+                <span dir="ltr" class="font-semibold tabular-nums">15:00 – 18:00</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span style="color: var(--ink-secondary)">שישי וערבי חג</span>
+                <span dir="ltr" class="font-semibold tabular-nums">10:00 – 13:00</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span style="color: var(--ink-secondary)">שבת</span>
+                <span style="color: var(--ink-muted)">סגור</span>
+              </div>
             </div>
-            <div class="flex items-center justify-between">
-              <span style="color: var(--ink-secondary)">שישי וערבי חג</span>
-              <span dir="ltr" class="font-medium tabular-nums">10:00 – 13:00</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span style="color: var(--ink-secondary)">יום שבת</span>
-              <span style="color: var(--ink-muted)">סגור</span>
-            </div>
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
     </div>
 
     <!-- ==================== PAGE 6: CLEAN CUSTOMER SETTINGS ==================== -->
