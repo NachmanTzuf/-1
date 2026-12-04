@@ -231,16 +231,15 @@
 
   <main class="max-w-2xl mx-auto px-3.5 pt-4">
 
-    <!-- ==================== TAB 1: ORDERS (ULTRA-CLEAN PHOTO STRIPS) ==================== -->
+    <!-- ==================== TAB 1: ORDERS (3 STATUS TABS + CLOSED CARDS) ==================== -->
     <section id="panelOrders" class="space-y-3.5">
-      <div class="grid grid-cols-4 gap-1.5 w-full overflow-hidden">
-        <button type="button" data-ord-filter="all" onclick="setOrderFilter('all')" class="ord-filter-btn w-full py-2.5 px-1 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-[#1E1A16] text-white">הכל</button>
-        <button type="button" data-ord-filter="new" onclick="setOrderFilter('new')" class="ord-filter-btn w-full py-2.5 px-1 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-white border border-black/10 text-[#1E1A16]">חדשות</button>
-        <button type="button" data-ord-filter="picking" onclick="setOrderFilter('picking')" class="ord-filter-btn w-full py-2.5 px-1 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-white border border-black/10 text-[#1E1A16]">בליקוט</button>
-        <button type="button" data-ord-filter="done" onclick="setOrderFilter('done')" class="ord-filter-btn w-full py-2.5 px-1 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-white border border-black/10 text-[#1E1A16]">הושלמו</button>
+      <div class="grid grid-cols-3 gap-2 w-full overflow-hidden">
+        <button type="button" data-ord-filter="new" onclick="setOrderFilter('new')" class="ord-filter-btn w-full py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-[#1E1A16] text-white">חדשות</button>
+        <button type="button" data-ord-filter="picking" onclick="setOrderFilter('picking')" class="ord-filter-btn w-full py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-white border border-black/10 text-[#1E1A16]">בליקוט</button>
+        <button type="button" data-ord-filter="done" onclick="setOrderFilter('done')" class="ord-filter-btn w-full py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-white border border-black/10 text-[#1E1A16]">הושלמו</button>
       </div>
 
-      <div id="ordersList" class="space-y-3.5"></div>
+      <div id="ordersList" class="space-y-3"></div>
     </section>
 
     <!-- ==================== TAB 2: PRODUCTS & INLINE PRICE (SAME CATEGORIES + INSTANT SEARCH) ==================== -->
@@ -512,6 +511,24 @@
     </div>
   </div>
 
+  <!-- ==================== EXPANDED ORDER DETAIL MODAL + FLOATING CLOSE X ==================== -->
+  <div id="orderDetailModal" onclick="if(event.target===this)closeOrderDetail()" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="relative w-full max-w-lg bg-[#FAF8F3] rounded-t-[28px] sm:rounded-[28px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div id="orderDetailBody" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 pb-20"></div>
+      <div class="fixed sm:sticky bottom-5 inset-x-0 flex justify-center pointer-events-none z-10 pb-1">
+        <button
+          id="closeOrderDetailFloatBtn"
+          type="button"
+          onclick="closeOrderDetail()"
+          aria-label="סגירת הזמנה"
+          class="pointer-events-auto w-12 h-12 rounded-full bg-[#1E1A16]/90 text-white shadow-xl backdrop-blur-md flex items-center justify-center text-lg font-bold active:scale-95 transition-transform border border-white/20"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== HIDDEN DEVELOPER MODAL (?dev=1 ONLY) ==================== -->
   <div id="devModal" onclick="if(event.target===this)closeDevModal()" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl p-5 space-y-3">
@@ -543,7 +560,8 @@
     let CATEGORY_BOXES = [];
 
     let activeTab = "orders";
-    let orderFilter = "all";
+    let orderFilter = "new";
+    let openOrderId = null;
     let catalogCatFilter = "all";
     let catalogSearch = "";
     let catPageIndex = 0;
@@ -621,22 +639,113 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    // ==================== ORDERS VIEW ====================
+    // ==================== ORDERS VIEW (CLOSED CARDS + FULL MODAL) ====================
     function setOrderFilter(f) {
       orderFilter = f;
       document.querySelectorAll(".ord-filter-btn").forEach(btn => {
         const active = btn.getAttribute("data-ord-filter") === f;
         btn.className = active
-          ? "ord-filter-btn w-full py-2.5 px-1 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-[#1E1A16] text-white"
-          : "ord-filter-btn w-full py-2.5 px-1 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-white border border-black/10 text-[#1E1A16]";
+          ? "ord-filter-btn w-full py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-[#1E1A16] text-white"
+          : "ord-filter-btn w-full py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap transition-all bg-white border border-black/10 text-[#1E1A16]";
       });
       renderOrders();
     }
 
     function statusMeta(st) {
       if (st === "done") return { label: "הושלמה", cls: "bg-stone-100 text-stone-700", next: null, nextLabel: "" };
-      if (st === "picking") return { label: "בליקוט", cls: "bg-amber-50 text-amber-800", next: "done", nextLabel: "סיום הזמנה ✓" };
+      if (st === "picking") return { label: "בליקוט", cls: "bg-amber-50 text-amber-800", next: "done", nextLabel: "סיום ליקוט ✓" };
       return { label: "חדשה", cls: "bg-emerald-50 text-emerald-800", next: "picking", nextLabel: "התחל ליקוט" };
+    }
+
+    function isOrderPaid(order) {
+      const lbl = String((order && order.paymentMethodLabel) || "");
+      if (lbl.includes("מזומן")) return false;
+      return true;
+    }
+
+    function openOrderDetail(orderId) {
+      openOrderId = orderId;
+      renderOrderDetailModal();
+      document.getElementById("orderDetailModal").classList.remove("hidden");
+      armAdminHistoryGuard();
+    }
+
+    function closeOrderDetail() {
+      openOrderId = null;
+      document.getElementById("orderDetailModal").classList.add("hidden");
+    }
+
+    function renderOrderDetailModal() {
+      if (!openOrderId) return;
+      const orders = window.MakoletSync.getOrdersLocal();
+      const order = orders.find(o => o.orderId === openOrderId);
+      if (!order) { closeOrderDetail(); return; }
+
+      const meta = statusMeta(order.status || "new");
+      const paid = isOrderPaid(order);
+      const cleanPhone = String(order.phone || "").replace(/[^\d]/g, "");
+      const waPhone = cleanPhone.startsWith("0") ? `972${cleanPhone.slice(1)}` : cleanPhone;
+
+      const linesHtml = (order.lines || []).map((line, idx) => {
+        const matchedSku = ACTIVE_SKUS.find(s => s.id === line.skuId || (line.barcode && s.barcode === line.barcode));
+        const photo = line.photo ? resolvePhoto(line.photo) : resolvePhoto(matchedSku);
+        const fullName = line.name || (matchedSku && (matchedSku.posName || matchedSku.name)) || "מוצר";
+        const picked = Boolean(line.picked);
+        return `
+          <div
+            onclick="togglePickLine('${escapeHtml(order.orderId)}', ${idx})"
+            class="flex items-center gap-3 p-2.5 rounded-2xl cursor-pointer transition-colors border ${picked ? "bg-emerald-50/70 border-emerald-200/70" : "bg-white border-black/5"}"
+          >
+            <img src="${photo}" alt="${escapeHtml(fullName)}" class="w-[54px] h-[54px] rounded-xl object-contain bg-[#FAF8F3] border border-black/5 p-1 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold leading-snug ${picked ? "line-through text-[#6E655B]" : ""}">${escapeHtml(fullName)}</div>
+              ${line.note ? `<div class="text-[11px] text-amber-800 mt-0.5">${escapeHtml(line.note)}</div>` : ""}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FAF8F3] border border-black/10 text-xs font-bold">×${Number(line.qty || 1)}</span>
+              <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold ${picked ? "bg-[#2B623D] border-[#2B623D] text-white" : "bg-white border-black/15 text-transparent"}">✓</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("orderDetailBody").innerHTML = `
+        <div class="bg-white rounded-[22px] p-4 border border-black/5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="text-lg font-bold truncate">${escapeHtml(order.customerName || "לקוח")}</h3>
+              <p class="text-xs text-[#6E655B] mt-0.5">${escapeHtml(order.orderTypeLabel || "")}${order.phone ? ` · ${escapeHtml(order.phone)}` : ""}</p>
+            </div>
+            <div class="text-left shrink-0 space-y-1">
+              <div class="text-lg font-bold leading-none">${formatNis(order.totalPrice)}</div>
+              <div class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold ${paid ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}">
+                ${paid ? "שולם" : "לא שולם (מזומן)"}
+              </div>
+            </div>
+          </div>
+          ${waPhone ? `
+            <a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold">
+              <span>✆</span>
+              <span>וואטסאפ ללקוח</span>
+            </a>
+          ` : ""}
+        </div>
+
+        <div class="space-y-1.5">${linesHtml}</div>
+
+        <div class="flex items-center gap-2 pt-1">
+          ${meta.next ? `
+            <button type="button" onclick="advanceOrderStatus('${escapeHtml(order.orderId)}', '${meta.next}')" class="flex-1 h-12 rounded-2xl bg-[#1E1A16] text-white text-sm font-semibold shadow-sm">
+              ${meta.nextLabel}
+            </button>
+          ` : `
+            <div class="flex-1 h-11 rounded-2xl bg-stone-200/70 text-stone-700 text-xs font-semibold flex items-center justify-center">הזמנה הושלמה ✓</div>
+          `}
+          <button type="button" onclick="removeOrder('${escapeHtml(order.orderId)}')" class="h-11 px-4 rounded-2xl bg-rose-50 text-rose-700 text-xs font-semibold">
+            מחק
+          </button>
+        </div>
+      `;
     }
 
     function renderOrders() {
@@ -646,72 +755,41 @@
       badge.textContent = String(newCount);
       badge.classList.toggle("hidden", newCount === 0);
 
-      const list = orders.filter(o => orderFilter === "all" || (o.status || "new") === orderFilter);
+      const list = orders.filter(o => (o.status || "new") === orderFilter);
       const wrap = document.getElementById("ordersList");
       if (list.length === 0) {
         wrap.innerHTML = `<div class="clean-card p-10 text-center text-sm" style="color: var(--ink-secondary);">אין כרגע הזמנות</div>`;
+        if (openOrderId) renderOrderDetailModal();
         return;
       }
 
       wrap.innerHTML = list.map(order => {
-        const meta = statusMeta(order.status || "new");
-        const cleanPhone = String(order.phone || "").replace(/[^\d]/g, "");
-        const waPhone = cleanPhone.startsWith("0") ? `972${cleanPhone.slice(1)}` : cleanPhone;
-
-        const linesHtml = (order.lines || []).map((line, idx) => {
-          const matchedSku = ACTIVE_SKUS.find(s => s.id === line.skuId || (line.barcode && s.barcode === line.barcode));
-          const photo = line.photo ? resolvePhoto(line.photo) : resolvePhoto(matchedSku);
-          const fullName = line.name || (matchedSku && (matchedSku.posName || matchedSku.name)) || "מוצר";
-          const picked = Boolean(line.picked);
-          return `
-            <div
-              onclick="togglePickLine('${escapeHtml(order.orderId)}', ${idx})"
-              class="flex items-center gap-3 p-2 rounded-2xl cursor-pointer transition-colors ${picked ? "bg-emerald-50/70" : "bg-[#FAF8F3]"}"
-            >
-              <img src="${photo}" alt="${escapeHtml(fullName)}" class="w-[54px] h-[54px] rounded-xl object-contain bg-white border border-black/10 p-1 shrink-0" />
-              <div class="flex-1 min-w-0">
-                <div class="text-sm font-semibold leading-snug ${picked ? "line-through text-[#6E655B]" : ""}">${escapeHtml(fullName)}</div>
-                ${line.note ? `<div class="text-[11px] text-amber-800 mt-0.5">${escapeHtml(line.note)}</div>` : ""}
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-xs font-bold">×${Number(line.qty || 1)}</span>
-                <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold ${picked ? "bg-[#2B623D] border-[#2B623D] text-white" : "bg-white border-black/15 text-transparent"}">✓</span>
-              </div>
-            </div>
-          `;
-        }).join("");
-
+        const paid = isOrderPaid(order);
+        const itemCount = (order.lines || []).reduce((s, l) => s + Number(l.qty || 1), 0);
         return `
-          <article class="clean-card p-3.5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${meta.cls}">${meta.label}</span>
-                ${order.paymentMethodLabel ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-[#4E4237] shrink-0">${escapeHtml(order.paymentMethodLabel)}</span>` : ""}
-                <span class="text-sm font-bold truncate">${escapeHtml(order.customerName || "לקוח")} · ${escapeHtml(order.orderTypeLabel || "")}</span>
+          <article
+            onclick="openOrderDetail('${escapeHtml(order.orderId)}')"
+            class="clean-card p-4 cursor-pointer active:scale-[0.99] transition-all flex items-center justify-between gap-3"
+          >
+            <div class="min-w-0 space-y-1">
+              <div class="text-base font-bold truncate">${escapeHtml(order.customerName || "לקוח")}</div>
+              <div class="text-xs text-[#6E655B] truncate">
+                ${escapeHtml(order.orderTypeLabel || "")}${order.phone ? ` · ${escapeHtml(order.phone)}` : ""}
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-bold" title="וואטסאפ">✆</a>` : ""}
-                <span class="text-sm font-bold">${formatNis(order.totalPrice)}</span>
-              </div>
+              <div class="text-[11px] font-medium text-[#8A8177]">${itemCount} מוצרים · לפתיחה ←</div>
             </div>
 
-            <div class="space-y-1.5">${linesHtml}</div>
-
-            <div class="flex items-center gap-2 pt-1">
-              ${meta.next ? `
-                <button type="button" onclick="advanceOrderStatus('${escapeHtml(order.orderId)}', '${meta.next}')" class="flex-1 h-10 rounded-full bg-[#1E1A16] text-white text-xs font-semibold">
-                  ${meta.nextLabel}
-                </button>
-              ` : `
-                <div class="flex-1 h-9 rounded-full bg-stone-100 text-stone-600 text-xs font-medium flex items-center justify-center">הושלמה ✓</div>
-              `}
-              <button type="button" onclick="removeOrder('${escapeHtml(order.orderId)}')" class="h-9 px-3 rounded-full text-xs text-rose-700 hover:bg-rose-50">
-                מחק
-              </button>
+            <div class="text-left shrink-0 space-y-1.5">
+              <div class="text-base font-bold leading-none">${formatNis(order.totalPrice)}</div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${paid ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"}">
+                ${paid ? "שולם" : "לא שולם"}
+              </span>
             </div>
           </article>
         `;
       }).join("");
+
+      if (openOrderId) renderOrderDetailModal();
     }
 
     async function togglePickLine(orderId, lineIdx) {
@@ -721,12 +799,14 @@
 
     async function advanceOrderStatus(orderId, nextStatus) {
       await window.MakoletSync.updateOrderStatus(orderId, nextStatus);
+      closeOrderDetail();
       renderOrders();
       showAdminToast("עודכן ✓");
     }
 
     async function removeOrder(orderId) {
       await window.MakoletSync.deleteOrder(orderId);
+      if (openOrderId === orderId) closeOrderDetail();
       renderOrders();
     }
 
@@ -1433,6 +1513,7 @@
     }
 
     function handleAdminMinimalBackStep() {
+      if (isAdminElOpen("orderDetailModal")) { closeOrderDetail(); return; }
       if (isAdminElOpen("barcodeScannerOverlay")) { closeBarcodeScanner(); return; }
       if (isAdminElOpen("editProductModal")) { closeEditModal(); return; }
       if (isAdminElOpen("devModal")) { closeDevModal(); return; }
@@ -1442,7 +1523,7 @@
         if (catalogCatFilter !== "all") { selectAdminCategory("all"); return; }
       }
       if (activeTab !== "orders") { switchTab("orders"); return; }
-      if (orderFilter !== "all") { setOrderFilter("all"); return; }
+      if (orderFilter !== "new") { setOrderFilter("new"); return; }
       if (window.scrollY > 120) { window.scrollTo({ top: 0, behavior: "smooth" }); }
     }
 
