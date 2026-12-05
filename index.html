@@ -4749,14 +4749,26 @@
             if (state.view === "cart") renderCartPage();
           }
         });
-        window.MakoletSync.fetchCloudCatalog().then((res) => {
-          if (res) {
-            rebuildCatalogAndTaxonomy(true);
-            renderVisualCategoryBoxes();
-            renderShopShelfFresh();
-            updateGlobalCounters();
-          }
-        }).catch(() => {});
+        const syncStorefrontCloudCatalog = () => {
+          window.MakoletSync.fetchCloudCatalog().then((res) => {
+            if (res) {
+              rebuildCatalogAndTaxonomy(true);
+              renderVisualCategoryBoxes();
+              renderShopShelfFresh();
+              updateGlobalCounters();
+              if (state.view === "product") renderProductPage();
+              if (state.view === "cart") renderCartPage();
+            }
+          }).catch(() => {});
+        };
+        syncStorefrontCloudCatalog();
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) syncStorefrontCloudCatalog();
+        });
+        window.addEventListener("focus", syncStorefrontCloudCatalog);
+        setInterval(() => {
+          if (!document.hidden) syncStorefrontCloudCatalog();
+        }, 25000);
       }
     }
 

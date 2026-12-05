@@ -1,14 +1,15 @@
-const ADMIN_SHELL_CACHE = "makolet_tzivon_admin_v1";
+const ADMIN_SHELL_CACHE = "makolet_tzivon_admin_v2";
 
 const ADMIN_PRECACHE_URLS = [
-  "./admin.html",
-  "./admin-manifest.json",
-  "./sync-bridge.js",
-  "./photo_paths.json",
-  "./logo_circle.png",
-  "./admin_icon_192.png",
-  "./admin_icon_512.png",
-  "./catalog_e33b.json"
+  "/",
+  "/admin-manifest.json",
+  "/sync-bridge.js",
+  "/photo_paths.json",
+  "/logo_circle.png",
+  "/admin_icon_192.png",
+  "/admin_icon_512.png",
+  "/admin_icon_maskable_512.png",
+  "/catalog_e33b.json"
 ];
 
 self.addEventListener("install", (event) => {
@@ -47,7 +48,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((m) => m || caches.match("./admin.html")))
+        .catch(() => caches.match(req).then((m) => m || caches.match("/")))
     );
     return;
   }
