@@ -1,19 +1,15 @@
-const SHELL_CACHE = "makolet_tzivon_shell_v25";
-const MEDIA_CACHE = "makolet_tzivon_media_v25";
+const SHELL_CACHE = "makolet_tzivon_shell_v26";
+const MEDIA_CACHE = "makolet_tzivon_media_v26";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./admin.html",
   "./sync-bridge.js",
   "./photo_paths.json",
   "./logo_circle.png",
   "./og_thumb.jpg",
   "./og_share.jpg",
   "./manifest.json",
-  "./admin-manifest.json",
-  "./admin_icon_192.png",
-  "./admin_icon_512.png",
   "./favicon_64.png",
   "./apple_touch_icon_180.png",
   "./icon_192.png",
@@ -49,6 +45,13 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (
+    url.pathname.endsWith("/admin.html") ||
+    url.pathname.endsWith("/admin-manifest.json") ||
+    url.pathname.endsWith("/admin-sw.js")
+  ) {
+    return;
+  }
 
   if (req.mode === "navigate") {
     event.respondWith(
