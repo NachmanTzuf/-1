@@ -1,8 +1,8 @@
 /**
  * Makolet Tzivon Isolated Owner Admin Host (Cloudflare Worker)
  * Serves admin.html and its assets on https://makolet-admin.makolet-tzivon.workers.dev/
- * backed directly by https://nachmantzuf.github.io/-1, plus edge-direct HTML OG tags
- * for WhatsApp/Meta crawlers pointing to our 300x300 JPEG (/admin-og-300-v2.jpg).
+ * (plus /app alias for WhatsApp cache bypass) backed directly by https://nachmantzuf.github.io/-1,
+ * with edge-direct HTML OG tags pointing to our compact 256x256 JPEG (/admin-og-256.jpg).
  */
 
 const UPSTREAM = "https://nachmantzuf.github.io/-1";
@@ -19,16 +19,16 @@ const ADMIN_OG_HTML = `<!DOCTYPE html>
   <meta property="og:title" content="ניהול מכולת צבעון" />
   <meta property="og:description" content="ממשק ניהול" />
   <meta property="og:url" content="https://makolet-admin.makolet-tzivon.workers.dev/" />
-  <meta property="og:image" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300-v2.jpg" />
-  <meta property="og:image:secure_url" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300-v2.jpg" />
+  <meta property="og:image" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-256.jpg" />
+  <meta property="og:image:secure_url" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-256.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="300" />
-  <meta property="og:image:height" content="300" />
+  <meta property="og:image:width" content="256" />
+  <meta property="og:image:height" content="256" />
   <meta property="og:image:alt" content="ניהול מכולת צבעון" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ניהול מכולת צבעון" />
   <meta name="twitter:description" content="ממשק ניהול" />
-  <meta name="twitter:image" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300-v2.jpg" />
+  <meta name="twitter:image" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-256.jpg" />
 </head>
 <body></body>
 </html>`;
@@ -73,7 +73,13 @@ export default {
     }
 
     let upstreamPath = pathname;
-    if (pathname === "/" || pathname === "/index.html" || pathname === "/admin.html") {
+    if (
+      pathname === "/" ||
+      pathname === "/index.html" ||
+      pathname === "/admin.html" ||
+      pathname === "/app" ||
+      pathname === "/app/"
+    ) {
       const ua = request.headers.get("User-Agent") || "";
       if (BOT_UA_RE.test(ua)) {
         const htmlBytes = new TextEncoder().encode(ADMIN_OG_HTML);
@@ -88,8 +94,13 @@ export default {
         });
       }
       upstreamPath = "/admin.html";
-    } else if (pathname === "/admin-og-300-v2.jpg" || pathname === "/admin-og-300.jpg" || pathname === "/admin_og_thumb.jpg") {
-      upstreamPath = "/admin-og-300.jpg";
+    } else if (
+      pathname === "/admin-og-256.jpg" ||
+      pathname === "/admin-og-300-v2.jpg" ||
+      pathname === "/admin-og-300.jpg" ||
+      pathname === "/admin_og_thumb.jpg"
+    ) {
+      upstreamPath = "/admin-og-256.jpg";
     } else if (pathname === "/manifest.json" || pathname === "/admin-manifest.json") {
       upstreamPath = "/admin-manifest.json";
     } else if (pathname === "/favicon.ico") {
@@ -97,9 +108,10 @@ export default {
     }
 
     const targetUrl = UPSTREAM + upstreamPath + (url.search || "");
+    const isOgImg = upstreamPath === "/admin-og-256.jpg";
     const upstreamRes = await fetch(targetUrl, {
       method: request.method,
-      cf: { cacheTtl: upstreamPath === "/admin-og-300.jpg" ? 86400 : 0, cacheEverything: upstreamPath === "/admin-og-300.jpg" }
+      cf: { cacheTtl: isOgImg ? 86400 : 0, cacheEverything: isOgImg }
     });
 
     const headers = new Headers(upstreamRes.headers);
