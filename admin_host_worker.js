@@ -107,11 +107,13 @@ export default {
       upstreamPath = "/admin_icon_192.png";
     }
 
-    const targetUrl = UPSTREAM + upstreamPath + (url.search || "");
     const isOgImg = upstreamPath === "/admin-og-256.jpg";
+    const targetUrl = UPSTREAM + upstreamPath + (isOgImg ? "?v=256" : (url.search || ""));
     const upstreamRes = await fetch(targetUrl, {
       method: request.method,
-      cf: { cacheTtl: isOgImg ? 86400 : 0, cacheEverything: isOgImg }
+      cf: isOgImg
+        ? { cacheTtlByStatus: { "200-299": 86400, "404": 0, "500-599": 0 }, cacheEverything: true }
+        : { cacheTtl: 0, cacheEverything: false }
     });
 
     const headers = new Headers(upstreamRes.headers);
