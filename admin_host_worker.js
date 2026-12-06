@@ -21,8 +21,8 @@ const ADMIN_OG_HTML = `<!DOCTYPE html>
   <meta property="og:title" content="ניהול מכולת צבעון" />
   <meta property="og:description" content="ממשק ניהול" />
   <meta property="og:url" content="https://makolet-admin.makolet-tzivon.workers.dev/" />
-  <meta property="og:image" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300.jpg" />
-  <meta property="og:image:secure_url" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300.jpg" />
+  <meta property="og:image" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300-v2.jpg" />
+  <meta property="og:image:secure_url" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300-v2.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="300" />
   <meta property="og:image:height" content="300" />
@@ -30,7 +30,7 @@ const ADMIN_OG_HTML = `<!DOCTYPE html>
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ניהול מכולת צבעון" />
   <meta name="twitter:description" content="ממשק ניהול" />
-  <meta name="twitter:image" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300.jpg" />
+  <meta name="twitter:image" content="https://makolet-admin.makolet-tzivon.workers.dev/admin-og-300-v2.jpg" />
 </head>
 <body></body>
 </html>`;
@@ -83,7 +83,7 @@ export default {
       return new Response("Not Found", { status: 404 });
     }
 
-    if (pathname === "/admin-og-300.jpg" || pathname === "/admin_og_thumb.jpg") {
+    if (pathname === "/admin-og-300-v2.jpg" || pathname === "/admin-og-300.jpg" || pathname === "/admin_og_thumb.jpg") {
       const imgBytes = decodeOgImageBytes();
       return new Response(request.method === "HEAD" ? null : imgBytes, {
         status: 200,
