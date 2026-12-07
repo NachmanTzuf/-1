@@ -1,5 +1,5 @@
-const SHELL_CACHE = "makolet_tzivon_shell_v29";
-const MEDIA_CACHE = "makolet_tzivon_media_v29";
+const SHELL_CACHE = "makolet_tzivon_shell_v30";
+const MEDIA_CACHE = "makolet_tzivon_media_v30";
 
 const PRECACHE_URLS = [
   "./",

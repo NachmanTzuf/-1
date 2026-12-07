@@ -704,6 +704,49 @@
     .p-card:hover .p-img-stage img {
       transform: scale(1.04);
     }
+    .p-card.out-of-stock .p-img-stage img {
+      opacity: 0.42;
+      filter: grayscale(35%) saturate(0.75);
+    }
+    .p-card.out-of-stock:hover .p-img-stage img {
+      transform: none;
+    }
+    .p-card.out-of-stock .p-card-price,
+    .p-card.out-of-stock .p-card-title,
+    .p-card.out-of-stock .p-card-unit {
+      opacity: 0.72;
+    }
+    .p-oos-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .p-oos-badge {
+      background: rgba(255, 253, 250, 0.92);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
+      border: 1.25px solid rgba(185, 28, 28, 0.36);
+      box-shadow: 0 8px 22px rgba(127, 29, 29, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      color: #B91C1C;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-align: center;
+      max-width: 92%;
+    }
+    .p-oos-badge.p-oos-badge-lg {
+      font-size: 16px;
+      padding: 10px 18px;
+      border-radius: 16px;
+    }
 
     .p-add-circle {
       width: 35px;
@@ -2224,8 +2267,8 @@
     function rebuildCatalogAndTaxonomy(preserveCategory) {
       const merged = window.MakoletSync ? window.MakoletSync.applyCatalogPatches(BASE_SKUS) : BASE_SKUS;
       if (window.MakoletTaxonomy) {
-        const { boxes, activeSkus } = window.MakoletTaxonomy.classifyAndBuildCategories(merged);
-        STORE_DATA.skus = activeSkus;
+        const { boxes, allSkus, activeSkus } = window.MakoletTaxonomy.classifyAndBuildCategories(merged);
+        STORE_DATA.skus = allSkus || activeSkus;
         VISUAL_CATEGORY_BOXES = boxes;
       } else {
         STORE_DATA.skus = merged;
@@ -2976,6 +3019,8 @@
     // 8. CARDS & O(1) SURGICAL UPDATES
     // =========================================================================
     function renderCardActionHtml(skuId) {
+      const sku = SKU_BY_ID.get(skuId);
+      if (sku && sku.inStock === false) return "";
       const qty = state.cart[skuId] ? state.cart[skuId].qty : 0;
       if (qty <= 0) {
         return `<button type="button" onclick="event.stopPropagation(); changeCartQty('${skuId}', 1)" aria-label="הוסף לעגלה" class="p-add-circle">+</button>`;
@@ -2999,13 +3044,15 @@
     function buildProductCardHtml(sku) {
       const qty = state.cart[sku.id] ? state.cart[sku.id].qty : 0;
       const isFav = state.regulars.includes(sku.id);
+      const isOos = sku.inStock === false;
       const photoSrc = getBestSkuPhoto(sku);
       probeOriginalPhotoForSku(sku);
 
       return `
-        <article id="card-${sku.id}" class="p-card ${qty > 0 ? "in-cart" : ""}">
+        <article id="card-${sku.id}" class="p-card ${qty > 0 && !isOos ? "in-cart" : ""} ${isOos ? "out-of-stock" : ""}">
           <div class="p-img-stage" onclick="openProductPage('${sku.id}')">
             <img data-sku-img="${sku.id}" src="${photoSrc}" alt="${escapeHtml(sku.posName || sku.name)}" loading="lazy" decoding="async" />
+            ${isOos ? `<div class="p-oos-overlay"><span class="p-oos-badge">אזל זמנית מהמלאי</span></div>` : ""}
             <div id="act-${sku.id}" class="absolute top-2.5 left-2.5 z-10">
               ${renderCardActionHtml(sku.id)}
             </div>
@@ -3027,10 +3074,15 @@
     }
 
     function updateSingleCardDom(skuId) {
+      const sku = SKU_BY_ID.get(skuId);
+      const isOos = Boolean(sku && sku.inStock === false);
       const qty = state.cart[skuId] ? state.cart[skuId].qty : 0;
       const isFav = state.regulars.includes(skuId);
       const card = document.getElementById(`card-${skuId}`);
-      if (card) card.classList.toggle("in-cart", qty > 0);
+      if (card) {
+        card.classList.toggle("in-cart", qty > 0 && !isOos);
+        card.classList.toggle("out-of-stock", isOos);
+      }
       const act = document.getElementById(`act-${skuId}`);
       if (act) act.innerHTML = renderCardActionHtml(skuId);
       const fav = document.getElementById(`fav-${skuId}`);
@@ -3161,6 +3213,7 @@
       if (!sku) return;
       const entry = state.cart[sku.id] || { qty: 0, note: "" };
       const isFav = state.regulars.includes(sku.id);
+      const isOos = sku.inStock === false;
       const photoSrc = getBestSkuPhoto(sku);
 
       const related = window.MakoletTaxonomy
@@ -3183,8 +3236,9 @@
         </button>
 
         <div class="liquid-glass-card rounded-[26px] p-4 sm:p-6 mt-2.5 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 items-center">
-          <div style="background: var(--img-well-bg);" class="md:col-span-5 rounded-[20px] h-40 sm:h-52 w-full p-3 flex items-center justify-center">
-            <img data-sku-img="${sku.id}" src="${photoSrc}" alt="${escapeHtml(sku.posName || sku.name)}" class="w-full h-full object-contain" />
+          <div style="background: var(--img-well-bg);" class="md:col-span-5 relative overflow-hidden rounded-[20px] h-40 sm:h-52 w-full p-3 flex items-center justify-center">
+            <img data-sku-img="${sku.id}" src="${photoSrc}" alt="${escapeHtml(sku.posName || sku.name)}" class="w-full h-full object-contain ${isOos ? "opacity-45 grayscale-[35%]" : ""}" />
+            ${isOos ? `<div class="p-oos-overlay"><span class="p-oos-badge p-oos-badge-lg">אזל זמנית מהמלאי</span></div>` : ""}
           </div>
 
           <div class="md:col-span-7 space-y-2.5 text-center md:text-right">
@@ -3196,7 +3250,11 @@
             <div class="art-title text-3xl leading-none">${formatNis(sku.price)}</div>
 
             <div class="space-y-2 pt-0.5">
-              ${entry.qty === 0 ? `
+              ${isOos ? `
+                <div class="w-full py-2.5 px-4 rounded-full text-sm font-semibold text-center" style="background: rgba(185, 28, 28, 0.08); color: #B91C1C; border: 1px solid rgba(185, 28, 28, 0.24);">
+                  אזל זמנית מהמלאי
+                </div>
+              ` : (entry.qty === 0 ? `
                 <button
                   type="button"
                   onclick="changeCartQty('${sku.id}', 1); renderProductPage();"
@@ -3210,7 +3268,7 @@
                   <span class="text-xs sm:text-sm font-medium">${entry.qty} בעגלה (${formatNis(entry.qty * sku.price)})</span>
                   <button type="button" onclick="changeCartQty('${sku.id}', -1); renderProductPage();" class="w-8 h-8 rounded-full hover:bg-black/10 text-lg">−</button>
                 </div>
-              `}
+              `)}
 
               <div class="grid grid-cols-2 gap-2">
                 <button
@@ -3285,7 +3343,7 @@
       const rows = [];
       for (const [skuId, entry] of Object.entries(state.cart)) {
         const sku = SKU_BY_ID.get(skuId);
-        if (!sku || entry.qty <= 0) continue;
+        if (!sku || sku.inStock === false || entry.qty <= 0) continue;
         const lineTotal = sku.price * entry.qty;
         totalItems += entry.qty;
         totalPrice += lineTotal;
@@ -3319,6 +3377,10 @@
     function changeCartQty(skuId, delta) {
       const sku = SKU_BY_ID.get(skuId);
       if (!sku) return;
+      if (delta > 0 && sku.inStock === false) {
+        showToast("המוצר אזל זמנית מהמלאי");
+        return;
+      }
       const cur = state.cart[skuId] || { qty: 0, note: "" };
       const next = cur.qty + delta;
       if (next <= 0) delete state.cart[skuId];
@@ -3597,17 +3659,30 @@
       const all = [...state.customBaskets, ...STARTER_BASKETS];
       const b = all.find(x => x.id === listId);
       if (!b || b.items.length === 0) { showToast("הרשימה ריקה כרגע"); return; }
+      let addedCount = 0;
+      let skippedOos = 0;
       for (const it of b.items) {
         const sku = it.skuId ? SKU_BY_ID.get(it.skuId) : SKU_BY_BARCODE.get(it.barcode);
         if (sku) {
+          if (sku.inStock === false) {
+            skippedOos++;
+            continue;
+          }
           const cur = state.cart[sku.id] || { qty: 0, note: "" };
           state.cart[sku.id] = { qty: cur.qty + (it.qty || 1), note: cur.note || it.note || "" };
           updateSingleCardDom(sku.id);
+          addedCount++;
         }
       }
       safeSaveStorage();
       updateGlobalCounters();
-      showToast(`"${b.name}" נוספה לעגלה`);
+      if (addedCount === 0 && skippedOos > 0) {
+        showToast("כל המוצרים ברשימה אזלו זמנית מהמלאי");
+      } else if (skippedOos > 0) {
+        showToast(`"${b.name}" נוספה לעגלה (${skippedOos} אזלו זמנית מהמלאי)`);
+      } else {
+        showToast(`"${b.name}" נוספה לעגלה`);
+      }
     }
 
     function deleteCustomBasket(listId) {
@@ -3671,9 +3746,14 @@
     function reorderPastOrder(orderId) {
       const ord = state.orderHistory.find(o => o.orderId === orderId);
       if (!ord) return;
+      let skippedOos = 0;
       for (const line of ord.lines) {
         const sku = SKU_BY_ID.get(line.skuId) || SKU_BY_BARCODE.get(line.barcode);
         if (sku) {
+          if (sku.inStock === false) {
+            skippedOos++;
+            continue;
+          }
           const cur = state.cart[sku.id] || { qty: 0, note: "" };
           state.cart[sku.id] = { qty: cur.qty + line.qty, note: line.note || cur.note };
           updateSingleCardDom(sku.id);
@@ -3682,6 +3762,9 @@
       safeSaveStorage();
       updateGlobalCounters();
       switchView("cart");
+      if (skippedOos > 0) {
+        showToast(`${skippedOos} פריטים אזלו זמנית מהמלאי ולא נוספו לעגלה`);
+      }
     }
 
     // =========================================================================
