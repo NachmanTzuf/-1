@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <title>מכולת צבעון</title>
   <meta name="description" content="הסל הירוק" />
   <meta property="og:type" content="website" />
@@ -167,10 +167,17 @@
     html {
       scroll-behavior: auto;
       font-family: var(--font-body);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       font-family: var(--font-body);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       background-color: var(--bg-base);
       background-image:
         radial-gradient(ellipse 70% 55% at 15% 12%, var(--bg-orb-1), transparent 72%),
@@ -179,6 +186,14 @@
       background-attachment: fixed;
       color: var(--ink);
       transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    @media (max-width: 768px) {
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
     }
 
     .art-title, h1 {
@@ -226,8 +241,12 @@
       right: 0;
       z-index: 80;
       width: 100%;
+      max-width: 100%;
+      overflow: hidden;
       border-radius: 0;
       padding-top: env(safe-area-inset-top, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
       background: rgba(246, 243, 236, 0.86);
       backdrop-filter: blur(28px) saturate(140%);
       -webkit-backdrop-filter: blur(28px) saturate(140%);
@@ -341,15 +360,15 @@
       width: 100%;
       flex: 1;
       min-height: 0;
-      padding: 12px 20px;
+      padding: 12px 16px;
       border-radius: 0;
       background: transparent;
       border: none;
       border-bottom: 1px solid rgba(58, 49, 42, 0.08);
       box-shadow: none;
       display: grid;
-      grid-template-columns: 44px 1fr auto;
-      column-gap: 16px;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      column-gap: 12px;
       align-items: center;
       cursor: pointer;
       transition: background 0.16s ease;
@@ -392,10 +411,11 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      width: 78px;
-      min-width: 78px;
+      width: auto;
+      min-width: 84px;
+      max-width: 126px;
       height: 24px;
-      padding: 0 6px;
+      padding: 0 10px;
       border-radius: 9999px;
       background: rgba(58, 49, 42, 0.06);
       border: none;
@@ -1063,16 +1083,16 @@
 
   <!-- ==================== EDGE-TO-EDGE APPLE LIQUID GLASS TOP NAVIGATION BAR ==================== -->
   <header id="globalTopNav" class="apple-liquid-bar">
-    <div dir="ltr" class="max-w-[1380px] mx-auto w-full h-[64px] px-[8px] flex items-center justify-between gap-[10px]">
+    <div dir="ltr" class="max-w-[1380px] mx-auto w-full h-[64px] px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-3">
 
-      <!-- FAR LEFT: Exact Symmetrical Round Store Seal (48x48, 8px inset) -->
+      <!-- FAR LEFT: Exact Symmetrical Round Store Seal (44x44 mobile / 48x48 desktop) -->
       <button
         type="button"
         id="brandLogoBtn"
         onclick="goHomeShop()"
         aria-label="מכולת צבעון הסל הירוק"
         title="מכולת צבעון הסל הירוק"
-        class="w-[48px] h-[48px] shrink-0 rounded-full overflow-hidden flex items-center justify-center p-0 focus:outline-none hover:scale-[1.03] active:scale-95 transition-transform"
+        class="w-[44px] h-[44px] sm:w-[48px] sm:h-[48px] shrink-0 rounded-full overflow-hidden flex items-center justify-center p-0 focus:outline-none hover:scale-[1.03] active:scale-95 transition-transform"
         style="box-shadow: 0 2px 10px rgba(20, 28, 16, 0.14);"
       >
         <img
@@ -1084,9 +1104,9 @@
         <span id="brandLogoVectorLockup" class="hidden" aria-hidden="true"></span>
       </button>
 
-        <!-- CENTER SEARCH BAR (Foggy Clear Apple Glass + Full Unclipped 3-Word Prompt) -->
+        <!-- CENTER SEARCH BAR (Foggy Clear Apple Glass + Full Unclipped 3-Word Prompt, 16px for Zero iOS Auto-Zoom) -->
         <div class="flex-1 min-w-0">
-          <div dir="rtl" class="relative flex items-center h-[46px]">
+          <div dir="rtl" class="relative flex items-center h-[44px] sm:h-[46px]">
             <svg style="color: #261E17;" class="w-[20px] h-[20px] absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.85" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="6.5" />
               <path stroke-linecap="round" d="M16 16l4.2 4.2" />
@@ -1096,7 +1116,7 @@
               type="text"
               oninput="handleSearchInput(this.value)"
               placeholder="חיפוש מוצר וקטלוג"
-              class="w-full h-[46px] px-10 rounded-full apple-liquid-search text-[15px] font-medium text-center focus:outline-none"
+              class="w-full h-[44px] sm:h-[46px] pr-10 pl-8 rounded-full apple-liquid-search text-[16px] font-medium text-center focus:outline-none"
             />
             <button
               type="button"
@@ -1111,13 +1131,13 @@
           </div>
         </div>
 
-        <!-- FAR RIGHT: Exact Symmetrical Menu Button (48x48, 8px inset on top/bottom/right) -->
+        <!-- FAR RIGHT: Exact Symmetrical Menu Button (44x44 mobile / 48x48 desktop) -->
         <button
           type="button"
           id="threeDotsBtn"
           onclick="toggleFullMenu()"
           aria-label="תפריט ראשי"
-          class="w-[48px] h-[48px] rounded-full apple-liquid-icon-btn flex items-center justify-center shrink-0 p-0 hover:scale-105 active:scale-95 transition-transform"
+          class="w-[44px] h-[44px] sm:w-[48px] sm:h-[48px] rounded-full apple-liquid-icon-btn flex items-center justify-center shrink-0 p-0 hover:scale-105 active:scale-95 transition-transform"
         >
           <span id="threeDotsIconWrap" class="flex items-center justify-center">
             <svg class="w-[24px] h-[24px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1319,7 +1339,7 @@
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[23px] sm:text-[26px] leading-none text-right whitespace-nowrap">קטלוג החנות</div>
+            <div class="art-title text-[21px] sm:text-[26px] leading-none text-right whitespace-nowrap">קטלוג החנות</div>
             <div class="flex items-center justify-end">
               <span class="menu-boutique-pill">494 מוצרים</span>
             </div>
@@ -1334,7 +1354,7 @@
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[23px] sm:text-[26px] leading-none text-right whitespace-nowrap">העגלה שלי</div>
+            <div class="art-title text-[21px] sm:text-[26px] leading-none text-right whitespace-nowrap">העגלה שלי</div>
             <div class="flex items-center justify-end">
               <span class="menu-boutique-pill">
                 <span id="menuCartCountPill" class="truncate">0 פריטים</span>
@@ -1351,7 +1371,7 @@
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[23px] sm:text-[26px] leading-none text-right whitespace-nowrap">מוצרים שאהבתי</div>
+            <div class="art-title text-[21px] sm:text-[26px] leading-none text-right whitespace-nowrap">מוצרים שאהבתי</div>
             <div class="flex items-center justify-end">
               <span id="menuNavLikesMeta" class="menu-boutique-pill">0 שמורים</span>
             </div>
@@ -1367,7 +1387,7 @@
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[23px] sm:text-[26px] leading-none text-right whitespace-nowrap">משלוחים ושעות</div>
+            <div class="art-title text-[21px] sm:text-[26px] leading-none text-right whitespace-nowrap">משלוחים ושעות</div>
             <div class="flex items-center justify-end">
               <span class="menu-boutique-pill">
                 <span id="menuLiveDot" class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
@@ -1387,7 +1407,7 @@
                 </svg>
               </div>
             </div>
-            <div class="art-title text-[23px] sm:text-[26px] leading-none text-right whitespace-nowrap">הגדרות</div>
+            <div class="art-title text-[21px] sm:text-[26px] leading-none text-right whitespace-nowrap">הגדרות</div>
             <div class="flex items-center justify-end">
               <span id="menuResidentSummary" class="menu-boutique-pill">תצוגה ותשלום</span>
             </div>
